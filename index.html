@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichadas RRHH</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://abwksrzvppgwpbraqgys.supabase.co wss://abwksrzvppgwpbraqgys.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link href="letras.css" rel="stylesheet">
+<style>
+/* Idea: la bolsa de Entregar con un reloj adentro. Naranja de la marca, letra grande y una sola tarea por pantalla. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1714);--card:light-dark(#fff2de,#2d251d);--line:light-dark(#ecdfcd,#463a2f);--campo:light-dark(#a8927a,#8a7763);
+--ink:light-dark(#231f1c,#f8f2ea);--mute:light-dark(#645a50,#c6b9aa);--nar:#f99d1c;--sello:light-dark(#f7ab3f,#f7a53a);--btn:#f99d1c;--link:light-dark(#9a4500,#ffbd66);
+--roja:light-dark(#b9683a,#d98b62);--red:light-dark(#8f3f10,#ffb48a);--x50:light-dark(#8d6b49,#c9a27a);--x100:light-dark(#4c3726,#f3dcc0);--elegido:light-dark(#ffd596,#5c4527);--luz:light-dark(#ffffffa0,#ffffff1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Futura,sans-serif;line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--campo);background:var(--bg);padding:0 14px;font-weight:600}
+button:not(:disabled):hover{background:var(--card)}
+button:disabled{opacity:.5;cursor:default}
+.pri,button.pri:not(:disabled):hover{background:var(--btn);border-color:var(--btn);color:#231f1c}
+button.pri:not(:disabled):hover{filter:brightness(.9)}
+input,select{min-height:44px;border-radius:10px;border:1px solid var(--campo);background:var(--bg);padding:0 10px;font-size:16px;max-width:100%}
+::placeholder{color:var(--mute);opacity:1}
+input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--btn);flex:none}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}.bad{color:var(--red);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:8px 28px;padding-block:12px}
+.marca{flex:none;line-height:0;margin-inline-end:auto;border-radius:6px}.marca img{height:84px;width:auto}
+#nav{display:flex;align-items:center;gap:6px}
+#nav>a,#mas summary{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:99px;color:var(--ink);text-decoration:none;font:500 19px Jost,sans-serif;cursor:pointer;list-style:none;white-space:nowrap}
+#mas summary::-webkit-details-marker{display:none}#mas summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-1px);margin-inline-start:12px}
+#nav>a:hover,#mas summary:hover{background:var(--card)}#nav>a[aria-current],#mas.en summary{background:var(--card);box-shadow:inset 0 0 0 2px var(--nar)}
+#mas{position:relative}.menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:12;width:320px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #0003;padding:8px}
+.menu a{display:block;padding:11px 14px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.3}.menu a:hover,.menu a[aria-current]{background:var(--card)}.menu strong{font:500 18px Jost,sans-serif}.menu small{display:block;font-size:15px;color:var(--mute)}
+.menu b{background:var(--nar);color:#231f1c;border-radius:99px;padding:1px 9px;font-size:14px;margin-inline-start:6px}
+.salir{border:0;background:none;color:var(--mute);font-weight:500}
+.sub .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:18px}
+.per{display:flex;align-items:center;gap:4px}.per button{width:44px;padding:0}.per span{font-weight:600;padding:0 8px;white-space:nowrap}
+[data-v=inicio] .sub,[data-v=personas] .sub,[data-v=insumos] .sub{display:none}.top,.sub,#heroe,#aviso,main,dialog>form{zoom:var(--z,1)}
+.aviso{font-size:15px;color:var(--mute)}.aviso .w{padding-top:10px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;min-height:44px}
+.aviso button{font-size:15px;border:0;padding:0;background:none!important;color:var(--link);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+main{padding-block:18px 72px;min-height:55vh}
+.osc{display:none}:root[data-theme=dark] .osc{display:inline}:root[data-theme=dark] .cla{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .osc{display:inline}:root:not([data-theme=light]) .cla{display:none}}
+@media(max-width:860px){.top .w{flex-wrap:wrap;gap:6px 12px}.marca img{height:66px}.salir{order:1}#nav{order:2;width:100%}#nav>a,#mas summary{padding:0 14px;font-size:18px}#mas{margin-inline-start:auto}}
+@media(max-width:420px){#nav{gap:0}#nav>a,#mas summary{padding:0 11px;font-size:17px}.menu{width:min(320px,calc(100vw - 32px))}}
+</style>
+<style>
+#puerta{position:fixed;inset:0;z-index:15;overflow:auto;background:var(--nar);display:grid;place-items:center;padding:24px 16px}
+.pta{width:min(480px,100%);background:var(--bg);border-radius:22px;padding:30px 34px 34px;box-shadow:0 24px 70px #7a430055}
+.pta .cab{text-align:center;line-height:0}.pta .cab img{width:min(290px,80%);height:auto}
+.pta form{display:grid;gap:16px;padding-top:24px}.pta label{display:grid;gap:6px;font-weight:600}.pta p{margin:0}
+.pta input{min-height:54px;font-size:19px;padding:0 14px;font-weight:400}.pta .pri{min-height:56px;font-size:19px}
+.pta .cod{font:600 32px/1.2 Jost,sans-serif;letter-spacing:.3em;text-align:center;min-height:64px;font-variant-numeric:tabular-nums}
+.pta .qr{background:#fff;padding:14px;justify-self:center;line-height:0;border-radius:10px}.pta .qr svg{width:210px;height:210px}
+.pta code{font-size:16px;overflow-wrap:anywhere;user-select:all}.pta ol{margin:0;padding-inline-start:22px}
+@media(max-width:480px){.pta{padding:24px 20px 26px}}
+</style>
+<section id="puerta"><div class="pta"><div class="cab"><img class="cla" data-logo="claro" alt="Fichadas RRHH, Dropshipping Entregar"><img class="osc" data-logo="oscuro" alt="Fichadas RRHH, Dropshipping Entregar"></div><div id="pf"><form><p>Abriendo…</p></form></div></div></section>
+<header class="top"><div class="w">
+  <a class="marca" href="#inicio" aria-label="Fichadas RRHH, Dropshipping Entregar"><img class="cla" data-logo="claro" alt=""><img class="osc" data-logo="oscuro" alt=""></a>
+  <nav id="nav" aria-label="Secciones"><a href="#inicio">Fichadas</a><a href="#personas">Personas</a><details id="mas"><summary>Más opciones</summary><div class="menu">
+    <a href="#insumos"><strong>Insumos</strong><small>Yerba, café y azúcar por sector</small></a><a href="#tablero"><strong>Tablero</strong><small>Resumen para gerencia</small></a><a href="#revisar"><strong>Para revisar</strong><b id="nRev" hidden></b><small>Marcas que faltan, ausencias y extras</small></a><a href="#dia"><strong>Día a día</strong><small>Horarios, sábados y cortes de luz</small></a><a href="#resumen"><strong>Horas extra</strong><small>Al 50%, al 100% y viáticos</small></a><a href="#reglas"><strong>Reglas</strong><small>Feriados, sectores y usuarios</small></a></div></details></nav>
+  <button class="salir" data-a="salir">Salir</button>
+  <input type="file" id="archivo" accept=".dat,.txt,.csv,.xls,.xlsx,.log" hidden><input type="file" id="archivoL" accept=".csv,.txt,.xls,.xlsx" hidden><input type="file" id="archivoX" accept=".xlsx,.xlsm" hidden><input type="file" id="archivoP" accept=".csv,.txt,.xls,.xlsx" hidden>
+</div></header>
+<div class="sub"><div class="w"><div class="per"><button id="perA" aria-label="Período anterior">‹</button><span id="perT" class="num">Período</span><button id="perS" aria-label="Período siguiente">›</button></div><button id="btnCargar">Cargar bajada del fichero</button></div></div>
+<div class="aviso" id="aviso" hidden><div class="w"><span id="avisoT"></span><button id="btnEj" hidden>Probar con un archivo de ejemplo</button></div></div>
+
+<style>
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.barra h2{font-size:clamp(25px,3.2vw,34px);flex:6 1 280px}
+.barra .q{flex:1 1 190px;min-width:190px;max-width:260px}
+
+/* Inicio */
+.her{background:var(--nar);color:#231f1c;overflow:hidden}
+.her .w{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px 40px;align-items:center;padding-block:30px}
+.her h1{font-size:clamp(30px,4.1vw,48px);line-height:1.06}.her p{margin:10px 0 0;font-size:19px;max-width:46ch}
+.her .bts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.her button{color:#231f1c}.bg,.bg:not(:disabled):hover{min-height:58px;padding:0 26px;font:500 21px Jost,sans-serif;border-radius:99px;border:0;background:#fff}.bg.osq,.bg.osq:not(:disabled):hover{background:#231f1c;color:#fff}.bg:not(:disabled):hover{box-shadow:0 0 0 4px #ffffff80}
+.her :focus-visible{outline-color:#231f1c}
+.cif{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:18px}.cif span{font-size:17px;line-height:1.25}.cif b{display:block;font:500 36px/1.05 Jost,sans-serif;font-variant-numeric:tabular-nums}
+.bolsa,.bolsa:not(:disabled):hover{border:0;background:none;padding:0;height:auto;line-height:0;border-radius:24px}.bolsa svg{width:100%;height:auto;overflow:visible}
+.bolsa svg *{transform-box:view-box}.ag{transform-origin:232px 172px}.bolsa:hover .cu{transform:translateY(-6px)}.cu{transition:transform .25s}
+.gira .ah{animation:gi 6s linear infinite}.gira .am{animation:gi .9s linear infinite}.gira .ve{animation:ve .7s ease-in-out infinite alternate}@keyframes gi{to{transform:rotate(360deg)}}@keyframes ve{to{transform:translateX(-16px)}}
+.pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:22px 0 0;padding:0;list-style:none}.pas b{display:block;font:500 23px Jost,sans-serif}
+.avz{height:12px;border-radius:9px;background:#ffffff80;margin-top:22px;max-width:460px;overflow:hidden}.avz i{display:block;height:100%;background:#231f1c;border-radius:9px;transition:width .2s}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:4px 0 14px}.ctl .q{flex:1 1 220px;max-width:420px}.ctl input,.ctl select{min-height:50px;font-size:18px;border-radius:99px;padding:0 18px}
+.dosb{display:flex;background:var(--card);border-radius:99px;padding:4px;margin-inline-start:auto}.dosb button{border:0;background:none;border-radius:99px;min-height:44px;font-weight:500}.dosb [aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0002;font-weight:600}
+.falt{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;background:var(--card);border-radius:14px;padding:10px 18px;margin-bottom:14px}.falt button{border:0;background:none!important;color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:0}
+.gente{list-style:none;margin:0;padding:0}.gente>li{border-bottom:1px solid var(--line)}
+.pc{display:grid;grid-template-columns:108px minmax(0,1fr) 90px 170px 24px;gap:4px 18px;align-items:center;width:100%;min-height:72px;height:auto;border:0;border-radius:12px;background:none;text-align:start;padding:10px 14px;font-weight:400}
+.pc .id{justify-self:start;background:var(--card);border-radius:8px;padding:3px 12px;font-weight:600;font-variant-numeric:tabular-nums}
+.pc .no{font:500 22px/1.2 Jost,sans-serif}.pc .no small{display:block;font:400 16px/1.3 Figtree,sans-serif;color:var(--mute)}
+.pc .to2{text-align:end;font:500 24px/1.1 Jost,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.pc .di{text-align:end;color:var(--mute);white-space:nowrap}
+.pc::after{content:"";width:11px;height:11px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center;margin-top:-6px}.pc[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:6px}.pc[aria-expanded=true]{background:var(--card)}
+.cap{display:grid;grid-template-columns:108px minmax(0,1fr) 90px 170px 24px;gap:0 18px;padding:0 14px 8px;color:var(--mute);border-bottom:2px solid var(--nar)}.cap span:nth-child(3),.cap span:nth-child(4){text-align:end}
+.det{padding:4px 14px 20px 140px}.tdi{width:100%}.tdi th{font-size:16px;border-bottom:1px solid var(--campo);text-align:start}.tdi td{font-size:18px;text-align:start;padding:8px 10px}.tdi .hs{text-align:end}.tdi small{display:block;font-size:14px;color:var(--mute)}
+.tdi .fa,.tdi .fa:not(:disabled):hover{border:0;background:var(--elegido);border-radius:99px;min-height:40px;padding:0 16px;font-weight:600}.tdi .ed{border:0;background:none;color:var(--mute);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+.tdi .no2{font-weight:600}.det .bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ops{display:grid;gap:8px}.ops label{display:flex!important;gap:14px!important;align-items:center;border:1px solid var(--campo);border-radius:14px;padding:12px 16px;cursor:pointer}.ops label:has(:checked){background:var(--card);box-shadow:inset 0 0 0 2px var(--nar)}.ops small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+@media(max-width:860px){.her .w{grid-template-columns:minmax(0,1fr) 270px;gap:12px 20px;padding-block:22px}.pas{grid-template-columns:1fr;gap:14px}.det{padding-inline:14px}}
+@media(max-width:600px){.her .w{grid-template-columns:1fr}.bolsa{display:none}.her .bts{display:grid}.cap{display:none}.pc{grid-template-columns:auto minmax(0,1fr) 20px;padding:12px 4px}.pc .no{grid-column:1/3;grid-row:1}.pc .id{grid-row:2}.pc .to2{grid-row:2;grid-column:2}.pc .di{display:none}.pc::after{grid-row:1;grid-column:3}.dosb{margin:0;width:100%}.dosb button{flex:1}.ctl>*{flex:1 1 100%;max-width:none!important}.det{padding:0 0 18px}.tdi td,.tdi th{padding:8px 3px;font-size:15px;white-space:normal}.tdi .num{white-space:nowrap}.tdi .ed{font-size:14px;padding:0;min-width:0}.cif{gap:10px 26px}.cif b{font-size:30px}.tdi .fa{padding:0 10px;font-size:15px}}
+
+/* Cambio de IDs */
+.nus .ck{border-bottom:1px solid var(--line);padding:4px 2px}.nus .ck span{flex:1}.nus .ck b{white-space:nowrap}
+.nid{max-height:340px}.nid>div{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 2px}
+.falt.duda .lk{background:none!important;border:0;color:var(--link);text-decoration:underline;padding:7px 8px}
+/* Recuadro personal, avisos e insumos */
+.lado{display:grid;gap:14px;justify-items:center}.lado .bolsa{width:min(230px,100%)}
+.rec{width:100%;background:#fff;color:#231f1c;border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}.rec b{font:500 20px/1.2 Jost,sans-serif}.her .rec p{margin:2px 0 0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.rec button{border:1px solid #a8927a;background:#fff!important;border-radius:99px;font-weight:500;font-size:16px}
+dialog .df{position:sticky;bottom:0;background:var(--bg);padding-top:12px}@media(min-width:601px) and (max-width:860px){.rec{grid-template-columns:1fr}.rec button{justify-self:start}}
+textarea{font:400 17px/1.45 Figtree,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--campo);border-radius:10px;padding:10px;width:100%;resize:vertical}
+.mues{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.db .mues label{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-weight:500;font-size:15px;cursor:pointer;line-height:1.2;align-content:space-between}.mues input{position:absolute;opacity:0;inset:0;width:100%!important;height:100%!important;cursor:pointer}.mues label:has(:checked){box-shadow:0 0 0 3px var(--ink)}.mues label:has(:focus-visible){outline:3px solid var(--link);outline-offset:4px}.mues i{width:44px;height:44px;border-radius:50%}.mues em{font-style:normal;height:36px;line-height:36px}.mues u{text-decoration:none;display:block;width:78px;height:58px;background:var(--nar);border-radius:8px;overflow:hidden}
+.duda{display:grid;gap:10px;border:2px solid var(--nar);background:none}.duda .bts{display:flex;flex-wrap:wrap;gap:8px}.falt.duda button{background:var(--card)!important;border:1px solid var(--campo);color:var(--ink);text-decoration:none;padding:7px 18px;text-align:start;height:auto;line-height:1.3}.duda button b{display:block}.duda small{font-weight:400;color:var(--mute);font-size:15px}
+.secs{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:18px}.secs li{border:1px solid var(--line);border-radius:18px;padding:16px 18px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:4px}.secs h3{font-size:24px;font-weight:500}.secs p{margin:0}.secs .lleno{background:var(--card)}
+.lug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.lu,.lu:not(:disabled):hover{min-height:112px;height:auto;border-radius:14px;border:2px dashed var(--campo);background:none;display:grid;place-content:center;justify-items:center;gap:2px;padding:10px 8px;line-height:1.25;text-align:center}.lu:not(:disabled):not(.si):hover{border-style:solid;background:var(--card)}.lu.si,.lu.si:not(:disabled):hover{border:0;background:var(--nar);color:#231f1c}.lu svg{width:36px;height:36px}.lu small{font-weight:400;font-size:15px}.lu.no{color:var(--mute)}.lu b{font:500 19px/1.2 Jost,sans-serif}
+.its svg{width:32px;height:32px;flex:none}.its{margin-top:8px}
+
+/* La tarjeta del período */
+.tarj{--c:24px;--nom:148px;background:var(--card);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--campo) transparent}
+.tj{display:grid;grid-template-columns:var(--nom) repeat(var(--n),minmax(var(--c),1fr)) repeat(3,auto);position:relative;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
+.dc,.dc:not(:disabled):hover{position:relative;z-index:1;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;padding:13px 0 0;border:0;border-inline-start:1px solid var(--line);border-radius:0;background:transparent;line-height:1.2}
+.dc small{font-size:13px;font-weight:400;color:var(--mute)}.dc b{font-size:15px;font-weight:600}
+.dc.fs{background:light-dark(#ffe6c2,#3d3125)}
+.dc:not(:disabled):hover{background:var(--luz)}
+.dc[aria-pressed=true],.dc[aria-pressed=true]:not(:disabled):hover{background:var(--elegido)}.dc[aria-pressed=true] small{color:var(--ink)}
+.dc[aria-pressed=true]::before{content:"";position:absolute;top:-12px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bg)}
+.dc:focus-visible{outline-offset:-3px}
+.rl{grid-column:1/-1;border-top:1px solid var(--campo);pointer-events:none;z-index:2}
+.nm,.to{z-index:3;align-self:center;font-size:15px;line-height:1.2}
+.nm{grid-column:1/-1;position:sticky;inset-inline-start:0;justify-self:start;width:var(--nom);align-self:stretch;display:flex;align-items:center;background:var(--card);padding:0 10px 0 16px;border-top:1px solid var(--campo);overflow-wrap:anywhere}
+.nm.ti{align-items:flex-end;padding-bottom:8px;border:0;font-size:14px;color:var(--mute)}
+.nm.gr{font-weight:600}
+.to{min-width:max-content;white-space:nowrap;text-align:end;padding:0 10px 0 14px}.to:last-of-type{padding-inline-end:16px}
+.to.ti{align-self:end;padding-bottom:8px;font-size:14px;color:var(--mute)}.to.gr{font-weight:600}
+.ce{z-index:2;pointer-events:none;display:flex;flex-direction:column;gap:2px;padding:6px 4px 5px;width:100%;max-width:34px;justify-self:center}
+.ce i{min-height:5px;border-radius:1px}
+.pv{background:var(--sello)}.pr{background:repeating-linear-gradient(135deg,var(--sello) 0 3px,var(--card) 3px 6px);box-shadow:inset 0 0 0 1px var(--sello);min-height:8px!important}.pt{background:var(--roja)}.pf{background:var(--bg);border:2px solid var(--roja);min-height:7px!important}
+.ce.mu{gap:1px}.ce.mu i{min-height:4px!important}.ce.mu .pf,.ce.mu .pl{border-width:1px;min-height:5px!important}.ce .px{flex:none!important;margin-top:auto;height:9px}.px{background:var(--ink)}.pl{border:2px solid var(--campo);min-height:7px!important}
+.clave{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0 0;font-size:14px;color:var(--mute)}
+.clave span{display:flex;align-items:center;gap:7px}.clave i{width:12px;height:14px;border-radius:1px;flex:none}.clave .px,.clave .pl{height:9px}
+.dtj{margin-bottom:16px}
+
+/* Tablero */
+.lema{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:20px 36px;margin-bottom:18px}
+.lema h2{font-size:20px}.lema h2 b{display:block;font-size:clamp(46px,5vw,60px);line-height:1;letter-spacing:-.02em;margin-bottom:4px}
+.lema p{margin:6px 0 0;font-size:15px;line-height:1.4}
+.dato{border-top:2px solid var(--ink);padding-top:8px}.dato h3{font:600 15px/1.3 Figtree,sans-serif}
+.dato>b{display:block;font:700 30px/1.15 Jost,Futura,sans-serif;margin-top:4px}.dato>b small{font:500 15px Figtree,sans-serif}
+.dato.dob>b{font-size:24px;line-height:1.2}
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px 48px;margin-top:24px}
+.duo h3{font-size:21px}
+.tdia{display:flex;align-items:center;gap:8px}.tdia h3{flex:1}.tdia button{padding:0;width:44px;flex:none}
+.duo p{margin:2px 0 0}
+.ph{position:relative;display:grid;grid-template-columns:repeat(var(--h),minmax(0,1fr));height:150px;margin:18px 0 0 26px;border-bottom:2px solid var(--ink)}
+.ph .gl{position:absolute;inset-inline:0;border-top:1px solid var(--line);pointer-events:none}.ph .gl b{position:absolute;inset-inline-end:calc(100% + 8px);top:-10px;font:14px/20px Figtree,sans-serif;color:var(--mute)}
+.hc{position:relative;z-index:1}.hc s,.hc u{position:absolute;bottom:0;border-radius:2px 2px 0 0}
+.hc s{inset-inline:1px;background:var(--card);border:1px solid var(--campo);border-bottom:0}.hc u{inset-inline:22%;background:var(--sello)}
+.hc:hover s{background:var(--line)}
+.eh{display:grid;grid-template-columns:repeat(var(--h),minmax(0,1fr));margin:2px 0 0 26px;font-size:14px;color:var(--mute)}.eh span{white-space:nowrap;width:0;transform:translateX(-1ch)}
+.xs tfoot .an td{font-weight:400;border-top:1px solid var(--line);color:var(--mute);white-space:normal;padding-block:6px}.xs tfoot td{padding-block:8px}.xs{width:100%;margin-top:8px}.xs th{white-space:nowrap}.xs td,.xs th{padding:8px 0 8px 14px}.xs .name{padding-inline-start:0}.xs td:nth-child(2){width:46%}
+.xb{display:flex;gap:2px;height:16px}.xb i{display:block;border-radius:0 2px 2px 0;min-width:3px}.a50{background:var(--x50)}.a100{background:var(--x100)}
+.xs th i{display:inline-block;width:12px;height:12px;margin-inline-end:6px;border-radius:1px}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:8px 12px;border-radius:10px;max-width:280px}
+@media(max-width:1000px){.tarj{--c:26px;--nom:132px}}
+@media(max-width:860px){.duo{grid-template-columns:1fr}.lema{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}.lema>:first-child{grid-column:1/-1}}
+@media(max-width:600px){.tarj{--c:32px;--nom:118px}.nm{font-size:14px;padding:0 6px 0 10px}.lema{grid-template-columns:1fr 1fr;gap:16px 18px}.lema .dob{grid-column:1/-1}.dato.dob>b{display:inline-block;margin-inline-end:18px}.duo{margin-top:18px}}
+
+.seg{display:flex;gap:0;margin-bottom:12px;border-bottom:1px solid var(--campo)}.seg button{border:0;border-radius:0;border-bottom:4px solid transparent;background:none}.seg [aria-selected=true]{border-color:var(--link)}
+.herr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-6px 0 14px}.herr button{font-weight:500;font-size:15px}
+.caso.ext{grid-template-columns:220px minmax(0,1fr) auto}.xd{display:flex;flex-wrap:wrap;gap:4px}.xd button{padding:0 10px;font-weight:400;font-size:14px;white-space:nowrap}.caso .xd b{display:inline}.caso .th{align-self:center;font:700 20px Jost,Futura,sans-serif;margin-inline-end:6px}
+.caso select{max-width:220px}
+.cits{max-height:300px;overflow:auto;border-block:1px solid var(--line);display:grid}.cits .ck{min-height:44px}.cits small{display:block;color:var(--mute);font-size:14px}
+.cit{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px;gap:6px;align-items:center}.cit input[type=time]{padding:0 6px}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.sec .ck{grid-column:2;display:flex;gap:8px;align-items:center;min-height:36px;font-size:15px}
+.aus,.masd{display:grid;gap:12px}.idn{grid-template-columns:150px 1fr}.det .ed,.db .ed{border:0;background:none;color:var(--link);text-decoration:underline;text-underline-offset:3px}.db input,.db select,.pta input{font-weight:400}.pta .cod{font-weight:700}
+@media(max-width:860px){.caso.ext{grid-template-columns:130px minmax(0,1fr) auto}.top .w{column-gap:12px}.top .cargar{padding:0 12px!important}.per span{padding:0 4px}}@media(max-width:700px){.caso.ext{grid-template-columns:1fr}}@media(max-width:480px){.cit{grid-template-columns:1fr 1fr}.cit .ck{grid-column:1/-1}}
+@media(max-width:600px){.salir{padding:0 12px}.cargar{flex:1;width:auto!important}}
+
+/* Día a día */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px;gap:8px}
+.figs button{text-align:start;padding:6px 14px;height:auto;min-height:52px;font-weight:500;line-height:1.2;display:flex;align-items:center;gap:10px}
+.figs b{flex:none;font:700 28px/1 Jost,Futura,sans-serif}
+.figs button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#231f1c}.figs button[aria-pressed=true] b{color:#231f1c}
+.g{display:grid;grid-template-columns:minmax(150px,1.3fr) 108px 74px 74px minmax(180px,2.4fr) 64px 104px minmax(118px,1fr);gap:0 14px;align-items:center}
+.gh{font-size:14px;color:var(--mute);padding:0 10px 6px;border-bottom:2px solid var(--ink)}
+.eje{position:relative;height:20px;font-size:14px}.eje i{position:absolute;transform:translateX(-50%);font-style:normal}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{border-bottom:1px solid var(--line)}
+.fila{width:100%;height:auto;min-height:58px;border:0;border-radius:0;background:transparent;text-align:start;font-weight:400;padding:8px 10px}
+.fila .p b{display:block;font-weight:600;line-height:1.25}.fila .p small{font-size:14px;color:var(--mute)}
+.fila .h{font:600 18px/1.3 Jost,Futura,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+.tira{position:relative;height:26px;display:block}
+.tira s{position:absolute;top:0;bottom:0;background:var(--card);border:1px solid var(--campo);border-radius:2px}
+.tira u{position:absolute;top:7px;bottom:7px;background:var(--sello)}
+.tira u.x{background:var(--x50)}.tira u.c{background:var(--x100)}
+.tira i{position:absolute;top:2px;bottom:2px;width:3px;margin-inline-start:-1px;background:var(--ink);border-radius:1px}
+.tira i.q{background:var(--bg);border:2px solid var(--roja);width:12px;margin-inline-start:-6px;top:5px;bottom:5px;border-radius:2px}
+.clave .k1{background:var(--card);border:1px solid var(--campo);width:22px}.clave .k2{background:var(--sello);width:22px;height:10px}.clave .k3{background:var(--x50);width:14px;height:10px}.clave .k4{background:var(--x100);width:14px;height:10px}
+.l{display:none;font-size:13px;color:var(--mute)}
+.vacio{background:var(--card);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);padding:32px 28px;max-width:680px}
+.vacio h2{font-size:26px;margin-bottom:8px}.vacio button{margin:12px 12px 0 0}
+@media(max-width:940px){
+ .gh{display:none}.lista{border-top:2px solid var(--ink)}
+ .fila{grid-template-columns:minmax(0,1.5fr) 1fr 1fr minmax(0,1.1fr);gap:6px 10px;padding:12px 4px}
+ .fila .tr .l,.fila .ex .l{display:inline;margin-inline-end:8px}
+ .fila .hr{display:none}.fila .t{grid-column:1/-1;grid-row:2}.fila .l{display:block}
+ .fila .tr,.fila .ex{grid-row:3}.fila .tr{grid-column:1/3}.fila .ex{grid-column:3/-1}.fila .es{grid-row:1;grid-column:4}
+}
+@media(max-width:760px){.figs{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.barra h2{flex-basis:100%}.fila .p small{display:block;line-height:1.3}.fila{padding:10px 4px}.barra .q{max-width:none;flex-basis:100%}.figs button{padding:6px 10px;font-size:15px}.barra #sector{flex:1 1 100%}.barra #fecha{flex:1 1 150px}}
+.caso{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 4px}
+.caso b{display:block;font-weight:600}.acc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button[aria-pressed=true]{background:var(--btn);color:#231f1c;border-color:var(--btn)}
+@media(max-width:700px){.caso{grid-template-columns:1fr}.acc{justify-content:flex-start}}
+.scroll{overflow-x:auto}.o3 :is(th,td):nth-child(3),.o6 :is(th,td):nth-child(6),.o7 :is(th,td):nth-child(7){display:none}
+table{border-collapse:collapse;width:100%}
+th{font-size:14px;color:var(--mute);font-weight:500;text-align:end;border-bottom:2px solid var(--ink);padding:6px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:4px 10px;text-align:end;white-space:nowrap}
+th.name,td.name,th.s,td.s{text-align:start}
+td.name button{border:0;background:none!important;padding:0;text-align:start;text-decoration:underline;text-decoration-color:var(--campo);text-underline-offset:4px;white-space:normal}
+tbody tr:hover td{background:var(--card)}
+tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink);padding-block:10px}
+@media(max-width:760px){table{font-size:15px}td,th{padding:4px 6px}}
+@media(max-width:600px){table{font-size:14px}td,th{padding:4px 8px}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg)}}
+.nota{font-size:14px;color:var(--mute);max-width:75ch}
+.reg{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px 24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.reg small{display:block;color:var(--mute);font-size:14px}.reg input:not([type=checkbox]){width:100%}.reg input[type=checkbox]{justify-self:end}
+.dos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 48px}
+@media(max-width:860px){.dos{grid-template-columns:1fr;gap:32px}}
+@media(max-width:480px){.reg{grid-template-columns:minmax(0,1fr) 116px}}
+.fer{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.dos h3{font-size:22px;margin-bottom:6px}
+dialog{border:0;border-radius:10px;padding:0;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 16px 48px #0008}
+dialog::backdrop{background:#231f1c99}
+.dh{background:var(--card);padding:18px 28px 16px 20px;border-bottom:1px solid var(--campo)}.dh h2{font-size:24px}.dh p{margin:4px 0 0}
+.db{padding:18px 20px;display:grid;gap:14px}.db p{margin:0}
+.db label{display:grid;gap:4px;font-weight:600;font-size:15px}.db label.mx{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;font-weight:500;margin-top:8px}.db input[type=radio]{min-height:0;width:22px;height:22px;accent-color:var(--btn);flex:none}.db [role=radiogroup] label{min-height:44px}summary{cursor:pointer;padding:10px 0;min-height:44px}.db label.ck{display:flex;gap:10px;align-items:center;font-weight:500}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.df{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:0 20px 20px}
+.df .iz{margin-inline-end:auto}
+.dias{display:flex;flex-wrap:wrap;gap:6px}.dias label{display:flex;flex-direction:column;align-items:center;font-size:14px;gap:4px;background:var(--card);padding:8px 10px;border-radius:10px}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid var(--line);padding:12px 0}.cnt b{display:block;font:700 30px/1.1 Jost,Futura,sans-serif}.cnt span{font-size:15px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;max-width:calc(100vw - 32px);z-index:9}
+body.suelta::after{content:"Soltá la bajada acá";position:fixed;inset:12px;border:4px dashed #231f1c;background:#f99d1cf2;color:#231f1c;display:grid;place-items:center;font:700 32px Jost,sans-serif;z-index:20}
+</style>
+<div id="heroe"></div>
+<main class="w" id="main"><p class="mute">Cargando fichadas…</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="tip" aria-hidden="true" hidden></div>
+
+<style>
+.lk{background:none;border:0;padding:8px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+#esperan,#sinred{padding:12px 20px;text-align:center;background:#231f1c;color:#fff}#esperan a{color:#fff;font-weight:700}[hidden]{display:none!important}
+.nu{list-style:none;margin:0;padding:0}.nu li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.nu b{flex:1 1 200px}
+</style>
+<script>document.body.insertAdjacentHTML('afterbegin','<div id="sinred" role="status" hidden>Sin conexión. Se sigue intentando: no cierres esta pantalla.</div><div id="esperan" hidden><span id="esperanT"></span> <a href="#reglas">Ver</a></div>')</script>
+<script src="supabase.js?v=3b56080d"></script>
+<script src="logo.js"></script>
+<script>document.querySelectorAll("[data-logo]").forEach(i=>i.src=LOGO[i.dataset.logo])</script>
+<script src="qrcode.js"></script>
+<script src="nube.js?v=ef10aa17"></script>
+<script id="motor">
+/* Motor de fichadas: lee el archivo, arma entrada y salida, calcula horas. No toca la pantalla. */
+const Motor=(()=>{
+const pad=n=>String(n).padStart(2,'0');
+const dn=iso=>{const[y,m,d]=iso.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
+const dow=n=>(((n+4)%7)+7)%7; // 0 = domingo
+const t2m=t=>{const m=/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]\.?\s*m)?/i.exec(t||'');return m?(m[3]?+m[1]%12+(/^p/i.test(m[3])?12:0):+m[1])*60+ +m[2]:null};
+const m2t=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const dur=m=>{m=Math.round(m);return Math.floor(m/60)+':'+pad(m%60)};
+const normId=s=>{s=String(s??'').trim().replace(/^(\d+)\.0+$/,'$1');return /^\d+$/.test(s)?s.replace(/^0+(?=\d)/,''):s.replace(/[^\w-]/g,'')};
+const REGLAS={tolerancia:10,repetidas:5,bloque:15,sabado:'13:00',temprano:false,pausas:false,vyc:4,corte:25,feriados:{},autoriza:true,citaExtra:false,citacion:{},jefes:{}};
+
+function filas(txt){
+  const ls=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim());
+  const c=ch=>ls.slice(0,30).reduce((a,l)=>a+l.split(ch).length-1,0);
+  const best=['\t',';',',','|'].map(ch=>[c(ch),ch]).sort((a,b)=>b[0]-a[0])[0];
+  const sep=best[0]>=Math.min(ls.length,30)*.6?best[1]:null;
+  return ls.map(l=>(sep?l.match(new RegExp(`(?:^|\\${sep})(?:\\s*"(?:[^"]|"")*"\\s*|[^\\${sep}]*)`,'g')).map((x,i)=>i||x[0]===sep?x.replace(sep,''):x):l.trim().replace(/(\d)\s+([ap])\.?\s*m\.?(?=\s|$)/gi,'$1$2m').split(/\s+/)).map(x=>x.trim().replace(/^"(.*)"$/,'$1')));
+}
+const reF=/(?:^|\s)(\d{1,4})[-\/.](\d{1,2})[-\/.](\d{1,4})(?=$|[\sT,])/, reH=/(\d{1,2}):(\d{2})(?::\d{2})?(?:\.\d+)?\s*(?:([ap])\.?\s*m\.?)?/gi;
+const sin=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const esId=h=>/^(id|pin|legajo|codigo|ac[- ]?no\.?|nro\.?|numero|no\.?|n[°º]\.?)$|legajo|\bid\b|enroll|user ?id|person ?id|ac-no|emp.*(no|cod)|(nro|numero|n[°º]).*(usuario|empleado|tarjeta)/.test(h);
+const esNom=h=>/nombre|name|apellido|^empleado$/.test(h);
+const colId=h=>{const c=h.map((x,j)=>j).filter(j=>(esId(h[j])||/^en ?no\.?$/.test(h[j]))&&!/disposit|equipo|terminal|maquina|device|mchn/.test(h[j]));return c.find(j=>/legajo|ac[- ]?no|^en ?no|enroll|^pin$|(user|person) ?id|\bid\b.*(usuario|empleado|persona)/.test(h[j]))??c.find(j=>/\bid\b|emp/.test(h[j]))??c[0]??-1};
+function encabezado(rs,otro){
+  for(let i=0;i<Math.min(15,rs.length);i++){const h=rs[i].map(sin),k=colId(h);if(k>=0&&h.some((x,j)=>j!==k&&otro.test(x))&&!h.some(x=>reF.test(x)))return{i,h,id:k,nom:h.findIndex((x,j)=>j!==k&&esNom(x))}}
+  return null;
+}
+function leer(rs){
+  const H=encabezado(rs,/fecha|hora|date|time|marca|fichada|entrada/);
+  const fuera=H?H.h.map(x=>/total|trabaj|horas|extra|turno|horario|normal|excep|ausen|jornada|durac|descanso|retardo|tardan|\blate|early|absent|work|\bot\b|overtime|duty|real/.test(x)||/tarde/.test(x)&&!/^(entrada|salida|ingreso|egreso)/.test(x)):[];
+  const crudas=[],nombres={},varios={};let malas=0;const ejemplo=[];
+  rs.forEach((r,i)=>{
+    if(H&&i<=H.i)return;r=r.map((c,j)=>/^[ap]\.?\s*m\.?$/i.test(r[j+1]||'')?c+' '+r[j+1]:c);
+    let f=null;const hs=[];let kF=-1;
+    r.forEach((c,j)=>{
+      if(H&&(j===H.id||j===H.nom||fuera[j]))return;
+      const a=reF.exec(c);let resto=c;
+      if(a&&!f){f=a;kF=j;resto=c.slice(a.index+a[0].length)}
+      if(/^[\sT,]*(\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\s*([ap]\.?\s*m\.?)?[\s,;\-]*)+$/i.test(resto))for(const m of resto.matchAll(reH)){let h=+m[1];const ap=(m[3]||'').toLowerCase();if(ap==='p'&&h<12)h+=12;if(ap==='a'&&h===12)h=0;if(h<24&&+m[2]<60)hs.push(h*60+ +m[2])}
+    });
+    let id=H?r[H.id]:r.slice(0,kF<0?r.length:kF).find(c=>/^\d{1,12}$/.test(c));
+    id=normId(id);
+    if(!f||!hs.length||!id){malas++;return}
+    if(H&&H.nom>=0&&r[H.nom]){const n=r[H.nom],v=varios[id]??={};v[n]=(v[n]||0)+hs.length;if(!nombres[id]||v[n]>v[nombres[id]])nombres[id]=n}
+    crudas.push({id,a:f[1],b:f[2],c:f[3],hs});
+    if(ejemplo.length<3)ejemplo.push(r.filter(Boolean).join('  '));
+  });
+  // Fechas en día/mes salvo que el archivo demuestre lo contrario
+  const cortas=crudas.filter(x=>x.a.length<3);
+  const yy=new Date().getFullYear()%100,ymd=cortas.length&&cortas.every(x=>x.c.length<3&&Math.abs(x.a-yy)<2)&&cortas.some(x=>Math.abs(x.c-yy)>1),mdy=!ymd&&!cortas.some(x=>+x.a>12)&&cortas.some(x=>+x.b>12);
+  const marcas=[],par=H&&H.h.some(x=>/salida|egreso|\bout\b/.test(x));
+  for(const x of crudas){let y,m,d;if(x.a.length>2){y=+x.a;m=+x.b;d=+x.c}else{y=+x.c;if(y<100)y+=2000;[d,m]=mdy?[+x.b,+x.a]:[+x.a,+x.b];if(ymd){y=2000+ +x.a;m=+x.b;d=+x.c}}
+    const t=Date.UTC(y,m-1,d);if(m<1||m>12||d<1||new Date(t).getUTCDate()!==d||y<2000||y>2100){malas++;continue}
+    let k=0,q=-1;for(const h of x.hs){if(par&&h<q)k=1;q=h;marcas.push({id:x.id,d:t/864e5+k,m:h})}}
+  return{marcas,nombres,varios,malas,mdy,ejemplo};
+}
+const lindo=s=>(s=String(s).trim(),s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s,'-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s);
+function leerPersonas(rs){
+  const H=encabezado(rs,/nombre|name|apellido|empleado/);if(!H)return null;
+  const col=re=>H.h.findIndex(x=>re.test(x)),cS=col(/sector|area|depart/),cE=col(/entrada|ingreso|desde/),cX=col(/salida|egreso|hasta/),cC=col(/^conv/),cN=col(/^t\.?n\.?$|noche/);if(H.h.some(x=>/fecha|dia trab/.test(x)))return null;
+  return rs.slice(H.i+1).map(r=>({id:normId(r[H.id]),nombre:lindo(String(r[H.nom]??'').trim()),conv:cC>=0?String(r[cC]??'').trim():'',tn:cN>=0&&!!String(r[cN]??'').trim(),sector:cS>=0?String(r[cS]??'').trim():'',in:cE>=0&&t2m(r[cE])!=null?m2t(t2m(r[cE])):'',out:cX>=0&&t2m(r[cX])!=null?m2t(t2m(r[cX])):''})).filter(p=>p.id&&p.nombre);
+}
+
+// Si cambió de turno, hist guarda los horarios anteriores con su último día
+const turno=(p,n)=>{if(!p||!p.hist)return p;const f=iso(n),v=p.hist.filter(x=>x.hasta>=f).sort((a,b)=>a.hasta<b.hasta?-1:1)[0];return v?{...p,...v}:p};
+function horario(p,n,cfg){
+  p=turno(p,n);if(!p||!p.in||!p.out)return null;
+  const w=dow(n);if(!(p.dias||'0111110').charAt(w).match(/1/))return null;
+  let a=p.in,b=p.out;if(w===6&&p.sin&&p.sout){a=p.sin;b=p.sout}
+  const s=t2m(a);let e=t2m(b);if(e<=s)e+=1440;return{s,e};
+}
+// La jornada empieza en la mitad del descanso entre dos turnos (04:00 si no tiene horario)
+const inicio=p=>{if(!p||!p.in||!p.out)return 180;const a=t2m(p.in),d=((t2m(p.out)-a+1440)%1440)||1440;return Math.round(a-(1440-d)/2)};
+// Límite entre la jornada anterior y la de D, también cuando cambia de turno de un día al otro
+const limite=(p,D,v)=>{const ef=n=>{const q=turno(p,n);return q&&dow(n)===6&&q.sin&&q.sout&&(q.dias||'')[6]==='1'?{...q,in:q.sin,out:q.sout}:q},b=ef(D),a=ef(D-1);if(!b||!b.in||!b.out||!a||!a.in||!a.out)return inicio(b);if(t2m(b.out)>t2m(b.in)&&t2m(a.out)>t2m(a.in)&&t2m(b.in)>=90)return Math.min(180,t2m(b.in)-90);const s=t2m(b.in),i=t2m(a.in),e=i+(((t2m(a.out)-i+1440)%1440)||1440)-1440;return s>e?Math.round((s+e)/2):v.some(t=>Math.abs(t-(D-1)*1440-i)<=180)?e+120:inicio(b)};
+// Reparte las marcas de cada ID en jornadas. Un turno noche queda entero en el día en que empezó.
+function indexar(dias,personas,cfg){
+  const abs={};let min=Infinity,max=-Infinity;const con=new Set();
+  for(const[f,x]of dias){const d=dn(f);for(const id in x){for(const t of x[id]){const m=t2m(t);if(m==null)continue;(abs[id]??=[]).push(d*1440+m)}if(x[id].length){con.add(d);if(d<min)min=d;if(d>max)max=d}}}
+  const por={},ult={};let ultima=-Infinity;
+  for(const id in abs){
+    const v=abs[id].sort((a,b)=>a-b),o=por[id]={},u=ult[id]={},p=personas.get(id);let aD=0;let ant=-1e9;
+    for(const t of v){if(t>ultima)ultima=t;if(t-ant<cfg.repetidas){u[aD]=t-aD*1440;continue}ant=t;let D=Math.floor(t/1440);if(t<D*1440+limite(p,D,v))D--;else if(t>=(D+1)*1440+limite(p,D+1,v))D++;aD=D;u[D]=t-D*1440;(o[D]??=[]).push(t-D*1440)}
+  }
+  return{por,ult,min,max,con,ultima};
+}
+function repartir(a,b,D,cfg){ // minutos fuera de horario: 50% o 100% según el momento
+  let h50=0,h100=0;const sab=t2m(cfg.sabado)??780;
+  while(a<b){const k=Math.floor(a/1440),n=D+k,fin=Math.min(b,(k+1)*1440),w=dow(n);
+    if(cfg.feriados[iso(n)]||w===0)h100+=fin-a;
+    else if(w===6){const c=k*1440+sab;h50+=Math.max(0,Math.min(fin,c)-a);h100+=Math.max(0,fin-Math.max(a,c))}
+    else h50+=fin-a;
+    a=fin}
+  return{h50,h100};
+}
+function dia(p,id,D,ix,cfg,aj,ci){ // ci: citación de ese día, con su propio horario
+  p=turno(p,D);
+  const hs=aj&&aj.tipo==='horas'; // una corrección puede traer el turno que hizo ese día (tin, tout)
+  const s=hs&&aj.tin&&aj.tout?horario({in:aj.tin,out:aj.tout,dias:'1111111'},D,cfg):ci?horario({in:ci.in,out:ci.out,dias:'1111111'},D,cfg):p&&dow(D)===6&&cfg.citacion[p.sector]?null:horario(p,D,cfg);
+  const fer=cfg.feriados[iso(D)]||'',ms=(ix.por[id]||{})[D]||[];
+  const r={id,D,s,fer,ms,in:null,out:null,h:0,nor:0,h50:0,h100:0,tarde:0,antes:0,previa:0,vyc:0,est:'',aj};
+  if(aj&&!hs){r.est=ms.length>(aj.vistas||0)?'conflicto':'lic';return r}
+  if(hs){const b=s||(p&&p.in?horario({...p,dias:'1111111'},D,cfg):null),noche=b&&b.e>1440;let a=t2m(aj.in),o=t2m(aj.out);
+    if(noche&&a!=null&&Math.abs(a+1440-b.s)<Math.abs(a-b.s))a+=1440;else if(b&&a!=null&&b.s+1440-a<=180)a-=1440;if(a!=null&&o!=null)while(o<=a)o+=1440;r.in=a;r.out=o}
+  else if(ms.length>=2){r.in=ms[0];r.out=Math.max(ms[ms.length-1],ix.ult[id][D])}
+  else if(ms.length===1){const c=s||(p&&p.in?horario({...p,dias:'1111111'},D,cfg):null);if(c&&ms[0]>(c.s+c.e)/2)r.out=Math.max(ms[0],ix.ult[id][D]);else r.in=ms[0]}
+  if(r.in==null&&r.out==null){
+    r.est=fer?'feriado':!s?'franco':!ix.con.has(D)||D>ix.max||(D*1440+s.s+60>ix.ultima)?'nada':p.desde&&iso(D)<p.desde?'nada':'ausente';return r}
+  if(s&&r.in!=null&&!fer&&r.in>s.s+cfg.tolerancia)r.tarde=r.in-s.s;
+  if(r.out==null){const e=s?s.e:r.in+540;r.est=D*1440+e+30>ix.ultima?'turno':'sinsalida';return r}
+  if(r.in==null){r.est='sinentrada';return r}
+  const temp=hs&&aj.temp!=null?aj.temp:cfg.temprano,a=s&&!temp?Math.max(r.in,Math.min(s.s,r.out)):r.in;
+  if(s&&!temp&&r.in<s.s)r.previa=s.s-r.in;
+  // Tramos trabajados: uno solo, o varios si se descuentan las pausas marcadas
+  let tr=[[a,r.out]];if(!hs&&cfg.pausas&&ms.length>=4&&ms.length%2===0){tr=[];for(let i=0;i<ms.length;i+=2)tr.push([Math.max(a,ms[i]),i+2>=ms.length?r.out:ms[i+1]])}
+  for(const[x,y]of tr){if(y<=x)continue;r.h+=y-x;const ex=[];
+    if(s&&!(ci&&cfg.citaExtra)){const na=Math.max(x,s.s),nb=Math.min(y,s.e);
+      if(nb>na){let f=0;for(let k=Math.floor(na/1440);k*1440<nb;k++)if(cfg.feriados[iso(D+k)])f+=Math.min(nb,(k+1)*1440)-Math.max(na,k*1440);r.nor+=nb-na-f;r.h100+=f}
+      if(x<s.s)ex.push([x,Math.min(s.s,y)]);if(y>s.e)ex.push([Math.max(x,s.e),y])
+    }else ex.push([x,y]);
+    for(const[c,d]of ex){const q=repartir(c,d,D,cfg);r.h50+=q.h50;r.h100+=q.h100}}
+  if(s&&!fer&&r.out<s.e-cfg.tolerancia)r.antes=s.e-r.out;
+  // El redondeo mira el total de extras del día y después lo reparte entre 50% y 100%
+  const B=Math.max(1,cfg.bloque),tot=Math.floor((r.h50+r.h100)/B)*B,m50=r.h50%B,m100=r.h100%B;r.h50-=m50;r.h100-=m100;
+  if(r.h50+r.h100<tot){if(m100>=m50)r.h100+=B;else r.h50+=B}
+  r.vyc=r.h>=cfg.vyc*60?1:0;r.est='ok';
+  if(!hs){
+    if(r.h>14*60)r.est='largo';
+    else if(cfg.pausas&&ms.length>2&&ms.length%2)r.est='impar';
+    else if(s&&!fer&&Math.abs(r.in-s.s)>=150&&Math.abs(r.out-s.e)>=120&&(r.in>s.s)===(r.out>s.e))r.est='otroturno';
+    else if(r.previa>=30)r.est='temprano';
+    else if(r.antes>=30)r.est='antes'}
+  return r;
+}
+function periodo(D,corte){ // período que contiene a D: del día siguiente al corte hasta el corte
+  const x=new Date(D*864e5);let y=x.getUTCFullYear(),m=x.getUTCMonth();if(x.getUTCDate()>corte)m++;
+  const ult=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate(),f=(y,m)=>Date.UTC(y,m,Math.min(corte,ult(y,m)))/864e5;
+  const pm=new Date(Date.UTC(y,m-1,1));
+  return{a:f(pm.getUTCFullYear(),pm.getUTCMonth())+1,b:f(new Date(Date.UTC(y,m,1)).getUTCFullYear(),new Date(Date.UTC(y,m,1)).getUTCMonth())};
+}
+function sugerir(id,dias,noche){ // horario probable según sus marcas de lunes a viernes, con 10 minutos de margen
+  const e=[],x=[],se=[],sx=[],w=[0,0,0,0,0,0,0];
+  for(const[f,o]of dias){const d=dow(dn(f)),v=(o[id]||[]).map(t2m).sort((a,b)=>a-b);if(!v.length)continue;w[d]++;
+    if(noche){for(const t of v)t>=900?e.push(t):t<=720&&x.push(t)}
+    else if(d===6){if(v.length>1&&v[v.length-1]-v[0]>120){se.push(v[0]);sx.push(v[v.length-1])}}
+    else if(d>0&&d<6){if(v.length>1&&v[v.length-1]-v[0]>180){e.push(v[0]);x.push(v[v.length-1])}else if(v.length===1&&v[0]<780)e.push(v[0])}}
+  const med=v=>{v.sort((a,b)=>a-b);return v[Math.floor(v.length/2)]};
+  const ent=v=>v.length?m2t(Math.ceil((med(v)-10)/30)*30):'',sal=v=>v.length?m2t(Math.floor((med(v)+10)/30)*30):'';
+  const o={in:ent(e),out:sal(x),sin:'',sout:'',dias:noche?'1111110':w[6]>0&&w[6]>=Math.max(...w)/2?'0111111':'0111110'};
+  if(o.dias==='0111111'&&se.length){o.sin=ent(se);o.sout=sal(sx);if((o.sin===o.in&&o.sout===o.out)||o.sin>=o.sout)o.sin=o.sout=''}
+  return o;
+}
+return{pad,dn,iso,dow,t2m,m2t,dur,normId,REGLAS,filas,leer,leerPersonas,lindo,horario,turno,indexar,dia,periodo,sugerir,sin};
+})();
+if(typeof module!=='undefined')module.exports=Motor;
+</script>
+
+<script id="macheo">
+/* Macheo con el Excel de RRHH: escribe solo entrada y salida dentro del archivo original.
+   Se edita el XML de cada hoja, así fórmulas, colores, anchos y gráficos quedan como estaban. */
+const Macheo=(()=>{
+const M=Motor,sin=M.sin,NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const pal=s=>sin(s).replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(Boolean);
+// Empareja un nombre del Excel con una persona: exacto, probable (hay que confirmar) o ninguno
+function emparejar(nombre,personas,alias={}){
+  const a=pal(nombre),k=a.slice().sort().join(' ');if(!a.length)return{id:'',seg:0};
+  if(alias[k]&&personas.some(p=>p.id===alias[k]))return{id:alias[k],seg:2};
+  const ex=personas.filter(p=>pal(p.nombre).sort().join(' ')===k);if(ex.length===1)return{id:ex[0].id,seg:2};if(ex.length>1)return{id:'',seg:0};
+  const pr=personas.filter(p=>{const b=pal(p.nombre),us=new Set();return a.every(x=>{const i=b.findIndex((y,j)=>!us.has(j)&&(y===x||(x.length>=3&&y.startsWith(x))||(y.length>=3&&x.startsWith(y))));if(i<0)return false;us.add(i);return true})});
+  return pr.length===1?{id:pr[0].id,seg:1}:{id:'',seg:0};
+}
+const clave=n=>pal(n).sort().join(' ');
+const COL={fecha:/^(fecha|date|dias?)$|fecha|^dia /,in:/entrada|ingreso|^entro$|hora (de )?ent/,out:/salida|egreso|^salio$|hora (de )?sal/,id:/^(id|legajo|nro\.? ?legajo|n[°º] ?legajo|pin)$|legajo/,nom:/nombre|apellido|empleado|persona/,obs:/observ|novedad|^estado$/};
+const txt=c=>c?String(c.w??c.v??'').trim():'';
+function fechaDe(c,per,wb1904){ // celda → número de día; acepta fecha, "24/12", "24/12/2026" o solo el día
+  if(!c||c.v==null||c.v==='')return null;
+  if(c.t==='d'){const d=c.v;return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5}
+  if(c.t==='n'){if(c.v>=1&&c.v<=31&&Number.isInteger(c.v)&&!(c.z&&XLSX.SSF.is_date(c.z)&&c.v>31)){return enPer(c.v,null,per)}if(c.v>20000&&c.v<80000)return Math.floor(c.v)+(wb1904?1462:0)-25569;return null}
+  const s=String(c.v).trim();let m=/(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);if(m)return Date.UTC(+m[1],m[2]-1,+m[3])/864e5;
+  m=/(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?/.exec(s);if(m){if(m[3])return Date.UTC(+m[3]<100?2000+ +m[3]:+m[3],m[2]-1,+m[1])/864e5;return enPer(+m[1],+m[2],per)}
+  m=/^\D*(\d{1,2})$/.exec(s);return m?enPer(+m[1],null,per):null}
+function enPer(d,m,per){const v=[];for(let n=per.a;n<=per.b;n++){const x=new Date(n*864e5);if(x.getUTCDate()===d&&(m==null||x.getUTCMonth()+1===m))v.push(n)}return v.length===1?v[0]:null}
+const minDe=c=>{if(!c||c.v==null||c.v==='')return null;if(c.t==='n'){const f=((c.v%1)+1)%1;return Math.round(f*1440)%1440}return M.t2m(String(c.v).trim())};
+
+function analizar(buf,per,personas,alias){
+  const wb=XLSX.read(buf,{cellNF:true,cellFormula:true}),w04=!!wb.Workbook?.WBProps?.date1904,hojas=[],salt=[];
+  for(const nm of wb.SheetNames){
+    const ws=wb.Sheets[nm];if(!ws['!ref'])continue;const R=XLSX.utils.decode_range(ws['!ref']),at=(r,c)=>c==null?undefined:ws[XLSX.utils.encode_cell({r,c})];
+    let H=null;for(let r=R.s.r;r<=Math.min(R.e.r,R.s.r+25)&&!H;r++){const k={r};for(let c=R.s.c;c<=R.e.c;c++){const t=sin(txt(at(r,c)));if(!t)continue;if(/^fecha (de )?(ingreso|egreso|alta|baja|nac)/.test(t))continue;for(const q of['in','out','id','obs','fecha','nom'])if((k[q]==null||q==='fecha'&&/fecha/.test(t)&&!/fecha/.test(sin(txt(at(r,k.fecha)))))&&COL[q].test(t)){k[q]=c;break}}if(k.in!=null&&k.out!=null&&k.fecha!=null)H=k}
+    if(!H){salt.push(nm);continue}
+    const plana=H.id!=null||H.nom!=null,filas=[];let vacias=0,texto=0,nums=0;
+    for(let r=H.r+1;r<=R.e.r;r++){
+      if(sin(txt(at(r,R.s.c)))==='total'){if(plana)continue;break}if(!plana&&COL.in.test(sin(txt(at(r,H.in))))&&COL.out.test(sin(txt(at(r,H.out)))))break;
+      const d=fechaDe(at(r,H.fecha),per,w04);if(d==null){if(++vacias>40)break;continue}vacias=0;
+      const f={r,d,in:at(r,H.in),out:at(r,H.out),obs:at(r,H.obs)};
+      for(const c of[f.in,f.out])if(c&&c.v!=null&&c.v!=='')c.t==='n'?nums++:minDe(c)!=null&&texto++;
+      if(plana){f.id=M.normId(txt(at(r,H.id)));f.nom=txt(at(r,H.nom))}
+      filas.push(f)}
+    if(!filas.length){salt.push(nm);continue}
+    let quien=nm;if(!plana&&!emparejar(nm,personas,alias).seg){for(let r=R.s.r;r<H.r;r++)for(let c=R.s.c;c<=R.e.c;c++){const t=txt(at(r,c)).replace(/^.*?(nombre|empleado|apellido)[^:]*:\s*/i,'');if(t&&emparejar(t,personas,alias).seg===2)quien=t}}
+    const mg=ws['!merges']||[];hojas.push({tapada:(r,c)=>mg.some(m=>r>=m.s.r&&r<=m.e.r&&c>=m.s.c&&c<=m.e.c&&(r!==m.s.r||c!==m.s.c)),nm,H,plana,filas,texto:texto>nums,quien});
+  }
+  const grupos=new Map();
+  for(const h of hojas){if(!h.plana){const k=clave(h.quien);if(!grupos.has(k))grupos.set(k,{k,nombre:h.quien,...emparejar(h.quien,personas,alias)});h.k=k}
+    else for(const f of h.filas){const porId=f.id&&personas.some(p=>p.id===f.id);f.k=porId?'#'+f.id:clave((f.nom||'')+' '+(f.id||''));if(f.k&&!grupos.has(f.k)){const e=porId?{id:f.id,seg:2}:alias[f.k]?{id:alias[f.k],seg:2}:emparejar(f.nom||'',personas,alias);if(!porId&&f.id&&!alias[f.k])e.seg=Math.min(e.seg,1);grupos.set(f.k,{k:f.k,nombre:(f.nom||'')+(f.id?' ('+f.id+')':''),...e})}}}
+  return{hojas,salt,grupos};
+}
+// Lista de celdas a escribir. hora(id,día) devuelve {in,out,obs} en minutos o null.
+function plan(A,per,hora,pisar){
+  const cel=[];let nuevas=0,igual=0,distintas=0,formulas=0;const dif=[];
+  for(const h of A.hojas)for(const f of h.filas){
+    if(f.d<per.a||f.d>per.b)continue;const g=A.grupos.get(h.plana?f.k:h.k);if(!g||!g.id)continue;const x=hora(g.id,f.d);if(!x)continue;
+    for(const q of['in','out']){if(x[q]==null)continue;const c=f[q],v=((x[q]%1440)+1440)%1440;
+      if(h.tapada(f.r,h.H[q]))continue;if(c&&(c.f||c.F)){formulas++;continue}const ya=minDe(c);
+      if(c&&c.v!=null&&String(c.v).trim()!==''){if(ya===v){igual++;continue}distintas++;if(dif.length<200)dif.push({nombre:g.nombre,d:f.d,q,ya:txt(c),va:M.m2t(v)});if(!pisar)continue}else nuevas++;
+      cel.push({hoja:h.nm,r:f.r,c:h.H[q],v,texto:h.texto})}
+    if(x.obs&&h.H.obs!=null&&!(f.obs&&(f.obs.f||txt(f.obs))))cel.push({hoja:h.nm,r:f.r,c:h.H.obs,s:x.obs})}
+  return{cel,nuevas,igual,distintas,formulas,dif};
+}
+async function escribir(buf,cel){
+  const z=await JSZip.loadAsync(buf),P=new DOMParser(),S=new XMLSerializer();
+  const leer=async p=>P.parseFromString(await z.file(p).async('string'),'application/xml'),guardar=(p,d)=>z.file(p,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+S.serializeToString(d.documentElement));
+  const wbx=await leer('xl/workbook.xml'),rel=await leer('xl/_rels/workbook.xml.rels'),sty=z.file('xl/styles.xml')?await leer('xl/styles.xml'):null,ruta={};
+  const rels={};for(const r of rel.getElementsByTagName('*'))if(r.localName==='Relationship')rels[r.getAttribute('Id')]=r.getAttribute('Target');
+  const tag=(d,n)=>[...d.getElementsByTagNameNS('*',n)];
+  for(const s of tag(wbx,'sheet')){const t=rels[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id')];ruta[s.getAttribute('name')]=t.startsWith('/')?t.slice(1):'xl/'+t}
+  // Estilo de hora: se clona el de la celda y solo se cambia el formato numérico si no era de hora
+  const xfs=sty&&tag(sty,'cellXfs')[0],fm={};if(sty)for(const n of tag(sty,'numFmt'))fm[n.getAttribute('numFmtId')]=n.getAttribute('formatCode');const cache={};
+  const conHora=s=>{if(!xfs)return s;s=s||'0';if(cache[s])return cache[s];const x=xfs.children[+s]||xfs.children[0],id=+x.getAttribute('numFmtId')||0;if((id>=18&&id<=22)||(id>=45&&id<=47)||/h/i.test((fm[id]||'').replace(/"[^"]*"|\[\$[^\]]*\]/g,'')))return cache[s]=s;const n=x.cloneNode(true);n.setAttribute('numFmtId','20');n.setAttribute('applyNumberFormat','1');xfs.appendChild(n);xfs.setAttribute('count',xfs.children.length);return cache[s]=String(xfs.children.length-1)};
+  const por={};for(const c of cel)(por[c.hoja]??=[]).push(c);
+  for(const nm in por){const p=ruta[nm],d=await leer(p),sd=tag(d,'sheetData')[0],rows=new Map([...sd.children].map(r=>[+r.getAttribute('r'),r])),pre=sd.prefix?sd.prefix+':':'';
+    const ncol=ref=>{let n=0;for(const ch of ref.replace(/\d+/,''))n=n*26+ch.charCodeAt(0)-64;return n-1};
+    for(const q of por[nm]){
+      const R=q.r+1,ref=XLSX.utils.encode_cell({r:q.r,c:q.c});let row=rows.get(R);
+      if(!row){row=d.createElementNS(NS,pre+'row');row.setAttribute('r',R);const sig=[...rows.keys()].filter(k=>k>R).sort((a,b)=>a-b)[0];sd.insertBefore(row,sig?rows.get(sig):null);rows.set(R,row)}
+      let c=[...row.children].find(x=>x.getAttribute('r')===ref);
+      if(!c){c=d.createElementNS(NS,pre+'c');c.setAttribute('r',ref);const arr=rows.get(R-1),up=arr&&[...arr.children].find(x=>x.getAttribute('r')===XLSX.utils.encode_cell({r:q.r-1,c:q.c}));if(up&&up.getAttribute('s'))c.setAttribute('s',up.getAttribute('s'));row.insertBefore(c,[...row.children].find(x=>ncol(x.getAttribute('r'))>q.c)||null)}
+      while(c.firstChild)c.removeChild(c.firstChild);
+      if(q.s!=null||q.texto){c.setAttribute('t','inlineStr');const i=d.createElementNS(NS,pre+'is'),t=d.createElementNS(NS,pre+'t');t.textContent=q.s??M.m2t(q.v);i.appendChild(t);c.appendChild(i)}
+      else{c.removeAttribute('t');c.setAttribute('s',conHora(c.getAttribute('s')));const v=d.createElementNS(NS,pre+'v');v.textContent=String(q.v/1440);c.appendChild(v)}}
+    guardar(p,d)}
+  if(sty)guardar('xl/styles.xml',sty);
+  let cp=tag(wbx,'calcPr')[0];if(!cp){cp=wbx.createElementNS(NS,'calcPr');const dn=tag(wbx,'definedNames')[0]||tag(wbx,'sheets')[0];dn.parentNode.insertBefore(cp,dn.nextSibling)}cp.setAttribute('fullCalcOnLoad','1');guardar('xl/workbook.xml',wbx);
+  return z.generateAsync({type:'arraybuffer',compression:'DEFLATE'});
+}
+// Hora redondeada como se cuentan las extras: llegada a tiempo = su horario; tarde = bloque siguiente; salida = bloque anterior
+function redondear(r,cfg){const B=Math.max(1,cfg.bloque),tp=r.aj&&r.aj.temp!=null?r.aj.temp:cfg.temprano;let i=r.in,o=r.out;if(i!=null)i=r.s&&i<=r.s.s+cfg.tolerancia&&(!tp||i>r.s.s-B)?r.s.s:Math.ceil(i/B)*B;if(o!=null)o=Math.floor(o/B)*B;return{in:i,out:o}}
+return{emparejar,analizar,plan,escribir,redondear,clave};
+})();
+</script>
+
+<script>
+{
+const {pad,dn,iso,dow,t2m,m2t,dur,REGLAS}=Motor;
+const $=i=>document.getElementById(i),main=$('main'),dlg=$('dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DS=['dom','lun','mar','mié','jue','vie','sáb'],DL=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],ME=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fc=n=>{const[,m,d]=iso(n).split('-');return d+'/'+m},fl=n=>{const x=new Date(n*864e5);return DL[dow(n)]+' '+x.getUTCDate()+' de '+ME[x.getUTCMonth()]};
+const hoy=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+// Motivos de ausencia. j: justificada, d: se descuenta el día, c: pide comprobante. Son valores iniciales: RRHH los cambia en cada caso.
+const MOT={
+medica:{t:'Médica',j:1,d:0,c:1},conaviso:{t:'Faltó con aviso',j:0,d:1,c:0},ausente:{t:'Faltó sin aviso',j:0,d:1,c:0},vacaciones:{t:'Vacaciones',j:1,d:0,c:0},
+permiso:{t:'Permiso personal',j:1,d:1,c:0},franco:{t:'Franco compensatorio',j:1,d:0,c:0},art:{t:'Accidente de trabajo (ART)',j:1,d:0,c:1},examen:{t:'Examen',j:1,d:0,c:1},
+fallecimiento:{t:'Fallecimiento de familiar',j:1,d:0,c:1},nacimiento:{t:'Nacimiento',j:1,d:0,c:1},maternidad:{t:'Maternidad',j:1,d:0,c:1},matrimonio:{t:'Matrimonio',j:1,d:0,c:1},
+mudanza:{t:'Mudanza u otra del convenio',j:1,d:0,c:1},sangre:{t:'Donación de sangre',j:1,d:0,c:1},judicial:{t:'Citación judicial',j:1,d:0,c:1},gremial:{t:'Gremial',j:1,d:0,c:1},
+singoce:{t:'Licencia sin goce de sueldo',j:1,d:1,c:0},suspension:{t:'Suspensión',j:1,d:1,c:0},nocumple:{t:'Citación no cumplida',j:1,d:0,c:0},otro:{t:'Otro motivo',j:1,d:0,c:0}};
+const FUERA=['franco','suspension','nocumple']; // no cuentan como jornada programada
+const LIC=Object.fromEntries(Object.entries(MOT).map(([k,m])=>[k,m.t]));
+const VISTAS=['inicio','insumos','tablero','dia','revisar','resumen','personas','reglas'];
+const S={per:null,dia:null,quien:null,q:'',sector:'',filtro:'',tipo:'',tdia:null,ext:false,lim:80,rg:'u',d1:null,d2:null,modo:'p',abre:'',inc:false};
+const D={personas:new Map(),dias:new Map(),aj:new Map(),cfg:{...REGLAS},nom:{},alias:{},carga:null,ok:{},base:new Map(),indi:new Map(),citas:new Map(),ex:new Map(),grupos:new Set(),dudas:{},hayDudas:false,an:{},ajDoc:new Map(),crudo:{dias:new Map(),ex:new Map(),citas:new Map(),aj:new Map()},ins:null,ent:new Map()};
+let db=null,user=null,yo=null,bajar=null,ix=null,escribe=true,gente={},form=null,memo=new Map();
+
+/* Guardado */
+const guardar=async(op,path,data)=>{
+  if(!db)throw new Error('No hay conexión con los datos compartidos.');
+  const r=db.doc(path);
+  for(let k=0;;k++)try{return await(op==='del'?r.delete():op==='upd'?r.update(data):r.set(data))}
+  catch(e){if(k<5&&e&&(e.code==='unavailable'||e.code==='resource_exhausted'))await new Promise(o=>setTimeout(o,500*2**k+Math.random()*400));else throw e}
+};
+const falla=e=>toast(e&&e.code==='invalid_argument'?'No tenés permiso para modificar. Pedí acceso de edición.':e&&e.code==='quota_exceeded'?'El espacio de datos está lleno.':'No se pudo guardar: '+((e&&e.message)||'probá de nuevo'));
+// Las personas importadas van en grupos de a muchas; las que se editan a mano, cada una en su documento
+const grupo=id=>{let x=0;for(const c of id)x=(x*31+c.charCodeAt(0))%16;return'c'+x};
+async function guardarPersonas(l,pr=()=>{}){const g={},s=[];for(const p of l)D.indi.has(p.id)?s.push(p):((g[grupo(p.id)]??={})[p.id]=p);
+  let i=0;const t=Object.keys(g).length+s.length;for(const k in g){pr(++i,t);await guardar(D.grupos.has(k)?'upd':'set','padron/'+k,{p:g[k]})}for(const p of s){pr(++i,t);await guardar('set','personas/'+p.id,p)}}
+let tt;function toast(t){const T=$('toast');T.popover='manual';T.style.cssText='margin:0;top:auto;right:auto;border:0';T.textContent=t;T.hidden=false;T.hidePopover();T.showPopover();clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
+
+/* Cálculo */
+// Las marcas se guardan con el número que trajo el fichero. Acá se traducen al número actual de cada persona.
+function traducir(){const an=D.an={};for(const p of D.personas.values())for(const x of p.ant||[])(an[x.id]??=[]).push({to:p.id,h:x.hasta});
+  const q=(id,f)=>{const l=an[id];if(!l)return id;const z=l.filter(x=>x.h>=f).sort((a,b)=>a.h<b.h?-1:1)[0];return z?z.to:id},hay=Object.keys(an).length;
+  const por=(m,junta)=>!hay?m:new Map([...m].map(([f,o])=>{const n={};for(const id in o){const k=q(id,f);n[k]=k in n?junta(n[k],o[id],k===id):o[id]}return[f,n]}));
+  D.dias=por(D.crudo.dias,(a,b)=>[...new Set([...a,...b])].sort());D.ex=por(D.crudo.ex,(a,b)=>(a.at||'')>(b.at||'')?a:b);D.citas=por(D.crudo.citas,(a,b,act)=>act?b:a);
+  D.aj=new Map();D.ajDoc=new Map();for(const[k,x]of D.crudo.aj){const c=x.id&&x.fecha?q(x.id,x.fecha)+'_'+x.fecha:k,y=D.aj.get(c);D.ajDoc.set(c,[...(D.ajDoc.get(c)||[]),k]);if(!y||(y.at||'')<=(x.at||''))D.aj.set(c,x)}}
+function recalcular(){traducir();memo=new Map();ix=Motor.indexar(D.dias,D.personas,D.cfg);
+  if(S.dia==null)S.dia=ix.max>0?ix.max:hoy();if(!S.per)S.per=Motor.periodo(S.dia,D.cfg.corte)}
+const dia=(id,n)=>{const k=id+'_'+n;let r=memo.get(k);if(!r){r=Motor.dia(D.personas.get(id),id,n,ix,D.cfg,D.aj.get(id+'_'+iso(n)),D.citas.get(iso(n))?.[id]);
+    // Extras: valen cuando el jefe las autoriza; si después cambian los minutos, se vuelven a pedir
+    {const p=D.personas.get(id);if(!p||!p.in||!p.out){r.nor=r.h;r.h50=r.h100=0}} // sin horario cargado no hay extras que calcular
+    r.tot=r.h50+r.h100;const x=D.ex.get(iso(n))?.[id];r.au=!r.tot||NOSUMA.includes(r.est)?'':x&&x.no?'no':!D.cfg.autoriza||(x&&x.m>=r.tot)?'si':'pend';r.cita=D.citas.get(iso(n))?.[id];memo.set(k,r)}return r};
+const val=r=>NOSUMA.includes(r.est)||r.au==='no'||r.au==='pend'?0:1; // ¿las extras de ese día suman?
+const injust=r=>r.est==='ausente'||(r.est==='lic'&&r.aj.just===false);
+const norm=x=>x&&x.tipo!=='horas'&&x.just===undefined?{...x,just:x.tipo!=='ausente'&&x.tipo!=='sinaviso',desc:!!(MOT[x.tipo]||{}).d}:x;
+const activos=()=>[...D.personas.values()].filter(p=>p.activo!==false||S.per&&ix&&Object.keys(ix.por[p.id]||{}).some(n=>+n>=S.per.a&&+n<=S.per.b)).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+const visibles=()=>{const q=Motor.sin(S.q);return activos().filter(p=>(!S.sector||p.sector===S.sector)&&(!q||Motor.sin(p.nombre).includes(q)||p.id.startsWith(q)))};
+function sueltos(){const o={};for(let n=S.per.a;n<=S.per.b;n++){const x=D.dias.get(iso(n));if(x)for(const id in x)if(!D.personas.has(id)&&x[id].length)(o[id]??=[]).push(n)}return Object.entries(o)}
+// Lo que alguien de RRHH tiene que decidir. Los de NOSUMA no entran en los totales hasta resolverse.
+const PEND=['sinsalida','sinentrada','ausente','largo','impar','otroturno','conflicto','temprano','antes'],NOSUMA=['largo','impar','otroturno','conflicto'];
+function casos(){const c=[];
+  for(const[id,ds]of sueltos())c.push({t:'id',id,ds,n:ds[ds.length-1]});
+  for(const p of activos())for(let n=S.per.a;n<=S.per.b;n++){const r=dia(p.id,n);if(PEND.includes(r.est))c.push({t:r.est,id:p.id,n,r,p});else if(r.est==='lic'&&r.aj.comp==='pend')c.push({t:'comp',id:p.id,n,r,p})}
+  return c.sort((a,b)=>(a.t==='id'?-1:0)-(b.t==='id'?-1:0)||b.n-a.n)}
+function totales(p){const o={dias:0,nor:0,h50:0,h100:0,tn:0,tm:0,aus:0,vyc:0,pend:0,just:0,desc:0,sin:0};
+  for(let n=S.per.a;n<=S.per.b;n++){const r=dia(p.id,n);if(!NOSUMA.includes(r.est)){if(r.h)o.dias++;o.nor+=r.nor;o.vyc+=r.vyc;if(val(r)){o.h50+=r.h50;o.h100+=r.h100}else if(r.au==='pend')o.sin+=r.tot}if(r.tarde){o.tn++;o.tm+=r.tarde}
+    if(injust(r))o.aus++;else if(r.est==='lic')o.just++;if(r.aj&&r.aj.desc&&(r.est==='lic'||r.antes))o.desc+=r.est==='lic'?1:0;if(r.aj&&r.aj.desc&&r.antes)o.dm=(o.dm||0)+r.antes;if(PEND.includes(r.est))o.pend++}return o}
+
+/* Piezas */
+const EJE=1800,pc=m=>Math.max(0,Math.min(100,m/EJE*100)).toFixed(2)+'%';
+const seg=(a,b,c)=>b>a?`<u class="${c}" style="left:${pc(a)};width:${((Math.min(b,EJE)-Math.max(a,0))/EJE*100).toFixed(2)}%"></u>`:'';
+function tira(r){let h='';const s=r.s,X=r.h100&&!r.h50?'x c':'x';
+  if(s)h+=`<s style="left:${pc(s.s)};width:${((Math.min(s.e,EJE)-s.s)/EJE*100).toFixed(2)}%"></s>`;
+  if(r.in!=null&&r.out!=null){if(s&&!r.fer){h+=seg(r.in,Math.min(r.out,s.s),D.cfg.temprano?X:'')+seg(Math.max(r.in,s.s),Math.min(r.out,s.e),'')+seg(Math.max(r.in,s.e),r.out,r.h50+r.h100?X:'')}else h+=seg(r.in,r.out,X)}
+  h+=r.ms.map(m=>`<i style="left:${pc(m)}"></i>`).join('');
+  if(r.est==='sinsalida')h+=`<i class="q" style="left:${pc(s?s.e:r.in+540)}"></i>`;if(r.est==='sinentrada')h+=`<i class="q" style="left:${pc(s?s.s:r.out-540)}"></i>`;
+  return`<span class="tira" aria-hidden="true">${h}</span>`}
+function estado(r){
+  const m={sinsalida:['Falta la salida',1],sinentrada:['Falta la entrada',1],ausente:['Ausente',1],largo:['Más de 14 h',1],impar:['Falta una marca',1],otroturno:['Hizo otro turno',1],conflicto:['Licencia con marcas',1],temprano:['Entró antes',1],antes:['Salió antes',1],franco:['No le toca'],feriado:['Feriado'],nada:['Sin datos'],turno:['En turno'],lic:[(LIC[r.aj&&r.aj.tipo]||'Licencia')+(r.aj&&r.aj.desc?', se descuenta':'')]}[r.est];
+  if(m)return`<span class="${m[1]?'bad':'mute'}">${esc(m[0])}</span>`;
+  const t=[];if(r.tarde)t.push(`<span class="bad">Tarde ${dur(r.tarde)}</span>`);if(r.antes)t.push(`<span class="bad">Salió ${dur(r.antes)} antes</span>`);if(r.antes&&r.aj&&r.aj.desc!=null)t.push(`<span class="mute">${r.aj.desc?'Se descuenta':'Autorizado'}</span>`);else if(r.aj)t.push('<span class="mute">Corregido</span>');if(r.cita)t.push('<span class="mute">Citado</span>');else if(dow(r.D)===6&&r.h&&!r.s&&D.cfg.citacion[D.personas.get(r.id)?.sector])t.push('<span class="bad">No estaba citado</span>');if(r.fer&&!t.length)t.push('<span class="mute">Feriado</span>');
+  return t.join('<br>')||'<span class="mute">Completo</span>'}
+function fila(r,p,porDia){
+  const ex=[r.h50?dur(r.h50)+' al 50%':'',r.h100?dur(r.h100)+' al 100%':''].filter(Boolean).join('<br>')+(r.au==='pend'?'<br><span class="mute">sin autorizar</span>':r.au==='no'?'<br><span class="mute">rechazada</span>':'');
+  const fal='<span class="bad">Falta</span>';
+  return`<li><button class="fila g num" data-ed="${esc(r.id)}" data-n="${r.D}"><span class="p">${porDia?`<b>${DS[dow(r.D)]} ${fc(r.D)}</b><small>${r.fer?esc(r.fer):''}</small>`:`<b>${esc(p.nombre)}</b><small>ID ${esc(p.id)}${p.sector?', '+esc(p.sector):''}</small>`}</span>
+<span class="hr mute">${r.s?m2t(r.s.s)+' a '+m2t(r.s.e):''}</span>
+<span><span class="l">Entrada</span><span class="h">${r.in!=null?m2t(r.in):r.est==='sinentrada'?fal:'–'}</span></span><span><span class="l">Salida</span><span class="h">${r.out!=null?m2t(r.out):r.est==='sinsalida'?fal:'–'}</span></span>
+<span class="t">${tira(r)}</span><span class="tr"><span class="l">Trabajó</span>${r.h?dur(r.h):'–'}</span><span class="ex"><span class="l">Extra</span>${ex||'–'}</span><span class="es">${estado(r)}</span></button></li>`}
+const cab=t=>`<div class="g gh" aria-hidden="true"><span>${t}</span><span>Horario</span><span>Entrada</span><span>Salida</span><span class="eje">${[0,6,12,18,24,30].map((h,i)=>`<i style="left:${i===0?3:i===5?97:h/30*100}%">${pad(h%24)}</i>`).join('')}</span><span>Trabajó</span><span>Extra</span><span>Estado</span></div>`;
+
+const mas=(n,d='')=>n>S.lim?`<${d||'p'}><button data-a="mas">Ver más (quedan ${n-S.lim})</button></${d||'p'}>`:'';
+
+/* Vistas */
+const vista=()=>{const h=location.hash.slice(1);return VISTAS.includes(h)?h:'inicio'};
+let armada='';
+function pintar(){
+  if(!D.ok.personas||!D.ok.padron||!D.ok.dias||!ix)return;
+  const v=vista();document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.body.dataset.v=v;$('heroe').hidden=v!=='inicio';$('mas').classList.toggle('en',!['inicio','personas'].includes(v));$('perT').textContent=fc(S.per.a)+' al '+fc(S.per.b);
+  const cs=casos();$('nRev').hidden=!cs.length;$('nRev').textContent=mil(cs.length);
+  const demo=D.demo=[...D.personas.values()].some(p=>p.demo);
+  $('aviso').hidden=!(demo||!escribe);$('btnEj').hidden=!demo||!escribe;
+  $('avisoT').textContent=[demo?'Estás viendo datos de ejemplo. Cuando cargues tu bajada, se reemplazan por los tuyos.':'',escribe?'':'Estás en modo solo lectura: ves los cambios en el momento, sin modificar nada.'].filter(Boolean).join(' ');
+  if(!D.personas.size&&!D.dias.size&&!['reglas','personas','inicio','insumos'].includes(v)){armada='';main.innerHTML='<div class="vacio"><h2>Todavía no hay fichadas</h2><p>Bajá el archivo del fichero como siempre y cargalo acá, o arrastralo a la pantalla. Se aceptan .dat, .txt, .csv y Excel.</p><button class="pri" data-a="cargar">Cargar archivo del fichero</button> <a href="#personas">Cargar primero la lista de personas</a></div>';return}
+  ({inicio:vInicio,insumos:vInsumos,tablero:()=>vTablero(cs),dia:vDia,revisar:()=>vRevisar(cs),resumen:vResumen,personas:vPersonas,reglas:vReglas})[v]();
+}
+// Arma el marco de la vista una sola vez para no perder el foco del buscador
+function marco(k,html){if(armada!==k){main.innerHTML=html;armada=k;return true}return false}
+const opSect=()=>'<option value="">Todos los sectores</option>'+[...new Set(activos().map(p=>p.sector).filter(Boolean))].sort().map(s=>`<option${s===S.sector?' selected':''}>${esc(s)}</option>`).join('');
+const buscador=()=>`<input class="q" id="q" type="search" placeholder="Buscar nombre o ID" aria-label="Buscar nombre o ID" value="${esc(S.q)}"><select id="sector" aria-label="Sector">${opSect()}</select>`;
+
+/* Inicio: la bajada adentro, y por cada persona su ID, entrada, salida y total de horas */
+const hm=m=>Math.floor(m/60)+' h '+pad(Math.round(m%60)),bru=r=>r.in!=null&&r.out!=null?r.out-r.in:0;
+const BOLSA=`<svg viewBox="0 0 400 300" aria-hidden="true"><g class="ve" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M14 104h84M44 146h50M66 188h24"/></g><g class="cu" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M139 84 318 78q18 0 17 18l-10 168q-1 16-18 16H140q-18 0-16-18l14-164" fill="#fff"/><path d="M196 104V62q2-42 38-42t36 42v40" stroke="#231f1c" stroke-width="12"/><path d="M155 84 312 79q22 0 21 20l-9 160q-1 20-22 20H142q-21 0-19-21l13-155q2-19 19-19z" stroke="#231f1c" stroke-width="12"/><circle cx="196" cy="106" r="11" fill="#231f1c"/><circle cx="270" cy="104" r="11" fill="#231f1c"/><circle cx="232" cy="186" r="60" fill="#fff2de" stroke="#e82b2b" stroke-width="12"/><path d="M232 142v8M232 222v8M188 186h8M268 186h8" stroke="#231f1c" stroke-width="6"/><g class="ah" style="transform-origin:232px 186px"><path d="M232 186l20 14" stroke="#231f1c" stroke-width="9"/></g><g class="am" style="transform-origin:232px 186px"><path d="M232 186v-34" stroke="#231f1c" stroke-width="7"/></g></g></svg>`;
+function rango(){
+  if(S.rg==='f'&&S.d1!=null&&S.d2!=null)return[Math.min(S.d1,S.d2),Math.max(S.d1,S.d2)];
+  const act=Motor.periodo(ix.max>0?ix.max:hoy(),D.cfg.corte);
+  if(S.rg==='p')return[act.a,act.b];if(S.rg==='p1'){const x=Motor.periodo(act.a-1,D.cfg.corte);return[x.a,x.b]}
+  const c=D.carga;return c&&c.desde?[dn(c.desde),dn(c.hasta)]:[act.a,Math.max(act.a,Math.min(act.b,ix.max>0?ix.max:act.b))]}
+function ficha(id,a,b){const o={id,p:D.personas.get(id),l:[],m:0,f:0,d:0};
+  for(let n=a;n<=b;n++){const r=dia(id,n),li=r.est==='lic'||r.est==='conflicto';if(r.in==null&&r.out==null&&!li)continue;const h=li?0:bru(r),f=!li&&!h&&r.est!=='turno';o.l.push({n,r,h,li,f});o.m+=h;if(f)o.f++;if(!li)o.d++}
+  o.nom=o.p?o.p.nombre:D.nom[id]?Motor.lindo(D.nom[id]):'';return o}
+function fichas(){const[a,b]=rango(),ids=new Set();for(let n=a;n<=b+1;n++){const x=D.dias.get(iso(n));if(x)for(const k in x)ids.add(k)}for(const[k,x]of D.aj){const n=dn(x.fecha);if(n>=a&&n<=b&&D.personas.has(x.id))ids.add(x.id)}
+  return[...ids].map(i=>ficha(i,a,b)).filter(o=>o.l.length&&(!S.sector||o.p?.sector===S.sector)).sort((x,y)=>(x.nom||'~'+x.id).localeCompare(y.nom||'~'+y.id,'es'))}
+const enTexto=(a,b)=>{const x=new Date(a*864e5),y=new Date(b*864e5);return a===b?fl(a):`Del ${x.getUTCDate()}${x.getUTCMonth()===y.getUTCMonth()?'':' de '+ME[x.getUTCMonth()]} al ${y.getUTCDate()} de ${ME[y.getUTCMonth()]}`};
+const hora=(r,k)=>r[k]==null?null:m2t(r[k])+(r[k]>=1440&&k==='out'?'<small>del día siguiente</small>':'');
+function filasDia(o,con){return o.l.map(({n,r,h,li,f})=>{const q=con?`<td class="num">${esc(o.id)}</td><td class="no2">${esc(o.nom||'Sin nombre')}</td>`:'',fa=k=>r[k]!=null?hora(r,k):f?`<button class="fa" data-comp="${esc(o.id)}" data-n="${n}">Completar</button>`:'<span class="mute">Todavía no</span>';
+  return`<tr>${q}<td>${DL[dow(n)]} ${fc(n)}</td>${li?`<td colspan="2" class="mute">${esc(LIC[r.aj&&r.aj.tipo]||'Licencia')}</td>`:`<td class="num">${fa('in')}</td><td class="num">${fa('out')}</td>`}<td class="hs num">${h?hm(h):''}</td><td class="hs"><button class="ed" data-comp="${esc(o.id)}" data-n="${n}" aria-label="Corregir ${DL[dow(n)]} ${fc(n)} de ${esc(o.nom||o.id)}">Corregir</button></td></tr>`}).join('')}
+function vInicio(){
+  if(S.sector&&!activos().some(p=>p.sector===S.sector))S.sector='';
+  const L=fichas(),[a,b]=rango(),H=$('heroe'),c=S.carg,dis=escribe?'':' disabled',tm=L.reduce((s,o)=>s+o.m,0),ff=L.reduce((s,o)=>s+o.f,0),hay=D.dias.size>0;
+  const izq=c?`<h1>${esc(c.t)}</h1><p>${esc(c.x||'')}</p><div class="avz"><i style="width:${Math.round((c.p||0)*100)}%"></i></div>`:!hay?`<h1>Cargá la bajada del fichero</h1><p>Elegí el archivo que bajaste, o arrastralo hasta la bolsa. La entrada, la salida y las horas de cada persona se completan solas.</p><div class="bts"><button class="bg" data-a="cargar"${dis}>Elegir el archivo</button></div>`
+   :`<h1>${enTexto(a,b)}</h1>${S.sector?`<p>${esc(S.sector)}</p>`:''}<div class="cif"><span><b>${mil(L.length)}</b>${L.length===1?'persona':'personas'}</span><span><b>${mil(Math.floor(tm/60))} h ${pad(tm%60)}</b>trabajadas en total</span></div><div class="bts"><button class="bg" data-a="cargar"${dis}>Cargar otra bajada</button><button class="bg osq" data-a="desc"${L.length?'':' disabled'}>Descargar</button></div>`;
+  const k=(c?'c':'')+izq+JSON.stringify(G);if(H.dataset.k!==k){H.dataset.k=k;H.innerHTML=`<div class="her${c?' gira':''}"><div class="w num"><div aria-live="polite">${izq}</div><div class="lado"><button class="bolsa" data-a="cargar" aria-label="Cargar la bajada del fichero"${dis}${!c&&G.dib==='nada'?' hidden':''}>${c?BOLSA:(DIB[G.dib]||DIB.bolsa)[1]||BOLSA}</button>${c?'':recuadro()}</div></div></div>`}
+  if(!hay){armada='';main.innerHTML='<ol class="pas"><li><b>Bajá las fichadas</b>Como siempre, desde el fichero. Sirve el Excel o el archivo de texto.</li><li><b>Cargalas acá</b>Se toma la primera hora como entrada y la última como salida.</li><li><b>Descargá el total</b>En PDF o en Excel, de todos o de una sola persona.</li></ol>';return}
+  const per=Motor.periodo(ix.max>0?ix.max:hoy(),D.cfg.corte),pa=Motor.periodo(per.a-1,D.cfg.corte);
+  marco('inicio',`<div class="ctl"><input class="q" id="q" type="search" placeholder="Buscar por nombre o ID" aria-label="Buscar por nombre o ID" value="${esc(S.q)}"><select id="rg" aria-label="Qué fechas ver"></select><select id="sector" aria-label="Sector"></select><input type="date" id="d1" aria-label="Desde"><input type="date" id="d2" aria-label="Hasta"><div class="dosb"><button data-modo="p">Por persona</button><button data-modo="d">Día por día</button></div></div><div id="ffa"></div><div id="cuerpo"></div>`);
+  $('sector').innerHTML=opSect();$('sector').hidden=!activos().some(p=>p.sector);
+  $('rg').innerHTML=[['u','Última bajada'],['p','Del '+fc(per.a)+' al '+fc(per.b)],['p1','Del '+fc(pa.a)+' al '+fc(pa.b)],['f','Elegir fechas']].map(([v,t])=>`<option value="${v}"${S.rg===v?' selected':''}>${t}</option>`).join('');
+  for(const[i,v]of[['d1',a],['d2',b]]){$(i).hidden=S.rg!=='f';if(document.activeElement!==$(i))$(i).value=iso(v)}
+  main.querySelectorAll('[data-modo]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.modo===S.modo));
+  const du=Object.entries(D.dudas).filter(([id,x])=>x.o&&x.o.length>1&&D.personas.has(id));if(!ff)S.inc=false;$('ffa').innerHTML=du.map(([id,x])=>`<div class="falt duda"><span><b>¿De quién es el ID ${esc(id)}?</b> Aparece con ${x.o.length===2?'dos':x.o.length} nombres distintos, y las horas se suman juntas.</span><div class="bts">${x.o.map((c,i)=>`<button data-a="esDe" data-id="${esc(id)}" data-i="${i}"${dis}><b>${esc(c.n)}</b><small>${esc(c.t)}</small></button>`).join('')}<button class="lk" data-a="ids" data-q="${esc(id)}">Cambiar IDs</button></div></div>`).join('')+(ff?`<div class="falt"><span><b>${pl(ff,'día quedó','días quedaron')} con una sola marca.</b> No suman horas hasta completarlos.</span><button data-a="inc">${S.inc?'Ver a todos':'Ver solo esos'}</button></div>`:'');
+  const q=Motor.sin(S.q),V=L.filter(o=>(!q||Motor.sin(o.nom).includes(q)||o.id.startsWith(q))&&(!S.inc||o.f));
+  if(S.modo==='d'){let T=[];for(const o of V){T.push({...o,l:S.inc?o.l.filter(x=>x.f):o.l});if(T.reduce((s,x)=>s+x.l.length,0)>S.lim*2)break}
+    $('cuerpo').innerHTML=`<div class="scroll"><table class="tdi"><thead><tr><th>ID (legajo)</th><th>Nombre</th><th>Día</th><th>Entrada</th><th>Salida</th><th class="hs">Horas</th><th></th></tr></thead><tbody>${T.map(o=>filasDia(o,1)).join('')}</tbody></table></div>${T.length<V.length?'<p><button data-a="mas">Ver más personas</button></p>':''}`}
+  else $('cuerpo').innerHTML=V.length?`<div class="cap" aria-hidden="true"><span>ID (legajo)</span><span>Nombre</span><span>Días</span><span>Total de horas</span></div><ul class="gente">${V.slice(0,S.lim).map(o=>{const ab=S.abre===o.id;return`<li><button class="pc" data-abre="${esc(o.id)}" aria-expanded="${ab}"><span class="id">${esc(o.id)}</span><span class="no">${esc(o.nom||'Sin nombre')}${o.f||o.p?.sector?`<small>${[esc(o.p?.sector||''),o.f?o.f===1?'falta una marca en 1 día':'falta una marca en '+o.f+' días':''].filter(Boolean).join(', ')}</small>`:''}</span><span class="di">${pl(o.d,'día','días')}</span><span class="to2">${o.m||!o.f?hm(o.m):'A completar'}</span></button>${ab?`<div class="det"><table class="tdi"><thead><tr><th>Día</th><th>Entrada</th><th>Salida</th><th class="hs">Horas</th><th></th></tr></thead><tbody>${filasDia(o)}</tbody></table><div class="bts"><button data-a="desc" data-id="${esc(o.id)}">Descargar solo esta persona</button><button data-per="${esc(o.id)}">${o.p?'Editar persona':'Ponerle nombre'}</button></div></div>`:''}</li>`}).join('')}</ul>${mas(V.length)}`:'<p>Nadie coincide con esa búsqueda.</p>';
+}
+const avance=(t,x,p)=>{S.carg=t?{t,x,p}:null;if(vista()==='inicio'&&ix)vInicio()};
+function dCompletar(id,n){const r=dia(id,n),nom=ficha(id,n,n).nom;form={k:'comp',id,n};
+  abrir(esc(nom||'ID '+id),fl(n),`<p>${r.ms.length?'El fichero registró: <b class="num">'+r.ms.map(m2t).join(', ')+'</b>':'El fichero no registró marcas ese día.'}</p><div class="par"><label>Entrada<input type="time" id="q_in" value="${r.in!=null?m2t(r.in):''}"></label><label>Salida<input type="time" id="q_out" value="${r.out!=null?m2t(r.out):''}"></label></div><p class="bad" id="c_err" hidden></p>${D.personas.has(id)?`<p><button type="button" class="ed" data-ed="${esc(id)}" data-n="${n}" style="padding:0">No trabajó, o fue otra cosa</button></p>`:''}`,
+  `${r.aj?'<button type="button" class="iz" data-a="quitarAj">Volver a lo que marcó</button>':''}<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="guardarComp"${escribe?'':' disabled'}>Guardar</button>`)}
+
+/* Mi recuadro: cada usuario elige sus colores, el tamaño de la letra, el dibujo y su nota */
+const COL={naranja:['Naranja','#f99d1c'],durazno:['Durazno','#ffb996','#9a3f14','#fff0e8','#f0dccf','#ffd8c2'],rosa:['Rosa','#f7a8c0','#9b2a55','#fdeef3','#efd5de','#fbd0de'],lavanda:['Lavanda','#c3b1ee','#5b3fa6','#f3effc','#ddd4ef','#dccff6'],agua:['Verde agua','#8fd3c0','#17695a','#e9f7f3','#cde5de','#bfe6da'],celeste:['Celeste','#9ccbee','#1f5f8f','#ebf5fc','#cfe2ef','#c5e1f5'],arena:['Arena','#dccbb2','#6b5235','#f7f2ea','#e6dccd','#eadcc6']};
+const TAM={n:['Normal',1],g:['Grande',1.12],m:['Muy grande',1.25]},T1='#231f1c',tr=`fill="none" stroke="${T1}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"`;
+const DIB={bolsa:['Bolsa con reloj',BOLSA],
+mate:['Mate',`<svg viewBox="0 0 400 300" aria-hidden="true"><g class="cu"><path d="M168 78c-14-14 14-26 0-44M206 74c-14-14 14-26 0-44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M128 128c-22 62-8 140 62 140s84-78 62-140z" fill="#fff"/><path d="M128 128c-22 62-8 140 62 140s84-78 62-140" ${tr}/><path d="M118 126h144" ${tr}/><path d="M140 112q50-26 100 0z" fill="#6f9a4a" stroke="${T1}" stroke-width="8" stroke-linejoin="round"/><path d="M214 108 262 38q8-12 22-8" ${tr}/><path d="M134 186q56 22 112 0" fill="none" stroke="#e82b2b" stroke-width="10" stroke-linecap="round"/></g></svg>`],
+flores:['Flores',`<svg viewBox="0 0 400 300" aria-hidden="true"><g class="cu"><path d="M200 190V84M200 190q-8-56-62-74M200 190q8-56 62-74" fill="none" stroke="#4f7f3c" stroke-width="10" stroke-linecap="round"/>${[[200,64,'#e82b2b'],[132,100,'#fff'],[268,100,'#fff']].map(([x,y,c])=>[0,72,144,216,288].map(a=>`<circle cx="${(x+20*Math.sin(a*Math.PI/180)).toFixed(1)}" cy="${(y-20*Math.cos(a*Math.PI/180)).toFixed(1)}" r="16" fill="${c}" stroke="${T1}" stroke-width="6"/>`).join('')+`<circle cx="${x}" cy="${y}" r="11" fill="#ffd45e" stroke="${T1}" stroke-width="6"/>`).join('')}<path d="M152 184h96l-14 84h-68z" fill="#fff"/><path d="M152 184h96l-14 84h-68z" ${tr}/></g></svg>`],
+gato:['Gatito',`<svg viewBox="0 0 400 300" aria-hidden="true"><g class="cu"><path d="M262 232c56 6 62-52 34-64" ${tr}/><path d="M146 268c-14-40-4-84 16-104h76c20 20 30 64 16 104z" fill="#fff"/><path d="M146 268c-14-40-4-84 16-104h76c20 20 30 64 16 104z" ${tr}/><path d="M138 62l8 30q-14 20-10 44 8 40 64 40t64-40q4-24-10-44l8-30-32 16q-30-10-60 0z" fill="#fff"/><path d="M138 62l8 30q-14 20-10 44 8 40 64 40t64-40q4-24-10-44l8-30-32 16q-30-10-60 0z" ${tr}/><circle cx="174" cy="122" r="7" fill="${T1}"/><circle cx="226" cy="122" r="7" fill="${T1}"/><path d="M192 140h16l-8 9z" fill="#e82b2b"/><path d="M200 149q-8 12-18 6M200 149q8 12 18 6" fill="none" stroke="${T1}" stroke-width="6" stroke-linecap="round"/><path d="M200 214v54" stroke="${T1}" stroke-width="8" stroke-linecap="round"/></g></svg>`],nada:['Sin dibujo','']};
+let G={},miCta=null;
+function vestir(g){const s=document.documentElement.style,c=COL[g.col],k=['--nar','--btn','--sello','--link','--card','--line','--elegido'];
+  if(!c||g.col==='naranja')k.forEach(x=>s.removeProperty(x));else{const os=p=>`color-mix(in srgb,${c[1]} ${p}%,#1b1714)`,v={'--nar':c[1],'--btn':c[1],'--sello':c[1],'--link':`light-dark(${c[2]},color-mix(in srgb,${c[1]} 80%,#fff))`,'--card':`light-dark(${c[3]},${os(14)})`,'--line':`light-dark(${c[4]},${os(26)})`,'--elegido':`light-dark(${c[5]},${os(36)})`};for(const x in v)s.setProperty(x,v[x])}
+  s.setProperty('--z',(TAM[g.tam]||TAM.n)[1])}
+const recuadro=()=>!escribe?"":`<aside class="rec"><div><b>${esc('¡Hola'+(G.nom||miCta?.usuario?', '+(G.nom||miCta.usuario):'')+'!')}</b><p>${G.nota?esc(G.nota).replace(/\n/g,'<br>'):'Este recuadro es tuyo: dejá un recordatorio y elegí tus colores.'}</p></div><button data-a="gustos">Personalizar</button></aside>`;
+function dGustos(){const g={col:'naranja',tam:'n',dib:'bolsa',nom:'',nota:'',...G},op=(n,l,f)=>`<div class="mues ${n}" role="radiogroup">${l.map(([k,t,x])=>`<label><input type="radio" name="g_${n}" value="${k}"${g[n]===k?' checked':''}>${f(t,x)}</label>`).join('')}</div>`;form={k:'gus'};
+  abrir('Personalizar','Solo cambia para vos',`<div><b>Color</b>${op('col',Object.entries(COL).map(([k,v])=>[k,v[0],v[1]]),(t,x)=>`<i style="background:${x}"></i><span>${t}</span>`)}</div><div><b>Tamaño de la letra</b>${op('tam',Object.entries(TAM).map(([k,v])=>[k,v[0],v[1]]),(t,x)=>`<em style="font-size:${Math.round(20*x*x)}px">Aa</em><span>${t}</span>`)}</div><div><b>Dibujo</b>${op('dib',Object.entries(DIB).map(([k,v])=>[k,v[0],v[1]]),(t,x)=>`<u>${x}</u><span>${t}</span>`)}</div>
+<label>¿Cómo querés que te salude?<input id="g_nom" maxlength="30" value="${esc(g.nom)}" placeholder="${esc(miCta?.usuario||'Tu nombre')}"></label><label>Mi recordatorio<textarea id="g_nota" maxlength="220" rows="3" placeholder="Por ejemplo: cerrar las horas el 25">${esc(g.nota)}</textarea></label>`,
+  '<button type="button" class="iz" data-a="gusCero">Volver a lo original</button><button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="gusOk">Guardar</button>')}
+const leerG=()=>({...Object.fromEntries(['col','tam','dib'].map(k=>[k,dlg.querySelector(`[name=g_${k}]:checked`)?.value])),nom:$('g_nom').value.trim(),nota:$('g_nota').value.trim()});
+
+/* Insumos: cada sector tiene dos consumiciones por mes, y el día 1 vuelven a empezar */
+const INS={items:['Yerba Mañanita','Café','Azúcar'],sectores:['Administración','Depósito','Fulfillment','Operaciones','Playón','Recursos Humanos','Seguridad','Sistemas'],cupo:2};
+const icI=n=>{const s=Motor.sin(n),b=`fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`;return`<svg viewBox="0 0 32 32" aria-hidden="true" ${b}>${/cafe|te\b|mate cocido/.test(s)?'<path d="M6 12h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM23 14h2a3.5 3.5 0 0 1 0 7h-2M11 8V5M17 8V5"/>':/yerba|mate/.test(s)?'<path d="M7 13c-3 8 0 15 8 15s11-7 8-15zM5.500 13h19M18 12l5-9"/>':/azucar|edulcor/.test(s)?'<path d="M9 9h14l2 19H7zM9 9l2-5h10l2 5M13 18h6"/>':'<path d="M5 11 16 5l11 6v11l-11 6-11-6zM5 11l11 6 11-6M16 17v11"/>'}</svg>`};
+const mesHoy=()=>iso(hoy()).slice(0,7),mesMas=(m,k)=>{const[y,x]=m.split('-').map(Number);return new Date(Date.UTC(y,x-1+k,1)).toISOString().slice(0,7)},mesTx=m=>ME[+m.slice(5)-1]+(m.slice(0,4)===mesHoy().slice(0,4)?'':' de '+m.slice(0,4));
+const entregas=(m,s)=>Object.entries(D.ent.get(m)||{}).filter(([,e])=>!e.x&&(!s||e.s===s)).map(([k,e])=>({k,...e})).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+const vuelve=m=>{const n=dn(mesMas(m,1)+'-01');return DL[dow(n)].toLowerCase()+' 1 de '+ME[+mesMas(m,1).slice(5)-1]};
+function vInsumos(){const I=D.ins||INS,m=S.mes||mesHoy(),act=m===mesHoy(),fut=m>mesHoy(),T=entregas(m),dis=escribe?'':' disabled';
+  marco('insumos','<div class="barra"><h2 id="i_t"></h2><button data-a="mesA" aria-label="Mes anterior">‹</button><button data-a="mesS" aria-label="Mes siguiente" id="i_s">›</button><input class="q" id="qs" type="search" placeholder="¿De qué sector viene?" aria-label="Buscar sector"><button data-a="insPdf">Descargar PDF</button><button data-a="insCfg">Cambiar insumos y sectores</button></div><p id="i_r"></p><ul class="secs" id="i_g"></ul>');
+  $('i_t').textContent='Insumos de '+mesTx(m);$('i_s').disabled=act||fut;main.querySelector('[data-a=insCfg]').disabled=!escribe;main.querySelector('[data-a=insPdf]').hidden=!bajar;
+  const c={};for(const e of T)c[e.i]=(c[e.i]||0)+1;$('i_r').innerHTML=T.length?'Entregado este mes: '+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<b>${esc(k)}</b> ${v}`).join(', ')+'.':`Cada sector elige ${I.cupo} consumiciones para todo el mes.`;
+  const q=Motor.sin(S.qs||''),L=[...new Set([...I.sectores,...T.map(e=>e.s)])].sort((a,b)=>a.localeCompare(b,'es')).filter(s=>Motor.sin(s).includes(q));
+  $('i_g').innerHTML=L.map(s=>{const e=entregas(m,s),f=Math.max(0,I.cupo-e.length);
+    return`<li class="${f?'':'lleno'}"><h3>${esc(s)}</h3><p>${!f?`Ya retiró ${I.cupo===1?'la suya':'las '+I.cupo}.${act?` Le corresponde de nuevo el <b>${vuelve(m)}</b>.`:''}`:act?e.length?`Le queda${f>1?'n':''} <b>${f}</b> hasta fin de mes.`:`Tiene sus <b>${f}</b> para este mes.`:`No usó ${f}.`}</p><div class="lug">${e.map(x=>`<button class="lu si" data-ent="${esc(x.k)}"${dis}>${icI(x.i)}<b>${esc(x.i)}</b><small>${DS[dow(dn(x.f))]} ${fc(dn(x.f))}${x.q?', '+esc(x.q):''}</small></button>`).join('')}${Array.from({length:f},()=>act?`<button class="lu" data-dar="${esc(s)}"${dis}><b>Entregar</b></button>`:'<span class="lu no">Sin usar</span>').join('')}</div></li>`}).join('')||'<li><p>No hay ningún sector con ese nombre.</p></li>'}
+function dDar(s){const I=D.ins||INS,e=entregas(mesHoy(),s),f=I.cupo-e.length;if(f<1)return toast(s+' ya retiró todo. Le corresponde de nuevo el '+vuelve(mesHoy())+'.');form={k:'dar',s,f};
+  abrir('Entregar a '+esc(s),f===1?'Le queda 1 este mes':'Le quedan '+f+' este mes',`<div><b>¿Qué se lleva?</b><div class="ops its">${I.items.map((x,i)=>`<label><input type="checkbox" name="i_x" value="${i}">${icI(x)}<span>${esc(x)}</span></label>`).join('')}</div></div><div class="par"><label>¿Quién lo retira? (opcional)<input id="i_q" list="i_ql" maxlength="60"><datalist id="i_ql">${activos().map(p=>`<option value="${esc(p.nombre)}">`).join('')}</datalist></label><label>Día<input type="date" id="i_f" value="${iso(hoy())}" min="${mesHoy()}-01" max="${iso(hoy())}"></label></div><p class="bad" id="c_err" hidden></p>`,
+  '<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="darOk">Marcar como entregado</button>')}
+function dCfg(){const I=D.ins||INS;form={k:'icfg'};abrir('Insumos y sectores','Escribí uno por renglón',`<div class="par"><label>Insumos<textarea id="k_i" rows="9">${esc(I.items.join('\n'))}</textarea></label><label>Sectores<textarea id="k_s" rows="9">${esc(I.sectores.join('\n'))}</textarea></label></div><label>¿Cuántas consumiciones por mes tiene cada sector?<input type="number" id="k_c" min="1" max="20" value="${I.cupo}"></label><p class="bad" id="c_err" hidden></p>`,'<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="cfgOk">Guardar</button>')}
+async function insPdf(){await libPdf();const m=S.mes||mesHoy(),I=D.ins||INS,T=entregas(m),L=[...new Set([...I.sectores,...T.map(e=>e.s)])].sort((a,b)=>a.localeCompare(b,'es')),d=new jspdf.jsPDF({unit:'mm',format:'a4'}),tt='Insumos de '+mesTx(m)+(mesTx(m).includes(' de ')?'':' de '+m.slice(0,4));
+  const cab=()=>{d.addImage(LOGO.papel,'PNG',14,10,22*LOGO.w/LOGO.h,22,'logo','FAST');d.setFont('helvetica','bold').setFontSize(14).setTextColor(35,31,28).text(tt,196,20,{align:'right'});d.setDrawColor(249,157,28).setLineWidth(.8).line(14,35,196,35)};
+  d.autoTable({theme:'plain',margin:{top:40,left:14,right:14},didDrawPage:cab,styles:{font:'helvetica',fontSize:10.5,textColor:[35,31,28],lineColor:[236,223,205],lineWidth:{bottom:.2}},headStyles:{fillColor:[249,157,28],fontStyle:'bold'},head:[['Sector','Retiró','Le quedan']],body:L.map(s=>{const e=entregas(m,s);return[s,e.map(x=>x.i+', '+fc(dn(x.f))+(x.q?', '+x.q:'')).join('\n')||'Nada todavía',Math.max(0,I.cupo-e.length)]}),columnStyles:{0:{fontStyle:'bold',cellWidth:50},2:{cellWidth:26}}});
+  await bajar.save({filename:tt+'.pdf',data:d.output('blob')})}
+
+/* Descargas: PDF o Excel, de todos o de una persona */
+function dDescargar(id){const[a,b]=rango(),o=id?ficha(id,a,b):null;form={k:'desc',id:id||''};
+  abrir('Descargar',(o?esc(o.nom||'ID '+id)+', ':'')+enTexto(a,b).toLowerCase(),`${o?'':`<div class="ops" role="radiogroup" aria-label="Qué descargar"><label><input type="radio" name="q_q" value="t" checked><span>Total de horas<small>Un renglón por persona</small></span></label><label><input type="radio" name="q_q" value="d"><span>Detalle completo<small>Entrada y salida de cada día, con el total</small></span></label></div>`}<p class="nota">${o?'El PDF trae un lugar para la firma.':'El Excel trae las dos cosas, en dos hojas.'}</p>`,
+  `<button type="button" data-a="bExcel"${bajar?'':' disabled'}>Descargar Excel</button><button type="button" class="pri" data-a="bPdf"${bajar?'':' disabled'}>Descargar PDF</button>`)}
+const nomArch=(o)=>{const[a,b]=rango();return'Fichadas '+(o?(o.nom||'ID '+o.id).replace(/[^\p{L}\d ]/gu,'')+' ':S.sector?S.sector.replace(/[^\p{L}\d ]/gu,'')+' ':'')+fc(a).replace('/','-')+(a===b?'':' al '+fc(b).replace('/','-'))};
+const obs=o=>o.f?'Falta una marca en '+pl(o.f,'día','días'):'';
+const libPdf=async()=>{await lib('jspdf.js','jspdf');if(!jspdf.jsPDF.API.autoTable)await lib('autotable.js','_at')};
+async function hacerPdf(que,id){await libPdf();
+  const[a,b]=rango(),L=id?[ficha(id,a,b)]:fichas(),d=new jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,al=22,an=al*LOGO.w/LOGO.h,tit=enTexto(a,b)+' de '+iso(b).slice(0,4)+(!id&&S.sector?', '+S.sector:'');
+  const cab=()=>{d.addImage(LOGO.papel,'PNG',14,10,an,al,'logo','FAST');d.setFont('helvetica','bold').setFontSize(14).setTextColor(35,31,28).text(id?'Fichadas':que==='t'?'Total de horas':'Detalle de fichadas',W-14,18,{align:'right'});d.setFont('helvetica','normal').setFontSize(10.5).text(tit,W-14,24,{align:'right'});d.setDrawColor(249,157,28).setLineWidth(.8).line(14,35,W-14,35)};
+  const est={theme:'plain',margin:{top:40,left:14,right:14,bottom:18},styles:{font:'helvetica',fontSize:10.5,textColor:[35,31,28],cellPadding:{top:1.9,bottom:1.9,left:2,right:2},lineColor:[236,223,205],lineWidth:{bottom:.2}},headStyles:{fillColor:[249,157,28],textColor:[35,31,28],fontStyle:'bold'},footStyles:{fillColor:[255,242,222],fontStyle:'bold'},showFoot:'lastPage',didDrawPage:cab};
+  const tot=L.reduce((s,o)=>s+o.m,0),fila=x=>[DL[dow(x.n)]+' '+fc(x.n),...(x.li?['Ausencia',''] :[x.r.in!=null?m2t(x.r.in):'Falta',x.r.out!=null?m2t(x.r.out):x.f?'Falta':'']),x.h?dur(x.h):''],der={halign:'right'};
+  if(que==='t'&&!id)d.autoTable({...est,head:[['ID (legajo)','Nombre','Días',{content:'Total de horas',styles:der},'Observaciones']],body:L.map(o=>[o.id,o.nom||'Sin nombre',o.d,dur(o.m),obs(o)]),foot:[['',pl(L.length,'persona','personas'),'',dur(tot),'']],columnStyles:{0:{cellWidth:26},2:{cellWidth:16},3:{cellWidth:32,halign:'right',fontStyle:'bold'},4:{cellWidth:46,fontSize:9}},footStyles:{...est.footStyles,halign:'left'},didParseCell:c=>{if(c.section==='foot'&&c.column.index===3)c.cell.styles.halign='right'}});
+  else{const bo=[];for(const o of L){if(!id)bo.push([{content:'ID '+o.id+'   '+(o.nom||'Sin nombre'),colSpan:3,styles:{fontStyle:'bold',fillColor:[255,242,222]}},{content:dur(o.m),styles:{halign:'right',fontStyle:'bold',fillColor:[255,242,222]}}]);for(const x of o.l)bo.push(fila(x))}
+    if(id){d.setFont('helvetica','bold').setFontSize(15).text(L[0].nom||'Sin nombre',14,45);d.setFont('helvetica','normal').setFontSize(11).text('ID '+id+'   '+pl(L[0].d,'día fichado','días fichados'),14,51)}
+    d.autoTable({...est,startY:id?56:40,head:[['Día','Entrada','Salida',{content:'Horas',styles:der}]],body:bo,foot:[[{content:id?'Total de horas':'Total general',colSpan:3},{content:dur(tot),styles:der}]],columnStyles:{3:{halign:'right'}},rowPageBreak:'avoid'});
+    if(id){let y=d.lastAutoTable.finalY+28;if(y>275){d.addPage();cab();y=70}d.setDrawColor(35,31,28).setLineWidth(.3).line(14,y,84,y).line(120,y,196,y);d.setFontSize(10).text('Firma del empleado',14,y+5).text('Firma de Recursos Humanos',120,y+5)}}
+  const N=d.getNumberOfPages();for(let i=1;i<=N;i++){d.setPage(i);d.setFont('helvetica','normal').setFontSize(9).setTextColor(100,90,80).text('Página '+i+' de '+N,W-14,289,{align:'right'}).text('Generado el '+new Date().toLocaleDateString('es-AR'),14,289)}
+  await bajar.save({filename:nomArch(id&&L[0])+'.pdf',data:d.output('blob')})}
+async function hacerExcel(id){await lib('libs/exceljs/4.4.0/exceljs.min.js','ExcelJS');
+  const[a,b]=rango(),L=id?[ficha(id,a,b)]:fichas(),wb=new ExcelJS.Workbook(),F={name:'Arial',size:11},ln={style:'thin',color:{argb:'FFECDFCD'}},img=wb.addImage({base64:LOGO.papel,extension:'png'}),ni=o=>+o.id||o.id,H='[h]:mm';wb.calcProperties.fullCalcOnLoad=true;
+  const hoja=(n,hs,an,fs,fm,tot)=>{const w=wb.addWorksheet(n,{views:[{state:'frozen',ySplit:6}],pageSetup:{paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,orientation:'portrait'}});w.addImage(img,{tl:{col:0,row:0},ext:{width:Math.round(84*LOGO.w/LOGO.h),height:84}});const t=w.getCell(5,1);t.value=enTexto(a,b)+' de '+iso(b).slice(0,4)+(!id&&S.sector?', '+S.sector:'');t.font={...F,bold:true,size:13};
+    hs.forEach((x,j)=>{const c=w.getCell(6,j+1);c.value=x;c.font={...F,bold:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF99D1C'}};c.alignment={vertical:'middle'}});w.getRow(6).height=22;for(let i=1;i<5;i++)w.getRow(i).height=18;
+    fs.forEach((f,i)=>f.forEach((x,j)=>{const c=w.getCell(7+i,j+1);c.value=x;c.font=F;c.border={bottom:ln};if(fm[j])c.numFmt=fm[j];if(j!==1)c.alignment={horizontal:'left'}}));
+    const u=6+fs.length,c=w.getCell(u+1,tot),L2=String.fromCharCode(64+tot);w.getCell(u+1,2).value='TOTAL';c.value={formula:`SUM(${L2}7:${L2}${u})`,result:L.reduce((s,o)=>s+o.m,0)/1440};c.numFmt=H;c.alignment={horizontal:'left'};for(let j=1;j<=hs.length;j++){const q=w.getCell(u+1,j);q.font={...F,bold:true};q.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF2DE'}}}
+    an.forEach((x,j)=>w.getColumn(j+1).width=x);w.autoFilter={from:{row:6,column:1},to:{row:u,column:hs.length}}};
+  if(!id)hoja('Totales',['ID (LEGAJO)','NOMBRE','DIAS','TOTAL DE HORAS','OBSERVACIONES'],[15,34,10,18,34],L.map(o=>[ni(o),o.nom||'Sin nombre',o.d,o.m/1440,obs(o)]),{3:H},4);
+  hoja('Detalle',['ID (LEGAJO)','NOMBRE','DIA TRABAJADO','ENTRADA','SALIDA','HORAS','OBSERVACIONES'],[15,34,18,12,12,12,28],L.flatMap(o=>o.l.map(x=>[ni(o),o.nom||'Sin nombre',new Date(x.n*864e5),x.r.in!=null&&!x.li?((x.r.in+1440)%1440)/1440:null,x.r.out!=null&&!x.li?(x.r.out%1440)/1440:null,x.h?x.h/1440:null,x.li?LIC[x.r.aj&&x.r.aj.tipo]||'Licencia':x.f?(x.r.in==null?'Falta la entrada':'Falta la salida'):x.r.aj?'Corregido a mano':''])),{2:'ddd dd/mm/yyyy',3:'hh:mm',4:'hh:mm',5:H},6);
+  await bajar.save({filename:nomArch(id&&L[0])+'.xlsx',data:new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})})}
+
+/* Tarjeta del período: una columna por día, una fila por grupo de personas */
+// v vinieron, x en franco o feriado, t tarde, f ausentes sin justificar, l con licencia, p programadas ya cumplidas,
+// c con marcas, li listas para liquidar, y para dibujar: r por revisar, tc tarde sin nada pendiente
+function cuenta(ps,n,todo){const o={v:0,x:0,t:0,tc:0,f:0,l:0,p:0,c:0,li:0,r:0,fu:0};
+  for(const q of ps){const r=dia(q.id,n),tipo=r.est==='lic'?r.aj.tipo:'',m=r.ms.length>0||r.in!=null||r.out!=null,pe=PEND.includes(r.est);
+    const prog=r.s&&!r.fer&&!FUERA.includes(tipo)&&r.est!=='nada',cum=prog&&n*1440+r.s.e<=ix.ultima;
+    if(cum)o.p++;
+    if(m&&r.est!=='turno'){o.c++;pe||o.li++}
+    if(injust(r)){if(cum||todo)o.f++;else o.fu++}
+    else if(tipo){if(cum)o.l++}
+    else if(m){prog?o.v++:o.x++;if(pe)o.r++;if(r.tarde){o.t++;if(!pe)o.tc++}}}
+  return o}
+const suma=(ps,a,b,todo)=>{const T=cuenta([],a);for(let n=a;n<=b;n++){const o=cuenta(ps,n,todo);for(const k in o)T[k]+=o[k]}return T};
+const pct=(x,y)=>y?(x/y*100).toLocaleString('es-AR',{maximumFractionDigits:1})+'%':'–';
+const mil=n=>n.toLocaleString('es-AR',{useGrouping:'always'}),pl=(n,a,b)=>mil(n)+' '+(n===1?a:b);
+function fraseDia(o,n){const fer=D.cfg.feriados[iso(n)],t=[];
+  if(fer)t.push('feriado, '+fer);
+  if(o.v+o.f+o.l)t.push(`${o.v===1?'vino':'vinieron'} ${o.v} de ${o.v+o.f+o.l}`);if(o.t)t.push(pl(o.t,'llegó tarde','llegaron tarde'));if(o.f)t.push(pl(o.f,'ausente sin justificar','ausentes sin justificar'));
+  if(o.x)t.push(pl(o.x,'trabajó','trabajaron')+' en franco o feriado');if(o.l)t.push(pl(o.l,'ausente justificado','ausentes justificados'));if(o.r)t.push(o.r+' para revisar');
+  return t.join(', ')||'sin fichadas'}
+function tarjeta(fs,sel,todo,tit){ // fs: [{n:nombre, ps:personas}], la primera fila es el total
+  const N=S.per.b-S.per.a+1,hay={};let h='',cel='';
+  const foco=sel>=S.per.a&&sel<=S.per.b?sel:S.per.b;
+  for(let i=0;i<N;i++){const n=S.per.a+i,w=dow(n),os=fs.map(f=>cuenta(f.ps,n,todo)),o=os[0];
+    const don=fs.length>1?fs.slice(1).filter((f,j)=>os[j+1].f).map(f=>f.n).join(', '):'',tx=fl(n)+': '+fraseDia(o,n)+(don?'. Ausencias en '+don:'');
+    h+=`<button class="dc${w===0||w===6?' fs':''}" style="grid-column:${i+2}" data-dia="${n}" data-tip="${esc(tx)}" aria-label="${esc(tx)}" aria-pressed="${n===sel}" tabindex="${n===foco?0:-1}"><small>${DL[w][0]}</small><b>${new Date(n*864e5).getUTCDate()}</b></button>`;
+    os.forEach((o,j)=>{let c='',z=0;const p=(k,q)=>{if(q){z++;hay[k]=1;c+=`<i class="${k}" style="flex-grow:${q}"></i>`}};
+      if(o.v+o.f+o.l){p('pf',o.f);p('pl',o.l);p('pr',Math.min(o.r,o.v));p('pt',o.tc);p('pv',Math.max(0,o.v-o.r-o.tc))}else if(o.x)p(o.r?'pr':'px',o.x);
+      if(c)cel+=`<span class="ce${j&&z>3?' mu':''}" aria-hidden="true" style="grid-row:${j+2};grid-column:${i+2}">${c}</span>`})}
+  const to=(r,c,t,k='')=>`<span class="to ${k}" style="grid-row:${r};grid-column:${N+2+c}">${t}</span>`;
+  fs.forEach((f,j)=>{const T=suma(f.ps,S.per.a,S.per.b,todo),r=j+2,k=j?'':'gr';h+=`<span class="rl" style="grid-row:${r}"></span><span class="nm ${k}" style="grid-row:${r}">${esc(f.n)}</span>`+to(r,0,pct(T.li,T.c),k)+to(r,1,pct(T.f+T.l,T.p),k)+to(r,2,T.t,k)});
+  const K={pv:'Llegó en hora',pt:'Llegó tarde',pr:'Para revisar',pf:'Ausente sin justificar',pl:'Ausente justificado',px:'Trabajó en franco o feriado'};
+  return`<div class="tarj" role="group" aria-label="Tarjeta del período, un botón por día"><div class="tj" style="--n:${N};grid-template-rows:58px ${fs.length>1?'64px':'46px'} ${fs.length>1?`repeat(${fs.length-1},38px)`:''}"><span class="nm ti" style="grid-row:1">${tit}</span>${to(1,0,'Listo','ti')+to(1,1,'Ausentismo','ti')+to(1,2,'Tardanzas','ti')}${h}${cel}</div></div><p class="clave">${Object.keys(K).filter(k=>hay[k]).map(k=>`<span><i class="${k}"></i>${K[k]}</span>`).join('')}</p>`}
+// Vuelve a dibujar sin perder el foco ni el desplazamiento de la tarjeta
+function redibujar(el,html){
+  const a=document.activeElement,t0=el.querySelector('.tarj'),x=t0?t0.scrollLeft:null,k=el.contains(a)?a.dataset.k||(a.matches('.dc')?'dc':''):'';
+  el.innerHTML=html;const t=el.querySelector('.tarj'),b=t&&t.querySelector('.dc[aria-pressed=true]');
+  if(t){const nom=t.querySelector('.nm').offsetWidth;t.scrollLeft=x??0;if(b&&(b.offsetLeft-t.scrollLeft<nom||b.offsetLeft+b.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=b.offsetLeft-(t.clientWidth+nom)/2}
+  if(k)(k==='dc'?b:el.querySelector(`[data-k="${k}"]:not(:disabled)`)||b)?.focus({preventScroll:true})}
+function elegir(n){
+  if(vista()==='tablero')S.tdia=n;else if(S.quien)return dCorregir(S.quien,n);else S.dia=n;
+  pintar()}
+
+function porHora(n){ // personas adentro a la mitad de cada hora, contra las que indica el horario
+  const e=Array(33).fill(0),v=Array(33).fill(0);let sp=0;
+  for(const p of activos()){const r=dia(p.id,n);let i=r.in,o=r.out;
+    if(r.est==='turno')o=Math.max(i,ix.ultima-n*1440);else if((i==null)!==(o==null)){sp++;i=null}
+    const s=r.s&&!r.fer&&(r.est!=='lic'||injust(r))?r.s:null;
+    for(let h=0;h<33;h++){const m=h*60+30;if(s&&s.s<=m&&m<s.e)e[h]++;if(i!=null&&o!=null&&i<=m&&m<o)v[h]++}}
+  let a=0,b=32;while(a<b&&!e[a]&&!v[a])a++;while(b>a&&!e[b]&&!v[b])b--;
+  const M=Math.max(...e,...v);if(!M)return'<p class="mute">Ese día no trabajó nadie.</p>';
+  const H=b-a+1,cada=H>16?3:2,paso=[1,2,3,5,10,20,25,50,100,200,250,500].find(x=>x*4>=M)||1000,tope=Math.ceil(M/paso)*paso,hh=h=>pad(h%24);let c='',x='',g='',tx=[];
+  for(let y=paso;y<=tope;y+=paso)g+=`<span class="gl" style="bottom:${y/tope*100}%"><b>${y}</b></span>`;
+  for(let h=a;h<=b;h++){const t=`De ${hh(h)} a ${hh(h+1)}: ${pl(v[h],'persona','personas')} adentro, ${e[h]} según horario`;tx.push(t);
+    c+=`<span class="hc" data-tip="${t}">${e[h]?`<s style="height:${e[h]/tope*100}%"></s>`:''}${v[h]?`<u style="height:${v[h]/tope*100}%"></u>`:''}</span>`;x+=`<span>${(h-a)%cada?'':hh(h)}</span>`}
+  return`<div class="ph" style="--h:${H}" role="img" aria-label="${tx.join('. ')}">${g}${c}</div><div class="eh num" style="--h:${H}" aria-hidden="true">${x}</div><p class="clave"><span><i class="k2"></i>Personas adentro</span><span><i class="k1"></i>Según horario</span>${sp?`<span>${sp===1?'No se cuenta 1 persona con una marca sin par.':`No se cuentan ${sp} personas con una marca sin par.`}</span>`:''}</p>`}
+
+function vTablero(cs){armada='tablero';
+  const ps=activos(),{a,b}=S.per,T=suma(ps,a,b);
+  if(!T.c){main.innerHTML=`<div class="vacio"><h2>No hay fichadas en este período</h2><p>Del ${fc(a)} al ${fc(b)} todavía no se cargó nada. Elegí otro período con las flechas de arriba o cargá el archivo del fichero.</p><button class="pri" data-a="cargar">Cargar archivo del fichero</button></div>`;return}
+  let sel=S.tdia;if(sel==null||sel<a||sel>b){sel=b;while(sel>a){const o=cuenta(ps,sel);if(o.v+o.x)break;sel--}}
+  const nom=p=>p.sector||'Sin sector',sec=[...new Set(ps.map(nom))].sort((x,y)=>x.localeCompare(y,'es')).map(n=>({n,ps:ps.filter(p=>nom(p)===n)}));
+  const tt=ps.map(p=>[p,totales(p)]),sm=(l,k)=>l.reduce((x,[,t])=>x+t[k],0);
+  const X=sec.map(s=>{const l=tt.filter(([p])=>nom(p)===s.n);return{n:s.n,a:sm(l,'h50'),b:sm(l,'h100')}}),mx=Math.max(1,...X.map(x=>x.a+x.b)),h50=sm(tt,'h50'),h100=sm(tt,'h100'),muchas=tt.filter(([,t])=>t.h50+t.h100>1800).length;
+  // Mismos días del período anterior, solo si ese período está cargado desde el principio
+  const q=Motor.periodo(a-1,D.cfg.corte),fin=Math.min(q.b,q.a+Math.min(b,ix.max)-a);let A=null;
+  if(ix.min<=q.a+2){A={a:0,b:0};for(const p of ps)for(let n=q.a;n<=fin;n++){const r=dia(p.id,n);if(val(r)){A.a+=r.h50;A.b+=r.h100}}}
+  const fd=fraseDia(cuenta(ps,sel),sel),dato=(t,v,x,k='')=>`<section class="dato ${k}"><h3>${t}</h3>${v}<p>${x}</p></section>`;
+  redibujar(main,`<div class="lema num"><section><h2><b>${pct(T.li,T.c)}</b>listo para liquidar</h2><p>${mil(T.li)} de ${mil(T.c)} jornadas con marcas no tienen nada pendiente. ${cs.length?`<a href="#revisar" data-cas>${cs.length===1?'Queda 1 caso':'Quedan '+mil(cs.length)+' casos'} para revisar</a>`:'No queda nada para revisar.'}</p></section>
+${dato('Horas extra',`<b>${dur(h50)} <small>al 50%</small></b><b>${dur(h100)} <small>al 100%</small></b>`,`Equivalen al ${pct(h50+h100,sm(tt,'nor'))} de las horas normales.${sm(tt,'sin')?` <a href="#revisar" data-ext>${dur(sm(tt,'sin'))} sin autorizar</a>`:''}`,'dob')}
+${dato('Ausentismo',`<b>${pct(T.f+T.l,T.p)}</b>`,`${pl(T.f,'ausencia','ausencias')} sin justificar y ${T.l} justificadas, en ${mil(T.p)} jornadas programadas.`)}
+${dato('Más de 30 horas extra',`<b>${muchas} de ${ps.length}</b>`,`${muchas===1?'persona pasó':'personas pasaron'} ese límite en el período.`)}</div>
+${tarjeta([{n:'Toda la empresa',ps},...(sec.length>1?sec:[])],sel,false,'Sector')}
+${T.fu?`<p class="nota" style="margin:4px 0 0">${T.fu===1?'Falta contar 1 ausencia: esa jornada no había terminado':`Falta contar ${T.fu} ausencias: esas jornadas no habían terminado`} cuando se bajó el archivo.</p>`:''}
+<div class="duo"><section><div class="tdia"><h3>${fl(sel)}</h3><button data-dia="${sel-1}" data-k="ant" aria-label="Día anterior"${sel<=a?' disabled':''}>‹</button><button data-dia="${sel+1}" data-k="sig" aria-label="Día siguiente"${sel>=b?' disabled':''}>›</button></div><p class="num">${esc(fd[0].toUpperCase()+fd.slice(1))}. <a href="#dia" data-ir="${sel}">Ver el día completo</a></p>${porHora(sel)}</section>
+<section><h3>Horas extra por sector</h3><table class="xs num"><thead><tr><th class="name">Sector</th><th></th><th><i class="a50"></i>Al 50%</th><th><i class="a100"></i>Al 100%</th></tr></thead><tbody>${X.map(x=>`<tr><td class="name">${esc(x.n)}</td><td><span class="xb">${x.a?`<i class="a50" style="width:${x.a/mx*100}%"></i>`:''}${x.b?`<i class="a100" style="width:${x.b/mx*100}%"></i>`:''}</span></td><td>${dur(x.a)}</td><td>${dur(x.b)}</td></tr>`).join('')}</tbody><tfoot><tr><td class="name" colspan="2">Total</td><td>${dur(h50)}</td><td>${dur(h100)}</td></tr>${A?`<tr class="an"><td class="name" colspan="2">Mismos días del período anterior</td><td>${dur(A.a)}</td><td>${dur(A.b)}</td></tr>`:''}</tfoot></table></section></div>`)}
+
+const CLAVE='<p class="clave"><span><i class="k1"></i>Horario</span><span><i class="k2"></i>Trabajó</span><span><i class="k3"></i>Extra al 50%</span><span><i class="k4"></i>Extra al 100%</span><span><i class="pf"></i>Falta la marca</span></p>';
+function vDia(){
+  if(S.quien&&D.personas.has(S.quien)){const p=D.personas.get(S.quien);armada='';let h='';const t=totales(p);
+    for(let n=S.per.b;n>=S.per.a;n--){const r=dia(p.id,n);if(r.est!=='nada')h+=fila(r,p,1)}
+    main.innerHTML=`<div class="barra"><h2>${esc(p.nombre)}</h2><button data-a="volver">Volver a todos</button></div><p class="num">ID ${esc(p.id)}, ${esc(p.sector||'sin sector')}. ${t.dias} días trabajados, ${dur(t.h50)} al 50% y ${dur(t.h100)} al 100% en el período.</p><div class="dtj" id="tjd"></div>${cab('Día')}<ul class="lista">${h}</ul>${CLAVE}`;redibujar($('tjd'),tarjeta([{n:'Sus días',ps:[p]}],null,true,''));return}
+  marco('dia',`<div class="barra"><h2 id="tit"></h2><button data-a="ant" aria-label="Día anterior">‹</button><input type="date" id="fecha" aria-label="Día"><button data-a="sig" aria-label="Día siguiente">›</button>${buscador()}</div><div class="herr"><button data-a="citar">Citar personas</button><button data-a="corte">Hubo un corte de luz</button><span class="mute" id="nci"></span></div><div class="dtj" id="tjd"></div><div class="figs" id="figs"></div>${cab('Persona')}<ul class="lista" id="lis"></ul>${CLAVE}`);
+  redibujar($('tjd'),tarjeta([{n:S.sector||(S.q?'Búsqueda':'Todos'),ps:visibles()}],S.dia,true,''));
+  $('tit').textContent=fl(S.dia);{const k=Object.keys(D.citas.get(iso(S.dia))||{}).length;$('nci').textContent=k?pl(k,'persona citada','personas citadas'):''}main.querySelectorAll('.herr button').forEach(b=>b.disabled=!escribe);if(document.activeElement!==$('fecha'))$('fecha').value=iso(S.dia);
+  const vs=visibles().map(p=>[dia(p.id,S.dia),p]);
+  const F={fich:r=>r.in!=null||r.out!=null,tarde:r=>r.tarde>0,falta:r=>r.est==='sinsalida'||r.est==='sinentrada',aus:r=>r.est==='ausente'};
+  const c=k=>vs.filter(x=>F[k](x[0])).length,b=(k,t,bad)=>`<button data-f="${k}" aria-pressed="${S.filtro===k}"><b class="num ${bad&&c(k)?'bad':''}">${c(k)}</b>${t}</button>`;
+  $('figs').innerHTML=b('fich',c('fich')===1?'fichó':'ficharon')+b('tarde',c('tarde')===1?'llegó tarde':'llegaron tarde')+b('falta','con una marca sin par',1)+b('aus',c('aus')===1?'ausente':'ausentes',1);
+  const l=(S.filtro?vs.filter(x=>F[S.filtro](x[0])):vs);
+  $('lis').innerHTML=l.slice(0,S.lim).map(x=>fila(x[0],x[1])).join('')+mas(l.length,'li')||'<li class="mute" style="padding:20px 4px">Nadie coincide con este filtro.</li>';
+}
+const TIPOS={id:'IDs sin cargar',sinsalida:'Falta la salida',sinentrada:'Falta la entrada',ausente:'Ausentes',antes:'Salió antes',comp:'Falta el comprobante',otroturno:'Hizo otro turno',temprano:'Entró antes',largo:'Más de 14 h',impar:'Marcas impares',conflicto:'Licencia con marcas'};
+// Turno conocido más parecido a lo que marcó; si ninguno se parece, lo redondea a media hora
+function proximo(i,o){let b=null,d=1e9;for(const p of activos())if(p.in&&p.out){const x=Math.abs(t2m(p.in)-i%1440)+Math.abs(t2m(p.out)-o%1440);if(x<d){d=x;b=[p.in,p.out]}}const m=v=>m2t(Math.round(v/30)*30);return d<=90?b:[m(i),m(o)]}
+const seg2=(cs,ne)=>`<div class="seg" role="tablist"><button role="tab" data-seg="0" aria-selected="${!S.ext}">Casos (${cs})</button><button role="tab" data-seg="1" aria-selected="${S.ext}">Autorizar extras (${ne})</button></div>`;
+function pendExtras(){const o=[];for(const p of activos()){if(S.sector&&p.sector!==S.sector)continue;const ds=[];let m=0;for(let n=S.per.a;n<=S.per.b;n++){const r=dia(p.id,n);if(r.au==='pend'){ds.push(r);m+=r.tot}}if(ds.length)o.push({p,ds,m})}return o.sort((a,b)=>b.m-a.m)}
+const jefe=s=>D.cfg.jefes[s]||'';
+function vExtras(cs){const l=pendExtras(),tot=l.reduce((a,x)=>a+x.m,0),dis=escribe?'':' disabled';
+  main.innerHTML=`<div class="barra"><h2>${l.length?dur(tot)+' extras sin autorizar':'No hay extras sin autorizar'}</h2><select id="sector" aria-label="Sector">${opSect()}</select></div>${seg2(cs.length,l.length)}
+<p class="nota">No suman hasta que el jefe del sector las autorice.${S.sector&&jefe(S.sector)?' En '+esc(S.sector)+' autoriza '+esc(jefe(S.sector))+'.':''}</p>${l.length>1?`<p><button class="pri" data-a="autTodas"${dis}>Autorizar ${S.sector?'todo '+esc(S.sector):'todas'} (${l.length} personas, ${dur(tot)})</button></p>`:''}
+<ul class="lista num">${l.slice(0,S.lim).map(x=>`<li class="caso ext"><span><b>${esc(x.p.nombre)}</b><span class="mute">${esc(x.p.sector||'Sin sector')}</span></span><span class="xd">${x.ds.map(r=>`<button data-ed="${esc(x.p.id)}" data-n="${r.D}" title="De ${m2t(r.in)} a ${m2t(r.out)}">${DS[dow(r.D)]} ${fc(r.D)}, <b>${dur(r.tot)}</b></button>`).join('')}</span><span class="acc"><b class="th">${dur(x.m)}</b><button class="pri" data-a="aut" data-id="${esc(x.p.id)}"${dis}>Autorizar</button><button data-a="noaut" data-id="${esc(x.p.id)}"${dis}>Rechazar</button></span></li>`).join('')}${mas(l.length,'li')}</ul>`}
+// Un documento por día, para que dos jefes puedan autorizar a la vez sin pisarse
+async function autorizar(l,no){const por={};for(const x of l)for(const r of x.ds)(por[iso(r.D)]??={})[x.p.id]={m:r.tot,at:new Date().toISOString(),by:yo||'',jefe:jefe(x.p.sector),no:!!no};
+  let i=0,t=Object.keys(por);for(const f of t){if(t.length>3)toast('Guardando '+(++i)+' de '+t.length);await guardar(D.ex.has(f)?'upd':'set','extras/'+f,{a:por[f]})}toast(no?'Extras rechazadas.':'Extras autorizadas.')}
+function vRevisar(cs){armada='';if(S.sector&&![...activos()].some(p=>p.sector===S.sector))S.sector='';
+  if(S.ext)return vExtras(cs);const ne=pendExtras().length;if(S.sector)cs=cs.filter(c=>c.p?.sector===S.sector);
+  const cu=k=>cs.filter(c=>c.t===k).length;if(S.tipo&&!cu(S.tipo))S.tipo='';
+  const l=cs.filter(c=>!S.tipo||c.t===S.tipo),dis=escribe?'':' disabled';
+  main.innerHTML=`<div class="barra"><h2>${cs.length?(cs.length===1?'Queda 1 caso':'Quedan '+cs.length+' casos')+' para revisar':'No quedan casos para revisar'}</h2><select id="sector" aria-label="Sector">${opSect()}</select></div>${seg2(cs.length,ne)}`+(cs.length?`<div class="chips"><button data-t="" aria-pressed="${!S.tipo}">Todos</button>${Object.keys(TIPOS).filter(cu).map(k=>`<button data-t="${k}" aria-pressed="${S.tipo===k}">${TIPOS[k]} (${cu(k)})</button>`).join('')}</div>`:'<p>El período está listo para descargar en <a href="#resumen">Resumen del período</a>.</p>')+'<ul class="lista num">'+l.slice(0,S.lim).map(c=>{
+    if(c.t==='id')return`<li class="caso"><span>${fc(c.n)}</span><span><b>ID ${esc(c.id)}${D.nom[c.id]?', '+esc(D.nom[c.id]):''}</b>Fichó ${c.ds.length===1?'1 día':c.ds.length+' días'} y no está en la lista de personas.</span><span class="acc"><button class="pri" data-a="nueva" data-id="${esc(c.id)}"${dis}>Cargar persona</button></span></li>`;
+    const r=c.r,s=r.s;let t='',a='';
+    if(c.t==='sinsalida'){t=`Entró ${m2t(r.in)} y no marcó la salida.`;if(s)a=`<button class="pri" data-a="poner" data-id="${esc(c.id)}" data-n="${c.n}" data-in="${m2t(r.in)}" data-out="${m2t(s.e)}"${dis}>Poner salida ${m2t(s.e)}</button>`}
+    if(c.t==='sinentrada'){t=`Salió ${m2t(r.out)} y no marcó la entrada.`;if(s)a=`<button class="pri" data-a="poner" data-id="${esc(c.id)}" data-n="${c.n}" data-in="${m2t(s.s)}" data-out="${m2t(r.out)}"${dis}>Poner entrada ${m2t(s.s)}</button>`}
+    if(c.t==='ausente'){t='No tiene ninguna marca ese día.';a=`<select data-mot="${esc(c.id)}" data-n="${c.n}" aria-label="Motivo de la ausencia"${dis}><option value="">Elegir motivo</option>${Object.entries(LIC).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>`;if(r.cita)t='Estaba citado y no tiene marcas.'}
+    if(c.t==='comp'){t=`${esc(LIC[r.aj.tipo]||'Licencia')}: todavía no trajo el comprobante.`;a=`<button class="pri" data-a="compSi" data-id="${esc(c.id)}" data-n="${c.n}"${dis}>Lo trajo</button><button data-a="compNo" data-id="${esc(c.id)}" data-n="${c.n}"${dis}>No justificó</button>`}
+    const bt=(x,tx,cl)=>`<button class="${cl||''}" data-a="poner" data-id="${esc(c.id)}" data-n="${c.n}" data-in="${m2t(r.in)}" data-out="${m2t(r.out)}" ${x}${dis}>${tx}</button>`;
+    if(c.t==='largo'){t=`De ${m2t(r.in)} a ${m2t(r.out)} son ${dur(r.h)}. Puede faltar una marca en el medio.`;a=bt('data-msg="Jornada confirmada."','Está bien')}
+    if(c.t==='impar'){t=`Tiene ${r.ms.length} marcas: ${r.ms.map(m2t).join(', ')}. Falta una de la pausa.`;a=bt('data-msg="Jornada confirmada."','Contar sin pausa')}
+    if(c.t==='temprano'){t=`Entró ${m2t(r.in)}, ${dur(r.previa)} antes de su horario.${jefe(c.p.sector)?' Autoriza '+esc(jefe(c.p.sector))+'.':''}`;a=bt('data-temp="1" data-msg="Autorizado como extra."','Autorizar extra','pri')+bt('data-temp="0" data-msg="No se cuenta como extra."','No contar')}
+    if(c.t==='antes'){t=`Salió ${m2t(r.out)}, ${dur(r.antes)} antes de su horario.${jefe(c.p.sector)?' Autoriza '+esc(jefe(c.p.sector))+'.':''}`;a=bt('data-desc="0" data-msg="Salida autorizada, sin descuento."','Autorizada','pri')+bt('data-desc="1" data-msg="Salida con descuento."','Se descuenta')}
+    if(c.t==='otroturno'){const k=proximo(r.in,r.out);t=`Trabajó de ${m2t(r.in)} a ${m2t(r.out)} y su horario es ${m2t(s.s)} a ${m2t(s.e)}.`;a=bt(`data-tin="${k[0]}" data-tout="${k[1]}" data-msg="Turno del día cambiado."`,`Hizo el turno ${k[0]} a ${k[1]}`,'pri')}
+    if(c.t==='conflicto')t=`Tiene cargado ${esc(LIC[r.aj.tipo]||'licencia')} pero fichó ${r.ms.map(m2t).join(', ')}.`;
+    return`<li class="caso"><span>${DS[dow(c.n)]} ${fc(c.n)}</span><span><b>${esc(c.p.nombre)}</b>${t}</span><span class="acc">${a}<button data-ed="${esc(c.id)}" data-n="${c.n}">Corregir</button></span></li>`}).join('')+mas(l.length,'li')+'</ul>'}
+
+function vResumen(){
+  marco('resumen',`<div class="barra"><h2>Resumen del período</h2>${buscador()}<button data-a="excel" id="btnX">Descargar resumen</button><button class="pri" data-a="impX">Completar el Excel de RRHH</button></div><p id="rp"></p><div class="scroll"><table id="rt" class="num"></table></div><div id="rm"></div><p class="nota">El Excel trae el resumen con las mismas cuatro columnas que usan hoy, el detalle día por día (ID, nombre, día trabajado, entrada, salida y horas) y, hasta 60 personas, una hoja por cada una.</p>`);
+  const ps=visibles().map(p=>[p,totales(p)]),T={};for(const[,t]of ps)for(const k in t)T[k]=(T[k]||0)+t[k];
+  $('rp').innerHTML=T.pend?`<span class="bad">${T.pend} días sin resolver.</span> Las horas dudosas no están sumadas. <a href="#revisar">Revisarlos</a>`:'Todos los días están resueltos.';
+  $('btnX').hidden=!bajar;main.querySelector('[data-a=impX]').hidden=!bajar;
+  $('rt').innerHTML=`<thead><tr><th class="name">Persona</th><th>Días</th><th>Normales</th><th>Al 50%</th><th>Al 100%</th><th>Viáticos y comidas</th><th>Extras sin autorizar</th><th>Tardanzas</th><th>Faltas injustif.</th><th>Justificadas</th><th>Días a descontar</th><th>Sin resolver</th></tr></thead><tbody>${ps.slice(0,S.lim).map(([p,t])=>`<tr><td class="name"><button data-ver="${esc(p.id)}">${esc(p.nombre)}</button></td><td>${t.dias}</td><td>${dur(t.nor)}</td><td><b>${dur(t.h50)}</b></td><td><b>${dur(t.h100)}</b></td><td>${t.vyc}</td><td>${dur(t.sin)}</td><td>${t.tn?t.tn+' ('+dur(t.tm)+')':'0'}</td><td>${t.aus}</td><td>${t.just}</td><td>${t.desc}</td><td class="${t.pend?'bad':''}">${t.pend}</td></tr>`).join('')}</tbody><tfoot><tr><td class="name">Total</td><td>${T.dias||0}</td><td>${dur(T.nor||0)}</td><td>${dur(T.h50||0)}</td><td>${dur(T.h100||0)}</td><td>${T.vyc||0}</td><td>${dur(T.sin||0)}</td><td>${T.tn||0}</td><td>${T.aus||0}</td><td>${T.just||0}</td><td>${T.desc||0}</td><td>${T.pend||0}</td></tr></tfoot>`;$('rm').innerHTML=mas(ps.length);
+}
+const txDias=p=>{const d=p.dias||'0111110';return d==='0111110'?'Lunes a viernes':d==='0111111'?'Lunes a sábado':d==='1111111'?'Todos los días':[1,2,3,4,5,6,0].filter(i=>d[i]==='1').map(i=>DS[i]).join(', ')};
+function vPersonas(){
+  marco('personas',`<div class="barra"><h2>Personas</h2>${buscador()}<button data-a="impP">Importar lista</button><button data-a="secs">Asignar sector</button><button data-a="ids">Cambiar IDs</button><button class="pri" data-a="nueva">Agregar persona</button></div><p id="ps"></p><div class="scroll"><table id="pt" class="num"></table></div><div id="pm"></div><p class="nota">Podés importar tu planilla actual con la hoja Matriz, o cualquier Excel con ID y Nombre. Si trae Sector, Entrada, Salida, CONV o TN, también se toman.</p>`);
+  const q=Motor.sin(S.q),l=[...D.personas.values()].filter(p=>(!S.sector||p.sector===S.sector)&&(!q||Motor.sin(p.nombre).includes(q)||p.id.startsWith(q))).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  {const T=[...D.personas.values()];$('pt').className='num'+(T.some(p=>p.sector)?'':' o3')+(T.some(p=>p.sin)||Object.values(D.cfg.citacion).some(Boolean)?'':' o6')+(T.some(p=>p.conv)?'':' o7')}
+  $('pt').innerHTML=`<thead><tr><th class="name">Persona</th><th class="s">ID (legajo)</th><th class="s">Sector</th><th class="s">Horario</th><th class="s">Días</th><th class="s">Sábado</th><th class="s">Conv.</th></tr></thead><tbody>${l.slice(0,S.lim).map(p=>`<tr><td class="name"><button data-per="${esc(p.id)}">${esc(p.nombre)}</button>${p.activo===false?' <span class="mute">(baja)</span>':''}</td><td class="s">${esc(p.id)}</td><td class="s">${esc(p.sector)}</td><td class="s">${p.in&&p.out?esc(p.in)+' a '+esc(p.out)+(p.sug?' <span class="mute">sugerido</span>':''):'<span class="bad">Falta</span>'}</td><td class="s">${txDias(p)}</td><td class="s">${(p.dias||'')[6]==='1'&&p.sin&&p.sout?esc(p.sin)+' a '+esc(p.sout):D.cfg.citacion[p.sector]?'Citación':'–'}</td><td class="s">${esc(p.conv||'')}</td></tr>`).join('')||'<tr><td class="name" colspan="7">No hay personas cargadas.</td></tr>'}</tbody>`;main.querySelectorAll('[data-a=impP],[data-a=secs],[data-a=ids],.pri').forEach(b=>b.disabled=!escribe);$('pm').innerHTML=mas(l.length);const sg=[...D.personas.values()].filter(p=>p.sug).length;$('ps').innerHTML=sg?`${sg===1?'1 horario se calculó solo':sg+' horarios se calcularon solos'}, según lo que cada uno viene fichando. <button data-a="confSug"${escribe?'':' disabled'}>Están bien</button>`:''}
+function vReglas(){
+  const c=D.cfg,n=(k,t,s,x='')=>`<label class="reg" for="r_${k}"><span>${t}<small>${s}</small></span><input id="r_${k}" data-r="${k}" ${x||'type="number" min="0" max="120"'} value="${esc(c[k])}"></label>`,ck=(k,t,s)=>`<label class="reg" for="r_${k}"><span>${t}<small>${s}</small></span><input type="checkbox" id="r_${k}" data-r="${k}"${c[k]?' checked':''}></label>`;
+  const h=`<div class="barra"><h2>Reglas</h2></div><div class="dos"><section><h3>Cómo se cuentan las horas</h3>
+${n('tolerancia','Tolerancia de llegada (minutos)','Hasta este margen no cuenta como tarde.')}
+${n('repetidas','Marcas repetidas (minutos)','Si alguien marca dos veces seguidas dentro de este margen, vale la primera.')}
+${n('bloque','Redondeo de extras (minutos)','Las extras se cuentan en bloques completos, hacia abajo.')}
+${n('sabado','Sábado al 100% desde','Antes de esa hora, las extras del sábado van al 50%.','type="time"')}
+${n('vyc','Horas mínimas para viático y comida','Se suma 1 por día trabajado que llegue a este mínimo.','type="number" min="0" max="24"')}
+${n('corte','Día de cierre del período','Con 25, el período va del 26 al 25.','type="number" min="1" max="31"')}
+${ck('temprano','Contar como extra lo que entra antes','Apagado: si entra 04:40 y su horario es 05:00, cuenta desde las 05:00.')}
+${ck('autoriza','Las extras necesitan autorización','Prendido: no suman hasta que el jefe del sector las autorice.')}
+${ck('citaExtra','Contar la citación del sábado como extra','Apagado: las horas dentro de la citación son normales.')}
+${ck('pausas','Descontar el almuerzo cuando marca salida y regreso','Hace falta que haya cuatro marcas en el día.')}</section>
+<section><h3>Sectores</h3><p class="nota">Quién autoriza en cada uno, y si el sábado trabajan solo los citados.</p>${[...new Set([...D.personas.values()].map(p=>p.sector).filter(Boolean))].sort().map((s,i)=>`<div class="sec"><label for="j${i}">${esc(s)}</label><input id="j${i}" data-jefe="${esc(s)}" placeholder="Jefe que autoriza" value="${esc(c.jefes[s]||'')}"><label class="ck"><input type="checkbox" data-cit="${esc(s)}"${c.citacion[s]?' checked':''}>Sábado por citación</label></div>`).join('')||'<p class="nota">Todavía no hay sectores cargados.</p>'}
+<div id="usu"></div>
+<h3 style="margin-top:36px">Feriados</h3><p class="nota">Lo trabajado en feriado va al 100%.</p><div id="fers">${Object.keys(c.feriados).sort().map(f=>`<div class="fer"><span class="num">${fc(dn(f))}/${f.slice(0,4)}, ${esc(c.feriados[f])}</span><button data-qf="${esc(f)}" aria-label="Quitar ${esc(c.feriados[f])}">Quitar</button></div>`).join('')}</div>
+<div class="par" style="margin-top:12px"><input type="date" id="ff" aria-label="Fecha del feriado"><input id="fn" placeholder="Nombre" aria-label="Nombre del feriado"></div><button data-a="addF" style="margin-top:8px">Agregar feriado</button>
+<h3 style="margin-top:36px">Empezar con datos reales</h3><p class="nota">Borra personas, fichadas y correcciones para todos los que usan el sistema. Las reglas quedan.</p><button data-a="vaciar">Vaciar el sistema</button></section></div>`;
+  const a=document.activeElement;if(armada==='reglas'&&main.contains(a)&&a.matches('input'))return;main.innerHTML=h;armada='reglas';
+  if(!escribe)main.querySelectorAll('input,button').forEach(e=>e.disabled=true);usuarios()}
+
+/* Diálogos */
+function abrir(tit,sub,cuerpo,pie){dlg.innerHTML=`<form method="dialog"><div class="dh"><h2>${tit}</h2>${sub?`<p>${sub}</p>`:''}</div><div class="db">${cuerpo}</div><div class="df">${pie}</div></form>`;if(!dlg.open)dlg.showModal()}
+const cerrar=()=>{form=null;dlg.close()};
+dlg.addEventListener('close',()=>{form=null;vestir(G)});
+function dCorregir(id,n,v){
+  const p=D.personas.get(id);if(!p)return;const r=dia(id,n),a=r.aj,tip=v?.c_tipo||(a?a.tipo:r.est==='ausente'?'medica':'horas');form={k:'corr',id,n};
+  abrir(esc(p.nombre),`${fl(n)}${r.s?`, horario ${m2t(r.s.s)} a ${m2t(r.s.e)}`:', no le toca trabajar'}`,
+  `${r.tot?`<p>Extra: <b class="num">${dur(r.tot)}</b>, ${{si:'autorizada',no:'rechazada',pend:'sin autorizar'}[r.au]||'no suma todavía'}. ${escribe&&r.au&&D.cfg.autoriza?`${r.au!=='si'?`<button type="button" data-a="aut1">Autorizar</button> `:''}${r.au!=='no'?`<button type="button" data-a="noaut1">Rechazar</button>`:''}`:''}</p>`:''}<p>${r.ms.length?'El fichero registró: <b class="num">'+r.ms.map(m2t).join(', ')+'</b>':'El fichero no registró marcas ese día.'}</p>
+<label>Qué pasó<select id="c_tipo"><option value="horas">Trabajó: corregir entrada y salida</option>${Object.entries(MOT).map(([k,m])=>`<option value="${k}"${tip===k?' selected':''}>${m.t}</option>`).join('')}</select></label>
+<div id="c_au" class="aus"${tip==='horas'?' hidden':''}><label class="ck" for="c_just"><input type="checkbox" id="c_just"${(v?v.c_just:a&&a.tipo!=='horas'?a.just:(MOT[tip]||{}).j)?' checked':''}>Está justificada</label><label class="ck" for="c_desc"><input type="checkbox" id="c_desc"${(v?v.c_desc:a&&a.tipo!=='horas'?a.desc:(MOT[tip]||{}).d)?' checked':''}>Se descuenta el día</label>
+<label>Comprobante<select id="c_comp">${[['','No hace falta'],['pend','Falta que lo traiga'],['si','Lo presentó']].map(([k,t])=>`<option value="${k}"${(v?.c_comp??(a&&a.tipo!=='horas'?a.comp||'':(MOT[tip]||{}).c?'pend':''))===k?' selected':''}>${t}</option>`).join('')}</select></label>${!a?`<label>Hasta el día (si son varios)<input type="date" id="c_hasta" min="${iso(n)}" value="${v?.c_hasta??iso(n)}"></label>`:''}</div>
+<div class="par" id="c_hs"${tip==='horas'?'':' hidden'}><label>Entrada<input type="time" id="c_in" value="${v?.c_in??(r.in!=null?m2t(r.in):r.s?m2t(r.s.s):'')}"></label><label>Salida<input type="time" id="c_out" value="${v?.c_out??(r.out!=null?m2t(r.out):r.s?m2t(r.s.e):'')}"></label></div>
+<div id="c_ex"${tip==='horas'?'':' hidden'}><p class="nota">Turno de ese día, si hizo uno distinto al suyo</p><div class="par"><label>Desde<input type="time" id="c_tin" value="${v?.c_tin??(r.s?m2t(r.s.s):'')}"></label><label>Hasta<input type="time" id="c_tout" value="${v?.c_tout??(r.s?m2t(r.s.e):'')}"></label></div>
+<label class="ck" for="c_temp" style="margin-top:12px"><input type="checkbox" id="c_temp"${(v?v.c_temp:a?.temp??D.cfg.temprano)?' checked':''}>Autorizar como extra lo trabajado antes del horario</label></div>
+<label>Autorizó<input id="c_jefe" list="jfs" value="${esc(v?.c_jefe??a?.jefe??jefe(p.sector))}"><datalist id="jfs">${[...new Set(Object.values(D.cfg.jefes).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+<label>Motivo o detalle<input id="c_nota" maxlength="200" placeholder="Por ejemplo: avisó su supervisor" value="${esc(v?.c_nota??a?.nota??'')}"></label>
+${a?`<p class="nota" id="c_quien">Corregido el ${esc(new Date(a.at).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}))}${a.by&&gente[a.by]?' por '+esc(gente[a.by]):''}.</p>`:''}<p class="bad" id="c_err" hidden></p>`,
+  `${a?'<button type="button" class="iz" data-a="quitarAj">Volver a lo que marcó</button>':''}<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="guardarAj"${escribe?'':' disabled'}>Guardar</button>`)}
+function dPersona(id,v){
+  const e=D.personas.get(id),sg=!e&&id?Motor.sugerir(id,D.dias):{in:'',out:'',dias:'0111110'},p=e||{id:id||'',nombre:D.nom[id]||'',sector:'',in:sg.in,out:sg.out,dias:sg.dias,sin:sg.sin||'',sout:sg.sout||''},g=(k,d)=>esc(v?v['p_'+k]??d:d);form={k:'per',id:id||''};
+  abrir(e?'Editar persona':'Agregar persona',!e&&sg.in?'Ya tiene fichadas cargadas con este ID.':'',
+  `<div class="par idn"><label>ID (legajo)<input id="p_id" inputmode="numeric" value="${g('id',p.id)}"${e?' readonly':''}></label><label>Apellido y nombre<input id="p_nombre" value="${g('nombre',p.nombre)}"></label></div>
+<p class="nota">${e?((e.ant||[]).length?'Antes tuvo el ID '+esc([...new Set(e.ant.map(x=>x.id))].join(', '))+'. ':'')+`<button type="button" class="ed" data-a="ids" data-q="${esc(e.nombre)}" style="padding:0;min-height:0">Cambiar el ID</button>`:'Con el ID y el nombre alcanza. Sus fichadas se le asignan solas.'}</p><details${v?' open':''}><summary>Horario, sector y otros datos (opcional)</summary><div class="masd"><label>Sector<input id="p_sector" list="secs" value="${g('sector',p.sector||'')}"><datalist id="secs">${[...new Set(activos().map(x=>x.sector))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist></label>
+<div class="par"><label>Entrada<input type="time" id="p_in" value="${g('in',p.in||'')}"></label><label>Salida<input type="time" id="p_out" value="${g('out',p.out||'')}"></label></div>
+<p class="nota">Si la salida es menor que la entrada, se toma como turno noche.</p>
+${e?`<label>Si cambiás el horario, rige desde<input type="date" id="p_rige" value="${g('rige',iso(S.per.b+1))}"></label>`:''}
+<div class="dias" role="group" aria-label="Días que trabaja">${[1,2,3,4,5,6,0].map(i=>`<label for="p_d${i}">${DS[i]}<input type="checkbox" id="p_d${i}"${(v?v['p_d'+i]:(p.dias||'0111110')[i]==='1')?' checked':''}></label>`).join('')}</div>
+<div class="par"><label>Sábado, entrada<input type="time" id="p_sin" value="${g('sin',p.sin||'')}"></label><label>Sábado, salida<input type="time" id="p_sout" value="${g('sout',p.sout||'')}"></label></div>
+<p class="nota" id="p_sem"></p><label class="ck" for="p_activo"><input type="checkbox" id="p_activo"${(v?v.p_activo:p.activo!==false)?' checked':''}>Trabaja actualmente</label><div class="par"><label>Convenio<input id="p_conv" value="${g('conv',p.conv||'')}" placeholder="Como en la Matriz"></label></div></div></details><p class="bad" id="c_err" hidden></p>`,
+  `<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="guardarP"${escribe?'':' disabled'}>Guardar</button>`);semana()}
+function semana(){if(!$('p_sem'))return;const v=k=>t2m($('p_'+k).value),a=v('in'),b=v('out');if(a==null||b==null)return $('p_sem').textContent='';const l=(x,y)=>(y-x+1440)%1440;let t=0;for(let i=0;i<7;i++)if($('p_d'+i).checked)t+=i===6&&v('sin')!=null&&v('sout')!=null?l(v('sin'),v('sout')):l(a,b);
+  $('p_sem').innerHTML=`Suma ${dur(t)} por semana.`+(t>2880?' <span class="bad">Pasa las 48 horas legales: revisalo.</span>':'')}
+dlg.addEventListener('input',semana);
+const err=t=>{const e=$('c_err');e.textContent=t;e.hidden=false};
+async function guardarAj(id,n,o){const k=id+'_'+iso(n);await guardar('set','ajustes/'+k,{id,fecha:iso(n),nota:'',vistas:dia(id,n).ms.length,...o,hist:[...((D.aj.get(k)||{}).hist||[]),...(D.aj.has(k)?[(({hist,...x})=>x)(D.aj.get(k))]:[])].slice(-20),at:new Date().toISOString(),by:yo||''})}
+
+/* Lectura de archivos */
+const lib=(src,g)=>window[g]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('No se pudo cargar el lector de Excel. Revisá la conexión.'));document.head.append(s)});
+async function rowsDe(f){
+  const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+  if((u[0]===0x50&&u[1]===0x4b)||(u[0]===0xd0&&u[1]===0xcf)){
+    await lib('libs/xlsx/0.18.5/xlsx.full.min.js','XLSX');
+    const wb=XLSX.read(buf,{cellNF:true}),libro=[];
+    for(const nm of wb.SheetNames){const ws=wb.Sheets[nm],out=[];if(!ws['!ref'])continue;libro.push(out);const R=XLSX.utils.decode_range(ws['!ref']);
+      for(let r=R.s.r;r<=R.e.r;r++){const x=[];for(let c=R.s.c;c<=R.e.c;c++){const q=ws[XLSX.utils.encode_cell({r,c})];let t='';
+        if(q&&q.t==='n'&&q.z&&XLSX.SSF.is_date(q.z)){const d=XLSX.SSF.parse_date_code(q.v+1e-7),h=pad(d.H)+':'+pad(d.M)+':'+pad(Math.floor(d.S));t=q.v<1?h:d.y+'-'+pad(d.m)+'-'+pad(d.d)+(q.v%1||/h/i.test(q.z)?' '+h:'')}else if(q)t=String(q.v??'').trim();x.push(t)}
+        if(x.some(Boolean))out.push(x)}}
+    return libro}
+  let t;if(u[0]===0xff&&u[1]===0xfe)t=new TextDecoder('utf-16le').decode(buf);else if(u[0]===0xfe&&u[1]===0xff)t=new TextDecoder('utf-16be').decode(buf);else try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('windows-1252').decode(buf)}
+  return[Motor.filas(t)]}
+let pend=null;
+// ¿Alguien conocido viene con otro número? Se lo busca por el nombre.
+function cambiosId(L){const fe={},pr={},clv=s=>tok(s).sort().join(' ');for(const m of L.marcas){const x=fe[m.id]??=[m.d,m.d];if(m.d<x[0])x[0]=m.d;if(m.d>x[1])x[1]=m.d}
+  for(const[f,o]of D.dias){const d=dn(f);for(const id in o)if(!(pr[id]<=d))pr[id]=d}
+  const P=[...D.personas.values()],o=[];
+  for(const a in L.nombres){const n=L.nombres[a],due=D.personas.get(a);if(!fe[a]||due&&igualN(due.nombre,n)||(D.an[a]||[]).some(x=>igualN(D.personas.get(x.to)?.nombre||'',n)))continue;
+    let c=P.filter(p=>clv(p.nombre)===clv(n)),ex=c.length===1;if(!c.length)c=P.filter(p=>igualN(p.nombre,n)&&tok(p.nombre).length>1&&tok(n).length>1);if(c.length!==1)continue;
+    const p=c[0],viejo=fe[a][1]<pr[p.id],otro=!viejo&&fe[p.id]&&fe[p.id][1]>fe[a][0]&&Object.keys(L.varios[p.id]||{}).some(x=>igualN(x,p.nombre));
+    o.push({p,a,d:fe[a][0],h:fe[a][1],viejo,seg:ex&&!otro,mot:otro?'Usó los dos números en los mismos días':ex?'':'En la bajada figura como '+Motor.lindo(n)})}
+  for(const x of o)if(o.filter(y=>y.p===x.p).length>1){x.seg=false;x.mot=x.mot||'Aparece con más de un número nuevo'}
+  return o.sort((x,y)=>x.p.nombre.localeCompare(y.p.nombre,'es'))}
+function dCambio(cs,f,ej){form={k:'cam',cs,f,ej};const n=cs.filter(x=>x.seg).length;
+  abrir(cs.length===1?'1 persona viene con otro número':cs.length+' personas vienen con otro número',esc(f.name),`<p>Las reconocí por el nombre. Se cambia <b>solo el número</b>: conservan sus horas, sus correcciones y todos sus datos.</p><div class="cits nus">${cs.map((x,i)=>`<label class="ck"><input type="checkbox" value="${i}"${x.seg?' checked':''}><span>${esc(x.p.nombre)}${x.mot?`<small>${esc(x.mot)}</small>`:''}</span><b class="num">${x.viejo?`${esc(x.a)}, número anterior`:`${esc(x.p.id)} → ${esc(x.a)}`}</b></label>`).join('')}</div>${n<cs.length?'<p class="nota">Los que quedaron sin tildar son dudosos: marcalos solo si estás segura de que es la misma persona.</p>':''}<p id="prog" class="nota" hidden></p>`,'<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="camOk">Cambiar y seguir</button>')}
+// l: [{p:persona, a:número nuevo, d:desde qué día, viejo:es un número anterior}]
+async function cambiarIds(l){
+  const F=new Map(D.personas),toma=new Map(l.filter(x=>!x.viejo).map(x=>[x.a,x.d])),mov=l.filter(x=>!x.viejo),sale=new Set(mov.map(x=>x.p.id)),SIN='9999-12-31',at=new Date().toISOString(),pone=(p,id)=>[...(p.ant||[]).filter(y=>!(y.id===id&&y.hasta===SIN)),{id,hasta:toma.has(id)?iso(toma.get(id)-1):SIN,at,by:yo||''}];
+  for(const[a,d]of toma){const o=F.get(a);if(o&&!sale.has(a)){mov.push({p:o,a:a+'-ant',d});sale.add(a)}}
+  for(const x of mov)F.delete(x.p.id);
+  for(const x of mov)F.set(x.a,{...x.p,id:x.a,ant:pone(x.p,x.p.id)});
+  for(const x of l)if(x.viejo){const p=F.get(x.p.id);if(p)F.set(p.id,{...p,ant:[...(p.ant||[]),{id:x.a,hasta:D.personas.has(x.a)?iso(x.h):SIN,at,by:yo||''}]})}
+  // un número que ahora usa otra persona deja de apuntar a quien lo tenía antes
+  for(const[id,p]of F)if((p.ant||[]).some(y=>toma.has(y.id)&&y.hasta>=iso(toma.get(y.id))))F.set(id,{...p,ant:p.ant.map(y=>toma.has(y.id)&&y.hasta>=iso(toma.get(y.id))?{...y,hasta:iso(toma.get(y.id)-1)}:y)});
+  const g={},ind=[];for(const k of D.grupos)g[k]={};for(const[id,p]of F)if(D.indi.has(id)&&!sale.has(id)&&!toma.has(id))ind.push(p);else(g[grupo(id)]??={})[id]=p;
+  for(const k in g)await guardar('set','padron/'+k,{p:g[k]});for(const p of ind)if(p!==D.personas.get(p.id))await guardar('set','personas/'+p.id,p);for(const id of sale)if(D.indi.has(id))await guardar('del','personas/'+id);
+  {const d={};for(const x of mov){const u=D.dudas[x.p.id];if(u){d[x.a]=u;if(!toma.has(x.p.id)&&!d[x.p.id])d[x.p.id]={o:[],r:u.r||[]};else if(toma.has(x.p.id)&&!d[x.p.id])d[x.p.id]={o:[],r:[]}}}if(Object.keys(d).length)await guardar('upd','config/dudas',{d})}
+  for(let k=0;k<50&&!(mov.every(x=>D.personas.get(x.a)?.nombre===x.p.nombre)&&[...sale].every(id=>toma.has(id)||!D.personas.has(id)));k++)await new Promise(o=>setTimeout(o,120));recalcular();return mov}
+const cerrarViejo=async l=>{const c=l.filter(x=>(D.an[x.id]||[]).some(y=>y.h>=iso(x.d)));if(!c.length)return;const o=[];for(const p of D.personas.values()){let t=false;const ant=(p.ant||[]).map(y=>{const x=c.find(z=>z.id===y.id);if(x&&y.hasta>=iso(x.d)){t=true;return{...y,hasta:iso(x.d-1)}}return y});if(t)o.push({...p,ant})}if(o.length)await guardarPersonas(o)};
+/* Cambiar IDs a mano o desde un Excel con Nombre y Legajo */
+function dIds(q){form={k:'ids'};const l=[...D.personas.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  abrir('Cambiar IDs','Se cambia solo el número. Las horas y los datos quedan igual.',`<div class="par"><label>Buscar<input id="n_q" type="search" placeholder="Nombre o ID" value="${esc(q||'')}"></label><label>Se usan desde el día<input type="date" id="n_d" value="${iso(hoy())}"></label></div><div class="cits nid" id="n_l">${l.map(p=>`<div data-id="${esc(p.id)}" data-b="${esc(Motor.sin(p.nombre+' '+p.id))}"><span>${esc(p.nombre)}<small>Hoy: ${esc(p.id)}</small></span><input inputmode="numeric" placeholder="Nuevo" aria-label="ID nuevo de ${esc(p.nombre)}"></div>`).join('')}</div><p class="bad" id="c_err" hidden></p>`,'<button type="button" class="iz" data-a="idsX">Traer de un Excel</button><button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="idsOk">Guardar</button>');filtrarIds()}
+const filtrarIds=()=>{const q=Motor.sin($('n_q').value);dlg.querySelectorAll('.nid>div').forEach(x=>x.hidden=!!q&&!x.dataset.b.includes(q))};
+async function idsDeExcel(f){if(!f)return;try{const L=(await rowsDe(f)).flatMap(rs=>Motor.leerPersonas(rs)||[]);if(!L.length)return err('No encontré las columnas Nombre y Legajo (o ID) en ese archivo.');let ok=0;const no=[];
+  dlg.querySelectorAll('.nid>div').forEach(x=>{const p=D.personas.get(x.dataset.id),c=L.filter(y=>igualN(y.nombre,p.nombre)),e=c.filter(y=>tok(y.nombre).length===tok(p.nombre).length),z=(e.length?e:c),u=new Set(z.map(y=>y.id));if(u.size===1){x.querySelector('input').value=[...u][0];ok++}else no.push(p.nombre)});
+  toast(`Completé ${ok} de ${D.personas.size}. Revisalos y tocá Guardar.`);if(no.length)err('Sin número en el Excel: '+no.slice(0,6).join('; ')+(no.length>6?' y '+(no.length-6)+' más':'')+'.')}catch(e){err(e.message||'No se pudo leer el archivo.')}}
+async function cargar(f,ej,visto){
+  if(!f)return;if(vista()!=='inicio')location.hash='inicio';if(!escribe)return toast('Tu acceso es de solo lectura.');if(!D.ok.dias||!D.ok.personas)return toast('Todavía se están cargando los datos. Probá en unos segundos.');
+  try{
+    avance('Leyendo la bajada…',f.name,.05);await new Promise(k=>setTimeout(k,60));
+    // Una hoja tipo "Resumen" (entrada y salida ya calculadas) se usa solo si no hay marcas crudas
+    const H=await rowsDe(f),esRes=rs=>rs.slice(0,15).some(x=>{const t=x.map(Motor.sin);return t.includes('entrada')&&t.includes('salida')&&t.some(y=>/^horas|dia trab/.test(y))});
+    let hs=H.map(rs=>({rs,L:Motor.leer(rs)})).filter(x=>x.L.marcas.length);const cr=hs.filter(x=>!esRes(x.rs));if(cr.length)hs=cr;
+    const L={marcas:hs.flatMap(x=>x.L.marcas),nombres:Object.assign({},...hs.map(x=>x.L.nombres)),varios:Object.assign({},...hs.map(x=>x.L.varios)),malas:hs.reduce((a,x)=>a+x.L.malas,0),mdy:hs.some(x=>x.L.mdy)},pn=new Map();
+    for(const rs of H)for(const p of Motor.leerPersonas(rs)||[])if(!D.personas.has(p.id))pn.set(p.id,p);
+    for(const id in L.nombres)if(!D.personas.has(id)&&!pn.has(id)&&!(D.an[id]||[]).some(x=>igualN(D.personas.get(x.to)?.nombre||'',L.nombres[id])))pn.set(id,{id,nombre:Motor.lindo(L.nombres[id])});
+    if(!L.marcas.length){avance();if(pn.size)return importarP(f);abrir('No encontré fichadas',esc(f.name),'<p>El archivo no tiene renglones con ID, fecha y hora. Fijate que sea la bajada de marcaciones y no la lista de usuarios.</p>','<button type="button" class="pri" data-a="cerrar">Entendido</button>');return}
+    let a=Infinity,b=-Infinity;for(const m of L.marcas){if(m.d<a)a=m.d;if(m.d>b)b=m.d}
+    const lim=Math.min(b,hoy()+1),des=b-a>70?Motor.periodo(Motor.periodo(lim,D.cfg.corte).a-1,D.cfg.corte).a:a;
+    pend={L,pn,archivo:f.name,a,b,des};contar();
+    const P=pend,ids=new Set(L.marcas.map(m=>m.id)),sin=[...ids].filter(i=>!D.personas.has(i)&&!pn.has(i)),raro=b>hoy()+1||b<hoy()-400||b-a>800;
+    if(D.demo&&!ej){avance();return abrir('Tus primeras fichadas reales',esc(f.name),`<p>Encontré <b class="num">${mil(P.nuevas)}</b> fichadas de <b class="num">${ids.size}</b> personas.</p><p>Borro los datos de ejemplo y dejo solamente los tuyos.</p>`,'<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="soloMios">Dejar solo los míos</button>')}
+    if(!visto&&!ej){const cs=cambiosId(L);if(cs.length){avance();return dCambio(cs,f,ej)}}
+    if(!raro&&b-a<=70){if(P.nuevas||pn.size)return await guardarCarga();await guardar('set','config/carga',{archivo:f.name,nuevas:0,desde:iso(a),hasta:iso(b),at:new Date().toISOString(),by:yo||''});await guardarDudas(dudasDe(L,true));S.rg='u';avance();return toast('Esta bajada ya estaba cargada. Te muestro esos días.')}
+    avance();
+    abrir(P.nuevas||pn.size||b-a>70?'Archivo leído':'Este archivo ya estaba cargado',esc(f.name),`<div class="cnt num"><span><b id="k_n"></b>fichadas nuevas</span><span><b id="k_p"></b>personas</span><span><b id="k_d"></b>días</span></div><p id="k_t"></p>
+${b-a>70?`<label>Cargar desde<input type="date" id="k_des" min="${iso(a)}" max="${iso(b)}" value="${iso(des)}"></label><p class="nota">El archivo empieza el ${fc(a)}/${iso(a).slice(0,4)}. Con dos períodos alcanza para arrancar.</p>`:''}${pn.size?`<p><b class="num">${pn.size}</b> personas nuevas salen de este mismo archivo. A cada una se le propone un horario según lo que viene fichando.</p>`:''}
+${sin.length?`<p class="bad">${sin.length===1?'El ID '+esc(sin[0])+' no está':'Los IDs '+esc(sin.slice(0,12).join(', '))+(sin.length>12?' y '+(sin.length-12)+' más':'')+' no están'} en la lista de personas. Se guardan igual y quedan para revisar.</p>`:''}${raro?'<p class="bad">Hay fechas en el futuro o de hace mucho. Puede que el fichero haya perdido la hora por un corte de luz. Revisalo antes de seguir.</p>':''}${L.mdy?'<p>Las fechas de este archivo vienen como mes/día.</p>':''}${L.malas?`<p class="nota">${L.malas} renglones sin fecha u hora se saltearon.</p>`:''}<p id="prog" class="nota" hidden></p>`,
+      P.nuevas||pn.size||b-a>70?'<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="confirmar">Completar entradas y salidas</button>':'<button type="button" class="pri" data-a="cerrar">Entendido</button>');verCuenta();
+  }catch(e){avance();if(e&&e.code)falla(e);else toast(e.message||'No se pudo leer el archivo.')}}
+function contar(){const P=pend,cam=P.cam=new Map(),ids=new Set();P.nuevas=0;P.rep=0;
+  for(const m of P.L.marcas){if(m.d<P.des)continue;ids.add(m.id);const k=iso(m.d);let c=cam.get(k);if(!c)cam.set(k,c={});c[m.id]??=new Set(D.crudo.dias.get(k)?.[m.id]||[]);const t=m2t(m.m);if(c[m.id].has(t))P.rep++;else{c[m.id].add(t);P.nuevas++}}P.ids=ids.size;P.ds=[...cam.keys()].sort()}
+function verCuenta(){const P=pend,z=P.ds;if(!$('k_n'))return;$('k_n').textContent=mil(P.nuevas);$('k_p').textContent=P.ids;$('k_d').textContent=z.length;
+  $('k_t').textContent=(z.length===1?'Día '+fc(dn(z[0])):z.length?'Del '+fc(dn(z[0]))+' al '+fc(dn(z[z.length-1])):'')+'. '+(P.rep?mil(P.rep)+' ya estaban o venían repetidas y no se duplican.':'')}
+// Mismo ID con dos nombres: se avisa y RRHH elige. Un nombre contenido en el otro cuenta como el mismo.
+const tok=s=>Motor.sin(s).replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(Boolean),igualN=(a,b)=>{const x=tok(a),y=tok(b);return x.every(t=>y.includes(t))||y.every(t=>x.includes(t))};
+async function guardarDudas(f){const d={};for(const id in f){const o=[];for(const c of f[id])if(!o.some(x=>igualN(x.n,c.n)))o.push(c);const ya=D.dudas[id]?.r||[];if(o.length>1&&!o.every(c=>ya.some(n=>igualN(n,c.n))))d[id]={o,r:ya}}
+  if(Object.keys(d).length)await guardar(D.hayDudas?'upd':'set','config/dudas',{d})}
+const dudasDe=(L,per)=>{const f={};for(const id0 in L.varios){const z=(D.an[id0]||[]).find(x=>Object.keys(L.varios[id0]).some(n=>igualN(n,D.personas.get(x.to)?.nombre||''))),id=z?z.to:id0;f[id]=Object.entries(L.varios[id0]).sort((a,b)=>b[1]-a[1]).map(([n,c])=>({n:Motor.lindo(n),t:pl(c,'fichada','fichadas')+' en la bajada'}));const e=per&&D.personas.get(id);if(e&&!(D.an[id]||[]).some(x=>f[id].some(c=>igualN(c.n,D.personas.get(x.to)?.nombre||''))))f[id].push({n:e.nombre,t:'en la lista de personas'})}return f};
+async function confirmar(b){b.disabled=true;cerrar();try{await guardarCarga()}catch(e){avance();falla(e)}}
+async function guardarCarga(){
+  const P=pend;P.antes=D.personas.size>0;const x=`${mil(P.nuevas)} fichadas de ${pl(P.ids,'persona','personas')}`,T0='Completando entradas y salidas…';avance(T0,x,.1);
+  // Horario propuesto para quien no lo tiene, con lo que ya había más lo que trae el archivo
+  const T=new Map(D.dias);for(const[k,c]of P.cam)T.set(k,{...(T.get(k)||{}),...Object.fromEntries(Object.entries(c).map(([id,s])=>[id,[...s]]))});
+  const l=[];for(const p of [...P.pn.values(),...[...D.personas.values()].filter(p=>!p.in||!p.out)]){const q={sector:'',sin:'',sout:'',activo:true,dias:'0111110',...p};if(!q.in||!q.out){const s=Motor.sugerir(q.id,T,q.tn);if(s.in&&s.out)Object.assign(q,s,{sug:true})}if(P.pn.has(q.id)||q.sug)l.push(q)}
+  await cerrarViejo([...P.pn.keys()].map(id=>({id,d:Math.min(...P.L.marcas.filter(m=>m.id===id).map(m=>m.d))})).filter(z=>isFinite(z.d)));
+  if(l.length)await guardarPersonas(l,(i,t)=>avance(T0,x,.1+.2*i/t));let i=0;
+  for(const[k,c]of P.cam){const m={};let dif=false;const ya=D.crudo.dias.get(k);for(const id in c){const v=[...c[id]].sort();if(v.length!==(ya?.[id]||[]).length){m[id]=v;dif=true}}
+    if(dif)await guardar(ya?'upd':'set','dias/'+k,{m});avance(T0,x,.3+.65*(++i)/P.cam.size)}
+  await guardarDudas(dudasDe(P.L,P.antes));
+  const nn=Object.entries(P.L.nombres).filter(([k])=>!D.personas.has(k)&&!P.pn.has(k));if(nn.length)await guardar('set','config/nombres',{n:{...D.nom,...Object.fromEntries(nn)}});
+  await guardar('set','config/carga',{archivo:P.archivo,nuevas:P.nuevas,desde:P.ds[0],hasta:P.ds[P.ds.length-1],at:new Date().toISOString(),by:yo||''});
+  const u=dn(P.ds[P.ds.length-1]);S.dia=u;S.per=Motor.periodo(u,D.cfg.corte);S.quien=null;S.filtro='';S.tdia=null;S.rg='u';S.q='';S.abre='';S.inc=false;armada='';
+  await new Promise(k=>setTimeout(k,250));recalcular();avance();pintar();toast('Listo: '+x+'.')}
+async function soloMios(){ // cambia los datos de ejemplo por la primera bajada real
+  const l=[...[...D.crudo.aj.keys()].map(k=>'ajustes/'+k),...[...D.dias.keys()].map(k=>'dias/'+k),...[...D.indi.keys()].map(k=>'personas/'+k),...[...D.grupos].map(k=>'padron/'+k),...[...D.ex.keys()].map(k=>'extras/'+k),...[...D.citas.keys()].map(k=>'citas/'+k),'config/nombres','config/alias','config/dudas'];let i=0;
+  for(let j=0;j<l.length;j+=4){await Promise.all(l.slice(j,j+4).map(k=>guardar('del',k)));i=Math.min(l.length,j+4);avance('Quitando los datos de ejemplo…','',.1+.8*i/l.length)}
+  await guardar('set','config/reglas',{...D.cfg,jefes:{},citacion:{}});
+  for(let k=0;k<40&&(D.dias.size||D.personas.size);k++)await new Promise(o=>setTimeout(o,150));
+  const P=pend;for(const id in P.L.nombres)if(!P.pn.has(id))P.pn.set(id,{id,nombre:Motor.lindo(P.L.nombres[id])});contar();await guardarCarga()}
+async function importarP(f){
+  if(!f)return;try{const l=(await rowsDe(f)).flatMap(rs=>Motor.leerPersonas(rs)||[]);if(!l.length)return toast('No encontré las columnas ID y Nombre en ese archivo.');
+    const o=[],du={};for(const p of l){const e=D.personas.get(p.id);if(e&&!e.demo&&!igualN(e.nombre,p.nombre)){du[p.id]=[{n:e.nombre,t:'en las fichadas'},{n:p.nombre,t:'en la lista importada'}];p.nombre=e.nombre}const q={sector:'',in:'',out:'',sin:'',sout:'',dias:'0111110',activo:true,...(e||{}),...Object.fromEntries(Object.entries(p).filter(([k,v])=>v||!e))};if(!q.in||!q.out){const s=Motor.sugerir(q.id,D.dias,q.tn);if(s.in&&s.out)Object.assign(q,s,{sug:true})}o.push(q)}
+    await guardarPersonas(o,(x,t)=>toast(`Guardando ${x} de ${t}`));await guardarDudas(du);toast(o.length+' personas importadas.')}catch(e){falla(e)}}
+const EJEMPLO=()=>{ // bajada tipo attlog.dat del 24/12, con un ID nuevo y una salida que falta
+  const T={1004:['04:56:12','13:03:40'],1007:['05:03:51','14:47:09'],1009:['05:21:33','13:01:18'],1012:['04:58:02'],1015:['03:01:27','13:32:55'],1018:['05:00:10','13:00:48','13:01:30'],1021:['08:55:44','18:04:12'],1023:['09:02:19','18:00:37'],1026:['08:58:30','18:35:21'],1030:['13:01:05','21:06:44'],1033:['05:02:26','13:18:02'],1036:['12:55:10','21:02:19'],1044:['13:52:40','22:03:11'],1041:['05:58:49','21:55:37'],1077:['05:04:16','13:02:08']};
+  const l=[];for(const id in T)for(const h of T[id])l.push([h,'     '+id+'\t2026-12-24 '+h+'\t1\t0\t1\t0']);l.sort((a,b)=>a[0]<b[0]?-1:1);
+  return new File([l.map(x=>x[1]).join('\r\n')],'1_attlog.dat')};
+
+/* Excel */
+async function excel(b){
+  const t0=b.textContent;b.disabled=true;b.textContent='Generando…';
+  try{
+    await lib('libs/exceljs/4.4.0/exceljs.min.js','ExcelJS');
+    const wb=new ExcelJS.Workbook(),F={name:'Arial',size:10},ln={style:'thin',color:{argb:'FFE3D3BD'}},B={top:ln,left:ln,bottom:ln,right:ln};wb.calcProperties.fullCalcOnLoad=true;
+    const rot='del '+fc(S.per.a).replace('/','-')+' al '+fc(S.per.b).replace('/','-'),dd=n=>new Date(n*864e5),H='[h]:mm:ss';
+    const tit=(ws,k,hs)=>hs.forEach((h,j)=>{const c=ws.getCell(k,j+1);c.value=h;c.font={...F,bold:true,color:{argb:'FF231F1C'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF99D1C'}};c.border=B;c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});
+    const put=(ws,k,v,fm={})=>v.forEach((x,j)=>{const c=ws.getCell(k,j+1);c.value=x;c.font=F;c.border=B;c.alignment={horizontal:j?'center':'left'};if(fm[j])c.numFmt=fm[j]});
+    const ps=visibles(),R=wb.addWorksheet('Resumen',{views:[{state:'frozen',ySplit:3}]});
+    R.getCell('A1').value='Horas '+rot+' de '+iso(S.per.b).slice(0,4);R.getCell('A1').font={name:'Arial',size:13,bold:true};
+    tit(R,3,['Apellido y nombre','HS AL 50%','HS AL 100%','VIATICOS Y COMIDAS']);
+    let k=4;const S3=[0,0,0];for(const p of ps){const t=totales(p);S3[0]+=t.h50/1440;S3[1]+=t.h100/1440;S3[2]+=t.vyc;put(R,k++,[p.nombre,t.h50/1440,t.h100/1440,t.vyc],{1:H,2:H})}
+    put(R,k,['TOTAL',...['B','C','D'].map((c,i)=>({formula:`SUM(${c}4:${c}${k-1})`,result:S3[i]}))],{1:H,2:H});for(let j=1;j<5;j++)R.getCell(k,j).font={...F,bold:true};
+    const pn=ps.reduce((a,p)=>a+totales(p).pend,0);if(pn)R.getCell(k+2,1).value='Atención: quedan '+pn+' días sin resolver, no sumados.';
+    [30,14,14,22].forEach((w,j)=>R.getColumn(j+1).width=w);
+    // Detalle: arranca con las mismas columnas del Resumen que ya usa RRHH
+    const X=wb.addWorksheet('Detalle',{views:[{state:'frozen',ySplit:1}]});tit(X,1,['ID','NOMBRE','DIA TRABAJADO','ENTRADA','SALIDA','HORAS','DIA','SECTOR','CONV','TARDE','HS AL 50%','HS AL 100%','EXTRAS','V Y C','ESTADO','JUSTIFICADA','SE DESCUENTA','COMPROBANTE','AUTORIZO','DETALLE']);
+    const ET={ok:'Completo',sinsalida:'Falta la salida',sinentrada:'Falta la entrada',ausente:'Ausente, sin informar',largo:'Más de 14 h, sin sumar',impar:'Marcas impares, sin sumar',otroturno:'Hizo otro turno, sin sumar',conflicto:'Licencia con marcas, sin sumar',temprano:'Entró antes, sin autorizar',antes:'Salió antes, sin autorizar',franco:'No le toca',feriado:'Feriado',nada:'Sin datos',turno:'En turno'},et=r=>r.est==='lic'?LIC[r.aj.tipo]||'Licencia':ET[r.est],hh=m=>m==null?null:(((m%1440)+1440)%1440)/1440,sn=x=>x===undefined?'':x?'Sí':'No';
+    k=2;const usados=new Set(['resumen','detalle']),hojas=ps.length<=60;
+    for(const p of ps){let W=null,w=2;
+      if(hojas){let nm=p.nombre.replace(/[\\\/?*\[\]:']/g,' ').slice(0,28).trim()||p.id,b0=nm,z=2;while(usados.has(nm.toLowerCase()))nm=b0+' '+z++;usados.add(nm.toLowerCase());W=wb.addWorksheet(nm,{views:[{state:'frozen',ySplit:1}]});tit(W,1,['FECHA','DIA','ENTRADA','SALIDA','HS TRABAJADAS','HS AL 50%','HS AL 100%','V Y C','ESTADO'])}
+      for(let n=S.per.a;n<=S.per.b;n++){const r=dia(p.id,n),ns=NOSUMA.includes(r.est)?0:1,ve=val(r),a=r.aj||{},li=r.est==='lic';
+        if(W)put(W,w++,[dd(n),DL[dow(n)],hh(r.in),hh(r.out),ns*r.h/1440,ve*r.h50/1440,ve*r.h100/1440,ns*r.vyc,et(r)],{0:'dd/mm/yyyy',2:'hh:mm',3:'hh:mm',4:H,5:H,6:H});
+        if(r.est!=='nada'&&r.est!=='franco')put(X,k++,[+p.id||p.id,p.nombre,dd(n),hh(r.in),hh(r.out),ns*r.h/1440,DL[dow(n)],p.sector||'',p.conv||'',r.tarde/1440,r.h50/1440,r.h100/1440,{si:'Autorizadas',no:'Rechazadas',pend:'Sin autorizar'}[r.au]||'',ns*r.vyc,et(r),li?sn(a.just):'',li||a.desc!=null?sn(a.desc):'',{pend:'Falta',si:'Presentado'}[a.comp]||'',a.jefe||'',a.nota||''],{2:'dd/mm/yyyy',3:'hh:mm',4:'hh:mm',5:H,9:H,10:H,11:H})}
+      if(!W)continue;const t=totales(p),u=w-1;put(W,w,['TOTAL','','','','HS TRABAJADAS','HS AL 50%','HS AL 100%','VIATICOS Y COMIDAS']);
+      put(W,w+1,['','','','',...['E','F','G','H'].map((c,q)=>({formula:`SUM(${c}2:${c}${u})`,result:[0,t.h50/1440,t.h100/1440,t.vyc][q]}))],{4:H,5:H,6:H});
+      for(const q of[w,w+1])for(let j=1;j<9;j++)W.getCell(q,j).font={...F,bold:true};[13,12,11,11,16,12,12,22,26].forEach((x,j)=>W.getColumn(j+1).width=x)}
+    [9,30,16,11,11,10,12,16,8,9,12,12,14,8,28,12,14,14,20,34].forEach((x,j)=>X.getColumn(j+1).width=x);X.autoFilter='A1:T'+Math.max(2,k-1);
+    await bajar.save({filename:'Horas '+rot+'.xlsx',data:new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});toast('Excel descargado.');
+  }catch(e){toast(e&&e.code==='declined'?'Descarga cancelada.':'No se pudo descargar: '+((e&&e.message)||''))}
+  finally{b.disabled=false;b.textContent=t0}}
+
+/* Poner el sector a muchas personas de una vez */
+function dSector(){form={k:'sec'};const l=[...D.personas.values()].filter(p=>p.activo!==false).sort((a,b)=>(a.sector?1:0)-(b.sector?1:0)||a.nombre.localeCompare(b.nombre,'es'));
+  abrir('Asignar sector','Primero aparecen los que no tienen',`<label>Sector<input id="e_s" list="e_ss" placeholder="Elegí uno o escribí uno nuevo"><datalist id="e_ss">${[...new Set(l.map(p=>p.sector).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist></label><label>Buscar<input id="e_q" type="search" placeholder="Nombre, ID, convenio u horario"></label><div class="cits" id="e_l">${l.map(p=>`<label class="ck" data-b="${esc(Motor.sin([p.nombre,p.id,p.conv,p.in,p.sector].join(' ')))}"><input type="checkbox" value="${esc(p.id)}"><span>${esc(p.nombre)}<small>${[p.sector||'Sin sector',p.in&&p.in+' a '+p.out,p.conv].filter(Boolean).map(esc).join(', ')}</small></span></label>`).join('')}</div><p id="prog" class="nota" hidden></p>`,`<button type="button" class="iz" data-a="tildar">Marcar los que se ven</button><button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="guardarSec">Asignar</button>`)}
+/* Citaciones: quién viene un día puntual y en qué horario */
+function dCitar(){const n=S.dia,c=D.citas.get(iso(n))||{},sc=S.sector||Object.keys(D.cfg.citacion).find(k=>D.cfg.citacion[k])||'';form={k:'cita',n};
+  abrir('Citar personas',fl(n),`<div class="par"><label>Entrada<input type="time" id="i_in" value="07:00"></label><label>Salida<input type="time" id="i_out" value="13:00"></label></div>
+<label>Sector<select id="i_sec"><option value="">Todos</option>${[...new Set(activos().map(p=>p.sector).filter(Boolean))].sort().map(s=>`<option${s===sc?' selected':''}>${esc(s)}</option>`).join('')}</select></label>
+<p class="nota">Marcá a cada uno. Si alguien viene en otro horario, cambiáselo en su renglón.</p><div class="cits" id="i_l">${activos().map(p=>{const x=c[p.id];return`<div class="cit" data-id="${esc(p.id)}" data-s="${esc(p.sector||'')}"><label class="ck"><input type="checkbox"${x?' checked':''}>${esc(p.nombre)}</label><input type="time" aria-label="Entrada de ${esc(p.nombre)}" value="${x?x.in:''}"><input type="time" aria-label="Salida de ${esc(p.nombre)}" value="${x?x.out:''}"></div>`}).join('')}</div>`,
+  `<button type="button" class="iz" data-a="copiarCita">Copiar lista</button><button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="guardarCita">Guardar citación</button>`);filtrarCita()}
+const filtrarCita=()=>{const s=$('i_sec').value;dlg.querySelectorAll('.cit').forEach(x=>x.hidden=!!s&&x.dataset.s!==s)};
+function leerCita(){const o={};let mal='';dlg.querySelectorAll('.cit').forEach(x=>{const[a,b,c]=x.querySelectorAll('input');if(!a.checked)return;o[x.dataset.id]={in:b.value||$('i_in').value,out:c.value||$('i_out').value};if(!o[x.dataset.id].in||!o[x.dataset.id].out||o[x.dataset.id].in===o[x.dataset.id].out)mal=x.textContent.trim()});return{o,mal}}
+/* Corte de luz: completa con su horario a todos los que quedaron sin marca */
+function dCorte(v){form={k:'corte',n:S.dia};abrir('Hubo un corte de luz',fl(S.dia)+(S.sector?', '+esc(S.sector):''),`<div class="par"><label>Desde<input type="time" id="z_a" value="00:00"></label><label>Hasta<input type="time" id="z_b" value="23:59"></label></div><p class="nota">Aparecen los que tenían que entrar o salir en ese rato y no tienen la marca. Queda registrado como corte de luz.</p><div class="cits" id="z_l"></div>`,`<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="hacerCorte" id="z_ok">Completar</button>`);verCorte()}
+function verCorte(){const a=t2m($('z_a').value)??0,b=t2m($('z_b').value)??1439,l=[];
+  for(const p of activos()){if(S.sector&&p.sector!==S.sector)continue;const r=dia(p.id,S.dia),s=r.s;if(!s)continue;const e=s.s%1440,x=s.e%1440,ok=m=>m>=a&&m<=b;
+    if(r.est==='sinsalida'&&ok(x))l.push([p,r,m2t(r.in),m2t(s.e),`entró ${m2t(r.in)}, falta la salida`,1]);else if(r.est==='sinentrada'&&ok(e))l.push([p,r,m2t(s.s),m2t(r.out),`salió ${m2t(r.out)}, falta la entrada`,1]);else if(r.est==='ausente'&&ok(e)&&ok(x))l.push([p,r,m2t(s.s),m2t(s.e),'sin ninguna marca',0])}
+  $('z_l').innerHTML=l.map(([p,r,i,o,t,c])=>`<label class="ck"><input type="checkbox" data-id="${esc(p.id)}" data-in="${i}" data-out="${o}"${c?' checked':''}><span>${esc(p.nombre)}<small>${t}</small></span></label>`).join('')||'<p>Nadie quedó sin marca en ese rato.</p>';$('z_ok').disabled=!l.length}
+
+/* Completar el Excel de RRHH */
+let mx=null;const CDN='libs/';
+const dEjemploX=()=>abrir('Completar el Excel de RRHH','Entrada y salida se escriben solas en tu planilla',`<p>Elegí el Excel que usan hoy. Se busca a cada persona por el nombre de su hoja, y cada día por la fecha. Las fórmulas, los colores y el resto de los datos quedan igual.</p><p class="nota">El archivo se procesa en esta computadora y no se guarda en el sistema.</p>`,'<button type="button" class="iz" data-a="ejX">Probar con un Excel de ejemplo</button><button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="elegirX">Elegir el Excel</button>');
+async function machear(f){
+  if(!f)return;try{const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+    if(u[0]!==0x50||u[1]!==0x4b)return toast('Ese archivo es un Excel viejo o no es Excel. Abrilo y guardalo como .xlsx.');
+    toast('Leyendo '+f.name+'…');await lib(CDN+'xlsx/0.18.5/xlsx.full.min.js','XLSX');await lib(CDN+'jszip/3.10.1/jszip.min.js','JSZip');
+    const A=Macheo.analizar(buf,S.per,[...D.personas.values()],D.alias);$('toast').hidden=true;
+    if(!A.hojas.length)return abrir('No reconocí las columnas',esc(f.name),'<p>Cada hoja necesita un encabezado con Fecha o Día, Entrada y Salida. Si tu planilla usa otros nombres, pasale una copia a Sistemas para agregarlos.</p>','<button type="button" class="pri" data-a="cerrar">Entendido</button>');
+    mx={A,buf,archivo:f.name,pisar:false,red:false};dMacheo()
+  }catch(e){toast('No se pudo leer el Excel: '+((e&&e.message)||''))}}
+const NOV={sinsalida:'Falta la salida',sinentrada:'Falta la entrada',ausente:'Ausente'};
+const horaX=(id,n)=>{const r=dia(id,n),h=mx.red?Macheo.redondear(r,D.cfg):r;return{in:h.in,out:h.out,obs:r.est==='lic'?LIC[r.aj.tipo]||'Licencia':NOV[r.est]||''}};
+function dMacheo(){
+  const g=[...mx.A.grupos.values()],du=g.filter(x=>x.seg<2),ps=[...D.personas.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  abrir('Completar el Excel de RRHH',esc(mx.archivo)+', período '+fc(S.per.a)+' al '+fc(S.per.b),`<div class="cnt num"><span><b id="x_n"></b>horas para escribir</span><span><b id="x_p"></b>personas encontradas</span><span><b id="x_d"></b>celdas con otro valor</span></div>
+${du.length?`<div><p><b>Confirmá quién es quién</b></p><p class="nota">Estos nombres del Excel no coinciden exacto con la lista. Queda guardado para la próxima.</p>${du.map(x=>`<label class="mx"><span>${esc(x.nombre)}</span><select data-mx="${esc(x.k)}"><option value="">No completar</option>${ps.map(p=>`<option value="${esc(p.id)}"${p.id===x.id?' selected':''}>${esc(p.nombre)}</option>`).join('')}</select></label>`).join('')}</div>`:''}
+<div role="radiogroup" aria-label="Qué hora escribir"><label class="ck"><input type="radio" name="x_modo" value="0" checked>La hora exacta que marcó</label><label class="ck">
+<input type="radio" name="x_modo" value="1">Redondeada a bloques de ${D.cfg.bloque} minutos, como las extras</label></div>
+<div id="x_dif"></div>${mx.A.salt.length?`<p class="nota">Hojas sin columnas de entrada y salida, quedan igual: ${esc(mx.A.salt.slice(0,8).join(', '))}${mx.A.salt.length>8?' y otras':''}.</p>`:''}`,
+  `<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="bajarX" id="x_ok">Descargar completo</button>`);numX()}
+function numX(){const p=mx.plan=Macheo.plan(mx.A,S.per,horaX,mx.pisar),g=[...mx.A.grupos.values()];
+  $('x_n').textContent=p.nuevas+(mx.pisar?p.distintas:0);$('x_p').textContent=g.filter(x=>x.id).length+' de '+g.length;$('x_d').textContent=p.distintas;
+  $('x_dif').innerHTML=p.distintas?`<label class="ck"><input type="checkbox" id="x_pisar"${mx.pisar?' checked':''}>Reemplazar las ${p.distintas} celdas que ya tenían otra hora</label><details><summary>Ver cuáles</summary><p class="nota num">${p.dif.slice(0,40).map(x=>`${esc(x.nombre)}, ${fc(x.d)}: dice ${esc(x.ya)}, marcó ${x.va}`).join('<br>')}</p></details>`:'';
+  $('x_ok').disabled=!p.cel.length||!bajar}
+async function bajarX(b){b.disabled=true;b.textContent='Escribiendo…';try{
+  const o=await Macheo.escribir(mx.buf,mx.plan.cel),a={...D.alias};let c=0;for(const g of mx.A.grupos.values())if(g.id&&g.seg<2&&a[g.k]!==g.id){a[g.k]=g.id;c++}
+  await bajar.save({filename:mx.archivo.replace(/\.(xlsx|xlsm)$/i,' completo.$1'),data:new Blob([o],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+  if(c&&escribe)await guardar('set','config/alias',{a});cerrar();toast('Excel completado y descargado.')
+}catch(e){toast(e&&e.code==='declined'?'Descarga cancelada.':'No se pudo completar: '+((e&&e.message)||''));b.disabled=false;b.textContent='Descargar completo'}}
+async function excelEjemplo(){ // planilla vacía con una hoja por persona y fórmulas, para mostrar el recorrido
+  await lib(CDN+'exceljs/4.4.0/exceljs.min.js','ExcelJS');const wb=new ExcelJS.Workbook(),F='FFF4B183';
+  for(const p of activos()){const nm=p.nombre.replace(',',''),w=wb.addWorksheet(p.id==='1009'?'Cáceres':nm);w.addRow(['FECHA','DIA','ENTRADA','SALIDA','HS TRABAJADAS','OBSERVACIONES']);w.getRow(1).font={bold:true};for(let c=1;c<7;c++){w.getCell(1,c).fill={type:'pattern',pattern:'solid',fgColor:{argb:F}};w.getColumn(c).width=c>4?18:12}
+    for(let n=S.per.a,k=2;n<=S.per.b;n++,k++){w.getCell(k,1).value=new Date(n*864e5);w.getCell(k,1).numFmt='dd/mm/yyyy';w.getCell(k,2).value=DL[dow(n)];w.getCell(k,3).numFmt=w.getCell(k,4).numFmt='hh:mm';w.getCell(k,5).value={formula:`IF(OR(C${k}="",D${k}=""),0,MOD(D${k}-C${k},1))`,result:0};w.getCell(k,5).numFmt='[h]:mm'}
+    const t=S.per.b-S.per.a+3;w.getCell(t,1).value='TOTAL';w.getCell(t,5).value={formula:`SUM(E2:E${t-1})`,result:0};w.getCell(t,5).numFmt='[h]:mm';w.getRow(t).font={bold:true}}
+  return new File([await wb.xlsx.writeBuffer()],'Planilla de horas (ejemplo).xlsx')}
+
+/* Eventos */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.dia)return elegir(+d.dia);
+  if(d.ed)return dCorregir(d.ed,+d.n);if(d.ver){S.quien=d.ver;armada='';location.hash='dia';return}if(d.per)return dPersona(d.per);
+  if(d.dar)return dDar(d.dar);if(d.ent){const m=S.mes||mesHoy(),x=(D.ent.get(m)||{})[d.ent];form={k:'ent',m,id:d.ent};return abrir(esc(x.i)+' para '+esc(x.s),fl(dn(x.f))+(x.q?', lo retiró '+esc(x.q):''),'<p>Si se marcó por error, podés quitarlo y el sector recupera esa consumición.</p>','<button type="button" class="iz" data-a="entX">Quitar esta entrega</button><button type="button" class="pri" data-a="cerrar">Está bien</button>')}
+  if(d.comp)return dCompletar(d.comp,+d.n);if(d.abre!=null){S.abre=S.abre===d.abre?'':d.abre;pintar();main.querySelector(`[data-abre="${CSS.escape(d.abre)}"]`)?.focus({preventScroll:true});return}
+  if(d.modo){S.modo=d.modo;S.lim=80;return pintar()}
+  if(d.seg!=null){S.ext=d.seg==='1';S.lim=80;return pintar()}
+  if('f'in d){S.lim=80;S.filtro=S.filtro===d.f?'':d.f;return pintar()}if('t'in d){S.tipo=d.t;return pintar()}
+  try{
+    if(d.qf){const f={...D.cfg.feriados};delete f[d.qf];b.disabled=true;armada='';return await guardar('set','config/reglas',{...D.cfg,feriados:f})}
+    switch(d.a){
+      case'cargar':if(!S.carg)$('archivo').click();break;case'inc':S.inc=!S.inc;S.lim=80;pintar();break;case'desc':dDescargar(d.id);break;
+      case'gustos':dGustos();break;case'gusCero':case'gusOk':{const g=d.a==='gusOk'?leerG():{};b.disabled=true;try{await guardar('set','data/users/'+yo+'/gustos',g);G=g;vestir(G);cerrar();pintar();toast(d.a==='gusOk'?'Listo, quedó a tu gusto.':'Volvió a lo original.')}catch(x){b.disabled=false;throw x}break}
+      case'mesA':case'mesS':S.mes=mesMas(S.mes||mesHoy(),d.a==='mesA'?-1:1);pintar();break;case'insCfg':dCfg();break;case'insPdf':b.disabled=true;try{await insPdf();toast('Descarga lista.')}catch(x){toast(x&&x.code==='declined'?'Descarga cancelada.':'No se pudo descargar.')}b.disabled=false;break;
+      case'darOk':{const{s}=form,I=D.ins||INS,l=[...dlg.querySelectorAll('[name=i_x]:checked')].map(x=>I.items[+x.value]),f=$('i_f').value,m=mesHoy(),q=$('i_q').value.trim();if(!l.length)return err('Elegí qué se lleva.');if(!f||f.slice(0,7)!==m||f>iso(hoy()))return err('Elegí un día de este mes, hasta hoy.');const u=I.cupo-entregas(m,s).length;if(l.length>u)return err(u<1?s+' ya retiró todo este mes.':'Solo le queda'+(u>1?'n '+u:' 1')+' este mes.');
+        b.disabled=true;try{const e={};l.forEach((x,i)=>e['e'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,6)]={s,i:x,f,q,by:yo||'',at:new Date().toISOString()});await guardar(D.ent.has(m)?'upd':'set','insumos/'+m,{e});cerrar();toast(s+': '+l.join(' y ')+(l.length>1?' entregados.':' entregado.'))}catch(x){b.disabled=false;throw x}break}
+      case'entX':{const{m,id}=form;b.disabled=true;await guardar('upd','insumos/'+m,{e:{[id]:{x:true}}});cerrar();toast('Entrega quitada.');break}
+      case'cfgOk':{const l=k=>[...new Set($(k).value.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean))],i=l('k_i'),s=l('k_s'),c=+$('k_c').value;if(!i.length||!s.length)return err('Tiene que quedar al menos un insumo y un sector.');if(!(c>=1&&c<=20))return err('La cantidad tiene que ser entre 1 y 20.');b.disabled=true;try{await guardar('set','config/insumos',{items:i,sectores:s,cupo:Math.round(c)});cerrar();toast('Guardado.')}catch(x){b.disabled=false;throw x}break}
+      case'esDe':{const x=D.dudas[d.id],n=x.o[+d.i].n,p=D.personas.get(d.id)||{id:d.id,sector:'',in:'',out:'',sin:'',sout:'',dias:'0111110',activo:true};b.disabled=true;if(p.nombre!==n)await guardarPersonas([{...p,nombre:n}]);await guardar('upd','config/dudas',{d:{[d.id]:{o:[],r:[...(x.r||[]),...x.o.map(c=>c.n)]}}});toast('El ID '+d.id+' quedó a nombre de '+n+'.');break}
+      case'ids':dIds(d.q);break;case'idsX':$('archivoL').click();break;
+      case'camOk':{const{cs,f,ej}=form,l=[...dlg.querySelectorAll('.nus input:checked')].map(x=>cs[+x.value]);b.disabled=true;$('prog').hidden=false;$('prog').textContent='Cambiando los números…';try{if(l.length)await cambiarIds(l);cerrar();await cargar(f,ej,true)}catch(x){b.disabled=false;$('prog').hidden=true;throw x}break}
+      case'idsOk':{const l=[],d0=$('n_d').value;if(!d0)return err('Elegí desde qué día se usan.');dlg.querySelectorAll('.nid>div').forEach(x=>{const a=Motor.normId(x.querySelector('input').value);if(a&&a!==x.dataset.id)l.push({p:D.personas.get(x.dataset.id),a,d:dn(d0)})});if(!l.length)return err('Todavía no escribiste ningún número nuevo.');
+        const v=new Map();for(const x of l){if(v.has(x.a))return err(`Pusiste el ${x.a} a dos personas: ${v.get(x.a)} y ${x.p.nombre}.`);v.set(x.a,x.p.nombre);const o=D.personas.get(x.a);if(o&&!l.some(y=>y.p.id===o.id))return err(`El ${x.a} hoy es de ${o.nombre}. Ponele también un número nuevo a esa persona.`)}
+        b.disabled=true;b.textContent='Cambiando…';try{await cambiarIds(l);cerrar();pintar();toast(pl(l.length,'número cambiado','números cambiados')+'.')}catch(x){b.disabled=false;b.textContent='Guardar';throw x}break}
+      case'soloMios':cerrar();try{await soloMios()}catch(x){avance();throw x}break;
+      case'bPdf':case'bExcel':{const id=form.id,q=dlg.querySelector('[name=q_q]:checked')?.value||'d',t=b.textContent;b.disabled=true;b.textContent='Preparando…';try{await(d.a==='bPdf'?hacerPdf(q,id):hacerExcel(id));cerrar();toast('Descarga lista.')}catch(x){b.disabled=false;b.textContent=t;toast(x&&x.code==='declined'?'Descarga cancelada.':'No se pudo descargar: '+((x&&x.message)||'probá de nuevo'))}break}
+      case'guardarComp':{const{id,n}=form,i=$('q_in').value,o=$('q_out').value;if(!i||!o)return err('Completá la entrada y la salida.');if(i===o)return err('La entrada y la salida son iguales.');b.disabled=true;try{await guardarAj(id,n,{tipo:'horas',in:i,out:o,nota:'Completado a mano'});cerrar();toast('Guardado. Ya suma en el total.')}catch(x){b.disabled=false;throw x}break}case'mas':S.lim+=200;pintar();break;case'citar':dCitar();break;case'secs':dSector();break;case'tildar':{const v=[...dlg.querySelectorAll('#e_l label:not([hidden]) input')],t=v.some(x=>!x.checked);v.forEach(x=>x.checked=t);break}
+      case'guardarSec':{const s=$('e_s').value.trim(),ids=[...dlg.querySelectorAll('#e_l input:checked')].map(x=>x.value);if(!s)return toast('Escribí el sector.');if(!ids.length)return toast('Marcá a quiénes.');b.disabled=true;try{await guardarPersonas(ids.map(i=>({...D.personas.get(i),sector:s})),(x,t)=>{$('prog').hidden=false;$('prog').textContent=`Guardando ${x} de ${t}`});cerrar();toast(pl(ids.length,'persona','personas')+' en '+s+'.')}catch(x){b.disabled=false;throw x}break}case'corte':dCorte();break;
+      case'aut':case'noaut':{const x=pendExtras().find(x=>x.p.id===d.id);if(x){b.disabled=true;await autorizar([x],d.a==='noaut')}break}
+      case'autTodas':b.disabled=true;await autorizar(pendExtras());break;
+      case'aut1':case'noaut1':{const{id,n}=form;b.disabled=true;await autorizar([{p:D.personas.get(id),ds:[dia(id,n)]}],d.a==='noaut1');cerrar();break}
+      case'compSi':case'compNo':{const a=D.aj.get(d.id+'_'+iso(+d.n));b.disabled=true;const{hist,at,by,id,fecha,...x}=a;await guardarAj(d.id,+d.n,d.a==='compSi'?{...x,comp:'si',just:true}:{...x,comp:'',just:false,desc:true});toast(d.a==='compSi'?'Comprobante recibido.':'Quedó sin justificar y se descuenta.');break}
+      case'confSug':{b.disabled=true;await guardarPersonas([...D.personas.values()].filter(p=>p.sug).map(p=>({...p,sug:false})),(x,t)=>toast(`Guardando ${x} de ${t}`));toast('Horarios confirmados.');break}
+      case'guardarCita':{const{o,mal}=leerCita();if(mal)return toast('Revisá el horario de '+mal+'.');b.disabled=true;try{await guardar('set','citas/'+iso(form.n),{p:o,at:new Date().toISOString(),by:yo||''});cerrar();toast(pl(Object.keys(o).length,'persona citada','personas citadas')+'.')}catch(x){b.disabled=false;throw x}break}
+      case'copiarCita':{const{o}=leerCita(),t='Citados para el '+fl(form.n).toLowerCase()+':\n'+Object.entries(o).map(([k,x])=>'- '+D.personas.get(k).nombre+', de '+x.in+' a '+x.out).join('\n');try{await navigator.clipboard.writeText(t);toast('Lista copiada, lista para pegar.')}catch{toast('No se pudo copiar.')}break}
+      case'hacerCorte':{const l=[...dlg.querySelectorAll('#z_l input:checked')],t=`Corte de luz de ${$('z_a').value} a ${$('z_b').value}`,n=form.n;if(!l.length)return;b.disabled=true;let i=0;try{for(const x of l){b.textContent=`Guardando ${++i} de ${l.length}`;await guardarAj(x.dataset.id,n,{tipo:'horas',in:x.dataset.in,out:x.dataset.out,nota:t})}cerrar();toast(pl(l.length,'persona completada','personas completadas')+' con su horario.')}catch(x){b.disabled=false;b.textContent='Completar';throw x}break}
+      case'salir':try{sessionStorage.removeItem('fich')}catch{}location.reload();break;
+      case'resetU':b.disabled=true;await guardar('del','usuarios/'+d.id);usuarios();toast('Listo. En el próximo ingreso arma usuario y contraseña de nuevo.');break;case'impP':$('archivoP').click();break;case'impX':D.demo?dEjemploX():$('archivoX').click();break;case'elegirX':$('archivoX').click();break;case'ejX':b.disabled=true;b.textContent='Armando…';await machear(await excelEjemplo());break;case'bajarX':await bajarX(b);break;case'cerrar':cerrar();break;
+      case'ant':case'sig':S.dia+=d.a==='ant'?-1:1;S.per=Motor.periodo(S.dia,D.cfg.corte);pintar();break;
+      case'volver':S.quien=null;pintar();break;case'nueva':dPersona(d.id);break;case'excel':excel(b);break;case'confirmar':confirmar(b);break;
+      case'poner':b.disabled=true;await guardarAj(d.id,+d.n,{tipo:'horas',in:d.in,out:d.out,nota:d.msg||'Completado con su horario',...(d.temp!=null?{temp:d.temp==='1'}:{}),...(d.tin?{tin:d.tin,tout:d.tout}:{}),...(d.desc!=null?{desc:d.desc==='1'}:{})});if(d.temp==='1'){D.aj.set(d.id+'_'+iso(+d.n),{id:d.id,tipo:'horas',in:d.in,out:d.out,temp:true});recalcular();const p=D.personas.get(d.id),r=dia(d.id,+d.n);if(r.au==='pend')await autorizar([{p,ds:[r]}])}toast(d.msg||'Completado con su horario.');break;
+      case'guardarAj':{const{id,n}=form,tipo=$('c_tipo').value,o={tipo,nota:$('c_nota').value.trim()};if(tipo==='horas'){o.in=$('c_in').value;o.out=$('c_out').value;if(!o.in||!o.out)return err('Completá la entrada y la salida.');if(o.in===o.out)return err('La entrada y la salida son iguales.');o.temp=$('c_temp').checked;const a=$('c_tin').value,z=$('c_tout').value,q=Motor.horario(D.personas.get(id),n,D.cfg);if(a&&z&&a!==z&&!(q&&m2t(q.s)===a&&m2t(q.e)===z)){o.tin=a;o.tout=z}}o.jefe=$('c_jefe').value.trim();if(tipo==='horas'){if(!o.nota)return err('Escribí el motivo de la corrección.')}else{o.just=$('c_just').checked;o.desc=$('c_desc').checked;o.comp=$('c_comp').value;const h=$('c_hasta')?.value,z=h?dn(h):n;if(z-n>400||z<n)return err('Revisá la fecha final.');b.disabled=true;try{let k=0;for(let q=n;q<=z;q++){const x=dia(id,q);if(q>n&&(!x.s||x.fer||x.ms.length))continue;if(z>n)toast('Guardando '+(++k));await guardarAj(id,q,o)}cerrar();toast(k>1?k+' días registrados.':'Ausencia registrada.')}catch(x){b.disabled=false;throw x}break}b.disabled=true;try{await guardarAj(id,n,o);cerrar();toast('Corrección guardada.')}catch(x){b.disabled=false;throw x}break}
+      case'quitarAj':{const{id,n}=form;b.disabled=true;for(const k of D.ajDoc.get(id+'_'+iso(n))||[])await guardar('del','ajustes/'+k);cerrar();toast('Volvió a lo que marcó el fichero.');break}
+      case'guardarP':{const id=Motor.normId($('p_id').value),v=k=>$('p_'+k).value.trim(),e0=D.personas.get(id);if(!id)return err('Falta el ID.');if(!form.id&&e0)return err('Ese ID ya es de '+e0.nombre+'.');if(!v('nombre'))return err('Falta el nombre.');if(!v('in')!==!v('out'))return err('Al horario le falta la entrada o la salida. Podés dejar las dos vacías.');
+        b.disabled=true;const p={...(e0||{}),id,nombre:v('nombre'),sector:v('sector'),in:v('in'),out:v('out'),sin:v('sin'),sout:v('sout'),dias:[0,1,2,3,4,5,6].map(i=>$('p_d'+i).checked?'1':'0').join(''),activo:$('p_activo').checked,conv:v('conv'),sug:false};if(!p.in){const s=Motor.sugerir(id,D.dias);if(s.in&&s.out)Object.assign(p,s,{sug:true})}
+        if(e0&&e0.in&&p.in&&['in','out','sin','sout','dias'].some(k=>(e0[k]||'')!==(p[k]||''))){const rg=v('rige');if(!rg)return err('Indicá desde qué día rige el horario nuevo.'),b.disabled=false;p.hist=[...(e0.hist||[]).filter(x=>x.hasta<rg),(v=>({hasta:iso(dn(rg)-1),in:v.in,out:v.out,sin:v.sin||'',sout:v.sout||'',dias:v.dias||'0111110'}))(Motor.turno(e0,dn(rg)-1))]}
+        if(!e0){const f=[...D.dias].filter(([,m])=>m[id]?.length).map(x=>x[0]).sort()[0];if(f)p.desde=f}
+        try{await guardar('set','personas/'+id,p);cerrar();toast('Persona guardada.')}catch(x){b.disabled=false;throw x}break}
+      case'addF':{const f=$('ff').value,t=$('fn').value.trim();if(!f||!t)return toast('Elegí la fecha y escribí el nombre.');armada='';await guardar('set','config/reglas',{...D.cfg,feriados:{...D.cfg.feriados,[f]:t}});break}
+      case'vaciar':form=null;abrir('Vaciar el sistema','',`<p>Se borran ${D.personas.size} personas, ${D.dias.size} días de fichadas y ${D.aj.size} correcciones, para todos. No se puede deshacer.</p><label>Escribí VACIAR para confirmar<input id="v_ok" autocomplete="off"></label><p class="bad" id="c_err" hidden></p><p id="prog" class="nota" hidden></p>`,'<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="vaciarSi">Vaciar</button>');break;
+      case'vaciarSi':{if($('v_ok').value.trim().toUpperCase()!=='VACIAR')return err('Escribí VACIAR para confirmar.');b.disabled=true;const l=[...[...D.crudo.aj.keys()].map(k=>'ajustes/'+k),...[...D.dias.keys()].map(k=>'dias/'+k),...[...D.indi.keys()].map(k=>'personas/'+k),...[...D.grupos].map(k=>'padron/'+k),...[...D.ex.keys()].map(k=>'extras/'+k),...[...D.citas.keys()].map(k=>'citas/'+k),'config/nombres','config/carga','config/alias','config/dudas'];$('prog').hidden=false;let i=0;for(const x of l){$('prog').textContent='Borrando '+(++i)+' de '+l.length;await guardar('del',x)}cerrar();S.dia=S.per=null;recalcular();location.hash='inicio';pintar();toast('Sistema vacío. Ya podés cargar datos reales.');break}
+    }
+  }catch(x){b.disabled=false;falla(x)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='n_q')filtrarIds();else if(e.target.id==='qs'){S.qs=e.target.value;pintar()}else if(e.target.id==='q'){S.q=e.target.value;S.lim=80;pintar()}else if(e.target.id==='e_q'){const q=Motor.sin(e.target.value);dlg.querySelectorAll('#e_l label').forEach(x=>x.hidden=!!q&&!x.dataset.b.includes(q))}else if(e.target.id==='z_a'||e.target.id==='z_b')verCorte();else if(e.target.id==='k_des'&&e.target.value){pend.des=dn(e.target.value);contar();verCuenta()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-ext],a[data-cas]');if(a)S.ext='ext'in a.dataset},true);
+document.addEventListener('change',async e=>{const t=e.target;try{
+  if(t.id==='fecha'&&t.value){S.dia=dn(t.value);S.per=Motor.periodo(S.dia,D.cfg.corte);pintar()}
+  else if(/^g_(col|tam|dib)$/.test(t.name||''))vestir(leerG());
+  else if(t.name==='i_x'&&t.checked){const n=dlg.querySelectorAll('[name=i_x]:checked').length;if(n>form.f){t.checked=false;err(form.f===1?'Le queda 1 sola consumición este mes.':'Puede elegir hasta '+form.f+'.')}else $('c_err').hidden=true}
+  else if(t.id==='rg'){if(t.value==='f'){[S.d1,S.d2]=rango()}S.rg=t.value;S.abre='';S.lim=80;pintar()}
+  else if((t.id==='d1'||t.id==='d2')&&t.value){S[t.id]=dn(t.value);pintar()}
+  else if(t.id==='i_sec')filtrarCita();
+  else if(t.id==='sector'){S.lim=80;S.sector=t.value;pintar()}
+  else if(t.dataset.mx!=null){const g=mx.A.grupos.get(t.dataset.mx);g.id=t.value;g.tocado=1;numX()}
+  else if(t.name==='x_modo'){mx.red=t.value==='1';numX()}
+  else if(t.id==='x_pisar'){mx.pisar=t.checked;numX()}
+  else if(t.id==='c_tipo'){const h=t.value==='horas',m=MOT[t.value];$('c_hs').hidden=$('c_ex').hidden=!h;$('c_au').hidden=h;if(m){$('c_just').checked=m.j;$('c_desc').checked=m.d;$('c_comp').value=m.c?'pend':''}}
+  else if(t.dataset.mot&&t.value){t.disabled=true;const m=MOT[t.value];await guardarAj(t.dataset.mot,+t.dataset.n,{tipo:t.value,just:m.j,desc:m.d,comp:m.c?'pend':''});toast(m.t+': '+(m.j?'justificada':'sin justificar')+(m.d?', se descuenta el día':'')+(m.c?'. Queda pendiente el comprobante.':'.'))}
+  else if(t.dataset.jefe!=null){await guardar('set','config/reglas',{...D.cfg,jefes:{...D.cfg.jefes,[t.dataset.jefe]:t.value.trim()}});toast('Guardado.')}
+  else if(t.dataset.cit!=null){await guardar('set','config/reglas',{...D.cfg,citacion:{...D.cfg.citacion,[t.dataset.cit]:t.checked}});toast('Guardado. Los sábados se recalcularon.')}
+  else if(t.dataset.r){const k=t.dataset.r;let v=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;if(t.type==='number'&&(t.value===''||v<+t.min||v>+t.max)||v===''){t.value=D.cfg[k];return toast('Ese valor no es válido.')}await guardar('set','config/reglas',{...D.cfg,[k]:v});D.cfg={...D.cfg,[k]:v};if(k==='corte'){S.per=null;recalcular();pintar()}toast('Regla guardada. Las horas se recalcularon.')}
+}catch(x){t.disabled=false;if(t.dataset.mot)t.value='';if(t.dataset.r)t.type==='checkbox'?t.checked=!!D.cfg[t.dataset.r]:t.value=D.cfg[t.dataset.r];falla(x)}});
+$('btnCargar').onclick=()=>$('archivo').click();$('btnEj').onclick=()=>cargar(EJEMPLO(),true);
+$('archivo').onchange=e=>{cargar(e.target.files[0]);e.target.value=''};$('archivoL').onchange=e=>{idsDeExcel(e.target.files[0]);e.target.value=''};$('archivoX').onchange=e=>{machear(e.target.files[0]);e.target.value=''};$('archivoP').onchange=e=>{importarP(e.target.files[0]);e.target.value=''};
+const mover=s=>{if(!S.per)return;S.per=Motor.periodo(s<0?S.per.a-1:S.per.b+1,D.cfg.corte);S.dia=Math.max(S.per.a,Math.min(S.per.b,ix.max>0?ix.max:S.per.b));pintar()};
+$('perA').onclick=()=>mover(-1);$('perS').onclick=()=>mover(1);
+let dg=0;addEventListener('dragenter',e=>{if(e.dataTransfer?.types.includes('Files')){dg++;document.body.classList.add('suelta')}});addEventListener('dragleave',()=>{if(--dg<=0){dg=0;document.body.classList.remove('suelta')}});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();dg=0;document.body.classList.remove('suelta');cargar(e.dataTransfer.files[0])});
+document.addEventListener('click',e=>{const m=$('mas');if(m.open&&!e.target.closest('#mas summary'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('mas').open=false});
+addEventListener('hashchange',()=>{$('mas').open=false;armada='';S.lim=80;if(vista()!=='dia')S.quien=null;pintar();scrollTo(0,0)});
+
+/* Tarjeta: flechas del teclado, enlace al día y cartel con el detalle */
+document.addEventListener('keydown',e=>{const b=e.target.closest?.('.dc'),k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!b||!k)return;const s=b.parentNode.querySelector(`.dc[data-dia="${+b.dataset.dia+k}"]`);if(!s)return;e.preventDefault();b.tabIndex=-1;s.tabIndex=0;s.focus();if(!S.quien)elegir(+s.dataset.dia)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-ir]');if(a){S.dia=+a.dataset.ir;S.quien=null;S.filtro='';armada=''}});
+const tip=$('tip');document.addEventListener('pointermove',e=>{const t=e.pointerType==='mouse'&&e.target.closest?.('[data-tip]');tip.hidden=!t;if(!t)return;if(tip.textContent!==t.dataset.tip)tip.textContent=t.dataset.tip;
+  const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=(e.clientY+h+24>innerHeight?e.clientY-h-12:e.clientY+18)+'px'});
+document.addEventListener('scroll',()=>tip.hidden=true,true);
+
+/* Ingreso: usuario, contraseña y código de 6 dígitos (Google Authenticator) */
+const enc=s=>new TextEncoder().encode(s),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),deHex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16)),B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const b32=u=>{let b='',o='';for(const x of u)b+=x.toString(2).padStart(8,'0');for(let i=0;i<b.length;i+=5)o+=B32[parseInt(b.slice(i,i+5).padEnd(5,'0'),2)];return o};
+const deB32=s=>{let b='';for(const c of s)b+=B32.indexOf(c).toString(2).padStart(5,'0');return Uint8Array.from(b.match(/.{8}/g),x=>parseInt(x,2))};
+async function huella(clave,sal){const k=await crypto.subtle.importKey('raw',enc(clave),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:deHex(sal),iterations:210000},k,256))}
+async function codigo(sec,paso){const k=await crypto.subtle.importKey('raw',deB32(sec),{name:'HMAC',hash:'SHA-1'},false,['sign']),m=new DataView(new ArrayBuffer(8));m.setUint32(0,Math.floor(paso/2**32));m.setUint32(4,paso>>>0);const s=new Uint8Array(await crypto.subtle.sign('HMAC',k,m.buffer)),o=s[19]&15;return String((((s[o]&127)<<24)|(s[o+1]<<16)|(s[o+2]<<8)|s[o+3])%1e6).padStart(6,'0')}
+async function vale(sec,c){const p=Math.floor(Date.now()/30000);for(const d of[0,-1,1])if(await codigo(sec,p+d)===c)return true;return false}
+const usr=s=>Motor.sin(s).replace(/\s+/g,' ');
+let fallos=0,pausa=0;
+function puerta(U){return new Promise(listo=>{
+  const pf=$('pf'),pant=(html,fn)=>{pf.innerHTML=`<form autocomplete="on">${html}<p class="bad" id="g_err" role="alert" hidden></p><button class="pri" id="g_ok"></button></form>`;const f=pf.firstChild;$('g_ok').textContent=f.querySelector('[data-ok]').dataset.ok;f.querySelector('input')?.focus();
+    f.onsubmit=async e=>{e.preventDefault();const m=t=>{$('g_err').textContent=t;$('g_err').hidden=false};if(Date.now()<pausa)return m('Demasiados intentos. Esperá un minuto.');$('g_ok').disabled=true;$('g_err').hidden=true;try{await fn(m)}catch(x){m('No se pudo continuar: '+(x&&x.code==='invalid_argument'?'tu acceso es de solo lectura. Pedí que te inviten como editor.':(x&&x.message)||'probá de nuevo.'))}if($('g_ok'))$('g_ok').disabled=false}};
+  const mal=(m,t)=>{if(++fallos>=5){fallos=0;pausa=Date.now()+60000;t='Demasiados intentos. Esperá un minuto.'}m(t)};
+  const entrar=()=>{try{sessionStorage.setItem('fich',yo+'|'+(Date.now()+36e6))}catch{}pf.innerHTML='';listo()};
+  const COD='<label>Código de 6 dígitos<input class="cod" id="g_c" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>',leer6=()=>$('g_c').value.replace(/\D/g,'');
+  const pedirCodigo=u=>pant('<p data-ok="Entrar">Abrí Google Authenticator y escribí el código de Fichadas RRHH.</p>'+COD,async m=>{if(!await vale(u.sec,leer6()))return mal(m,'Ese código no es válido. Fijate que no haya cambiado.');entrar()});
+  if(U)return pant('<label data-ok="Seguir">Usuario<input id="g_u" autocomplete="username" required></label><label>Contraseña<input id="g_p" type="password" autocomplete="current-password" required></label><p class="nota">Si la olvidaste, quien administra el sistema puede restablecerla desde Reglas.</p>',async m=>{if(usr($('g_u').value)!==usr(U.usuario)||await huella($('g_p').value,U.sal)!==U.hash)return mal(m,'Usuario o contraseña incorrectos.');fallos=0;pedirCodigo(U)});
+  pant('<p data-ok="Seguir">Es tu primer ingreso. Elegí el usuario y la contraseña que quieras: no hace falta usar símbolos ni mayúsculas.</p><label>Usuario<input id="g_u" autocomplete="username" maxlength="60" required></label><label>Contraseña<input id="g_p" type="password" autocomplete="new-password" required></label><label>Repetí la contraseña<input id="g_p2" type="password" autocomplete="new-password" required></label>',async m=>{
+    const nom=$('g_u').value.trim(),cl=$('g_p').value;if(!nom)return m('Escribí un usuario.');if(cl!==$('g_p2').value)return m('Las dos contraseñas no coinciden.');
+    const sal=hex(crypto.getRandomValues(new Uint8Array(16))),u={usuario:nom,sal,hash:await huella(cl,sal),sec:b32(crypto.getRandomValues(new Uint8Array(20))),alta:new Date().toISOString()};
+    const q=qrcode(0,'M');q.addData('otpauth://totp/'+encodeURIComponent('Fichadas RRHH:'+nom)+'?secret='+u.sec+'&issuer='+encodeURIComponent('Fichadas RRHH'),'Byte');q.make();
+    pant(`<ol data-ok="Confirmar y entrar"><li>Abrí Google Authenticator en tu celular.</li><li>Tocá el signo más y escaneá este código.</li><li>Escribí los 6 dígitos que aparecen.</li></ol><div class="qr" role="img" aria-label="Código QR para Google Authenticator">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}</div><details><summary>No puedo escanear</summary><p>Cargá esta clave a mano: <code>${u.sec.match(/.{1,4}/g).join(' ')}</code></p></details>`+COD,async m=>{if(!await vale(u.sec,leer6()))return mal(m,'Ese código no es válido. Esperá el siguiente y probá de nuevo.');await guardar('set','usuarios/'+yo,u);entrar()})})})}
+async function usuarios(){if($('usu'))return Nube.usuarios($('usu'));const el=$('usu');if(!el||!user||!db||!await user.isOwner())return;try{const l=(await db.collection('usuarios').get()).docs;if($('usu'))$('usu').innerHTML='<h3 style="margin-top:36px">Usuarios</h3><p class="nota">Si alguien pierde el celular o la contraseña, restablecé su ingreso.</p>'+l.map(d=>`<div class="fer"><span>${esc(d.data().usuario)}${d.id===yo?' (vos)':''}</span><button data-a="resetU" data-id="${esc(d.id)}">Restablecer</button></div>`).join('')}catch{}}
+
+/* Arranque */
+let cola;const cambio=()=>{clearTimeout(cola);cola=setTimeout(()=>{if(!D.ok.config||!D.ok.personas||!D.ok.padron||!D.ok.dias)return;recalcular();pintar();revivir()},30)};
+let vivo=null;function revivir(){if(!vivo||!D.ok.personas||!D.ok.dias)return;const v=vivo;vivo=null;if(v.f?.k==='corr')dCorregir(v.f.id,v.f.n,v.v);if(v.f?.k==='per')dPersona(v.f.id,v.v);if(v.f?.k==='comp')dCompletar(v.f.id,v.f.n)}
+async function iniciar(prev){
+  if(prev&&prev.S){Object.assign(S,prev.S);vivo=prev}
+  window.claude?.hot?.snapshot?.(()=>{const v={};if(form)dlg.querySelectorAll('input,select').forEach(i=>v[i.id]=i.type==='checkbox'?i.checked:i.value);return{S:{...S,carg:null},f:form,v}});
+  const tope=t=>{$('pf').innerHTML=`<form><p>${t}</p></form>`};
+  if(!window.claude?.use)return tope('No se pudo abrir el sistema. Recargá la página.');
+  const lento=setTimeout(()=>tope('Está tardando más de lo normal. Se sigue intentando: si no abre en un minuto, revisá la conexión.'),10000);
+  claude.use('downloads').then(x=>{bajar=x;pintar()}).catch(()=>{});
+  [db,user]=await Promise.all([claude.use('db').catch(()=>null),claude.use('user').catch(()=>null)]);yo=user&&await user.id();
+  if(!db||!yo){clearTimeout(lento);return tope('No se pudo abrir el sistema. Recargá la página.')}
+  escribe=await user.can('data.write')!==false;
+  let ses=false;try{const[u,t]=(sessionStorage.getItem('fich')||'').split('|');ses=u===yo&&+t>Date.now()}catch{}
+  let U;for(let k=0;U===undefined;k++)try{const s=await db.doc('usuarios/'+yo).get();U=s.exists?s.data():null}catch(e){if(k>5){clearTimeout(lento);return tope('No se pudo abrir el sistema. Recargá la página.')}await new Promise(o=>setTimeout(o,800*(k+1)))}
+  clearTimeout(lento);if((!ses||!U)&&(escribe||U))await puerta(U);miCta=U||(await db.doc('usuarios/'+yo).get().then(s=>s.data()).catch(()=>null));try{const g=await db.doc('data/users/'+yo+'/gustos').get();if(g.exists)G={...g.data()}}catch{}vestir(G);$('puerta').hidden=true;conectar()}
+function conectar(){
+  const mal=()=>toast('Se perdió la conexión con los datos. Recargá la página.'),lento=setTimeout(()=>{if(!D.ok.dias)main.innerHTML='<div class="vacio"><h2>No se llega a los datos todavía</h2><p>Se sigue intentando. Revisá la conexión.</p></div>'},10000);
+  const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs);if(!s.metadata.fromCache||s.docs.length)D.ok[c]=true;if(D.ok.dias)clearTimeout(lento);cambio()},mal);
+  const junta=()=>D.personas=new Map([...D.base,...D.indi]);
+  sub('config',ds=>{for(const d of ds){const x=d.data();if(d.id==='reglas')D.cfg={...REGLAS,...x,feriados:{...(x.feriados||{})},citacion:{...(x.citacion||{})},jefes:{...(x.jefes||{})}};if(d.id==='nombres')D.nom=x.n||{};if(d.id==='alias')D.alias=x.a||{};if(d.id==='dudas'){D.dudas=x.d||{};D.hayDudas=true}if(d.id==='insumos')D.ins={...INS,...x};if(d.id==='carga')D.carga=x}if(!ds.some(d=>d.id==='carga'))D.carga=null;if(!ds.some(d=>d.id==='dudas')){D.dudas={};D.hayDudas=false}if(!ds.some(d=>d.id==='nombres'))D.nom={};if(!ds.some(d=>d.id==='alias'))D.alias={}});
+  sub('padron',ds=>{D.grupos=new Set(ds.map(d=>d.id));D.base=new Map(ds.flatMap(d=>Object.entries(d.data().p||{}).map(([k,p])=>[k,{...p,id:k}])));junta()});
+  sub('personas',ds=>{D.indi=new Map(ds.map(d=>[d.id,{...d.data(),id:d.id}]));junta()});
+  sub('dias',ds=>{D.crudo.dias=new Map(ds.map(d=>[d.id,d.data().m||{}]))});
+  sub('insumos',ds=>{D.ent=new Map(ds.map(d=>[d.id,d.data().e||{}]))});
+  sub('extras',ds=>{D.crudo.ex=new Map(ds.map(d=>[d.id,d.data().a||{}]))});
+  sub('citas',ds=>{D.crudo.citas=new Map(ds.map(d=>[d.id,d.data().p||{}]))});
+  sub('ajustes',async ds=>{D.crudo.aj=new Map(ds.map(d=>[d.id,norm(d.data())]));const ids=[...new Set(ds.map(d=>d.data().by).filter(x=>x&&!gente[x]))].slice(0,50);if(ids.length&&user)try{const p=await user.profiles(ids);for(const i of ids)gente[i]=p[i]?.name||''}catch{}});
+}
+Nube.entrar().then(()=>iniciar()).catch(e=>console.error(e));
+}
+</script>
+</body>
+</html>

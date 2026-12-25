@@ -1,0 +1,8 @@
+*.xlsx
+*.xls
+*.csv
+*.dat
+*.txt
+*.pdf
+*.sql
+.env*
