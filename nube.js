@@ -154,7 +154,7 @@ const Nube = (() => {
   const claveHtml = t => `<section>${t ? '<h3>Mi contraseña</h3>' : ''}<form id="nc_f"><div class="nf"><label>Contraseña actual<input id="nc_a" type="password" autocomplete="current-password" maxlength="72" required></label><label>Contraseña nueva<input id="nc_n" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><label>Repetí la nueva<input id="nc_r" type="password" autocomplete="new-password" maxlength="72" required></label></div><p class="nota">8 letras o números como mínimo. No hacen falta símbolos.</p><button class="pri">Cambiar</button><p id="nc_e" role="status"></p></form></section>`;
   async function claves() {
     const r = await sb.rpc('fichadas_claves'), el = $('nk_l'); if (!el) return;
-    el.innerHTML = r.error ? '<li>No se pudieron leer las claves.</li>' : r.data.map(x => `<li><span class="nn"><b>${esc(x.nombre)}</b><small>${x.alcance === 'cargar' ? 'Lee y carga fichadas' : 'Solo lee'}. ${x.ultima ? 'Último uso: ' + esc(f1(x.ultima)) + ', ' + h1(x.ultima) : 'Todavía sin uso'}</small></span><button type="button" data-nk="${esc(x.id)}">Anular</button></li>`).join('') || '<li>No hay ninguna clave: la API está cerrada.</li>';
+    el.innerHTML = r.error ? '<li>No se pudieron leer las claves.</li>' : r.data.map(x => `<li><span class="nn"><b>${esc(x.nombre)}</b><small>${x.alcance === 'cargar' ? 'Lee y carga fichadas' : 'Solo lee'}. Creada por ${esc(x.creador || 'alguien que ya no está')}. ${x.ultima ? 'Último uso: ' + esc(f1(x.ultima)) + ', ' + h1(x.ultima) : 'Todavía sin uso'}</small></span><button type="button" data-nk="${esc(x.id)}">Anular</button></li>`).join('') || '<li>No hay ninguna clave: la API está cerrada.</li>';
   }
   function copia() {
     const o = {}; for (const [r, x] of [...docs].sort((a, b) => a[0] < b[0] ? -1 : 1)) if (!x.b && !r.startsWith('data/')) o[r] = x.d;
@@ -184,7 +184,7 @@ const Nube = (() => {
     $('nu_l').onclick = async e => {
       const b = e.target.closest('[data-nblan],[data-nquita]'); if (!b) return; const q = b.dataset.nblan || b.dataset.nquita, x = gente.get(q);
       if (!b.dataset.seguro) { const t = b.textContent; b.dataset.seguro = 1; b.textContent = b.dataset.nquita ? '¿Seguro? Quitar' : '¿Seguro? Va a volver a escanear el QR'; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.seguro; b.textContent = t; } }, 6000); return; }
-      b.disabled = true; try { if (b.dataset.nquita) { await pedir({ accion: 'quitar', quien: q }); di('Usuario quitado.'); } else { const clave = sugerir(); await pedir({ accion: 'blanquear', quien: q, clave }); ficha('Contraseña nueva', x.usuario, clave); } } catch (y) { di(avisoDe(y)); } delete b.dataset.seguro; b.disabled = false; lista();
+      b.disabled = true; try { if (b.dataset.nquita) { const k = ((await sb.rpc('fichadas_claves')).data || []).filter(c => c.por === q); await pedir({ accion: 'quitar', quien: q }); di('Usuario quitado.' + (k.length ? ' Había creado ' + pl(k.length, 'clave', 'claves') + ' de integración (' + k.map(c => c.nombre).join(', ') + '): si las conocía, anulalas más abajo.' : '')); claves(); } else { const clave = sugerir(); await pedir({ accion: 'blanquear', quien: q, clave }); ficha('Contraseña nueva', x.usuario, clave); } } catch (y) { di(avisoDe(y)); } delete b.dataset.seguro; b.disabled = false; lista();
     };
   }
   window.claude = { use: async n => ({ db, user, downloads })[n] ?? null };
