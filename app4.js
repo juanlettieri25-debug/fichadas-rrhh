@@ -535,7 +535,7 @@ const nomDe=id=>D.personas.get(id)?.nombre||(D.nom[id]?Motor.lindo(D.nom[id]):''
 const viejo=id=>D.mu[id]||!D.personas.has(id)&&(D.an[id]||[]).some(x=>igualN(D.personas.get(x.to)?.nombre||'',D.nom[id]||''));
 const enMatriz=()=>{const o={};for(const a in D.mu)(o[D.mu[a]]??=[]).push(a);return[...new Set([...D.personas.keys(),...Object.keys(D.nom)])].filter(id=>!viejo(id)).map(id=>({id,nombre:nomDe(id),otros:o[id]||[],conv:D.personas.get(id)?.conv||D.mc[id]||'',tn:!!D.mt[id]}))};
 const clvN=s=>tok(s).sort().join(' ');
-const mismos=l=>{const g={};for(const x of l)if(x.nombre)(g[clvN(x.nombre)]??=[]).push(x);return Object.entries(g).filter(([k,v])=>v.length>1&&!D.md[k.replace(/ /g,'_')])};
+const mismos=l=>{const g={};for(const x of l)if(x.nombre&&!(D.nom[x.id]&&!igualN(D.nom[x.id],x.nombre)))(g[clvN(x.nombre)]??=[]).push(x);return Object.entries(g).filter(([k,v])=>v.length>1&&!D.md[k.replace(/ /g,'_')])};
 const pasar=(o,x,id)=>{for(const a in D.uu)if(D.uu[a].to===x&&a!==id)o.u[a]=id+(D.uu[a].h===SINF?'':'|'+D.uu[a].h)}; // lo que apuntaba a x ahora apunta a id
 const ultD=id=>{let u='';for(const[f,x]of D.crudo.dias)if(x[id]?.length&&f>u)u=f;return u};
 // El reloj le dio a otra persona un número que era el segundo de alguien: lo ya cargado queda con quien lo tenía
