@@ -26,7 +26,8 @@ const guardar=async(op,path,data)=>{
   for(let k=0;;k++)try{return await(op==='del'?r.delete():op==='upd'?r.update(data):r.set(data))}
   catch(e){if(k<5&&e&&(e.code==='unavailable'||e.code==='resource_exhausted'))await new Promise(o=>setTimeout(o,500*2**k+Math.random()*400));else throw e}
 };
-const falla=e=>toast(e&&e.code==='invalid_argument'?'No tenés permiso para modificar. Pedí acceso de edición.':e&&e.code==='quota_exceeded'?'El espacio de datos está lleno.':'No se pudo guardar: '+((e&&e.message)||'probá de nuevo'));
+const sinRed=e=>/fetch|network|load failed/i.test((e&&e.message)||'')?'Se cortó la conexión. Lo que ya se había guardado quedó. Cuando vuelva internet, importá el mismo archivo otra vez: no se repite nada.':'';
+const falla=e=>toast(sinRed(e)||(e&&e.code==='invalid_argument'?'No tenés permiso para modificar. Pedí acceso de edición.':e&&e.code==='quota_exceeded'?'El espacio de datos está lleno.':'No se pudo guardar: '+((e&&e.message)||'probá de nuevo')));
 // Las personas importadas van en grupos de a muchas; las que se editan a mano, cada una en su documento
 const grupo=id=>{let x=0;for(const c of id)x=(x*31+c.charCodeAt(0))%16;return'c'+x};
 async function guardarPersonas(l,pr=()=>{}){const g={},s=[];for(const p of l)D.indi.has(p.id)?s.push(p):((g[grupo(p.id)]??={})[p.id]=p);
@@ -486,7 +487,7 @@ async function cargar(f,ej,visto){
     let a=Infinity,b=-Infinity;for(const m of L.marcas){if(m.d<a)a=m.d;if(m.d>b)b=m.d}
     const lim=Math.min(b,hoy()+1),des=a;
     pend={L,pn,archivo:f.name,a,b,des};contar();
-    const P=pend,ids=new Set(L.marcas.map(m=>m.id)),sin=[...ids].filter(i=>!D.personas.has(i)&&!pn.has(i)),raro=b>hoy()+1||b<hoy()-400||b-a>800;
+    const P=pend,ids=new Set(L.marcas.map(m=>m.id)),sin=[...ids].filter(i=>!D.personas.has(D.mu[i]||i)&&!pn.has(D.mu[i]||i)),raro=b>hoy()+1||b<hoy()-400||b-a>800;
     if(D.demo&&!ej){avance();return abrir('Tus primeras fichadas reales',esc(f.name),`<p>Encontré <b class="num">${mil(P.nuevas)}</b> fichadas de <b class="num">${ids.size}</b> personas.</p><p>Borro los datos de ejemplo y dejo solamente los tuyos.</p>`,'<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="soloMios">Dejar solo los míos</button>')}
     if(!visto&&!ej){const cs=cambiosId(L);if(cs.length){avance();return dCambio(cs,f,ej)}}
     if(!raro&&b-a<=70){if(P.nuevas||pn.size)return await guardarCarga();await guardar('set','config/carga',{archivo:f.name,nuevas:0,desde:iso(a),hasta:iso(b),at:new Date().toISOString(),by:yo||''});await guardarDudas(dudasDe(L,true));S.rg='t';avance();return toast('Esas fichadas ya estaban guardadas. No se repitió nada.')}
@@ -495,7 +496,7 @@ async function cargar(f,ej,visto){
 ${b-a>70?`<label>Cargar desde<input type="date" id="k_des" min="${iso(a)}" max="${iso(b)}" value="${iso(des)}"></label><p class="nota">El archivo empieza el ${fc(a)}/${iso(a).slice(0,4)}. Se guarda completo. Si no hace falta tanto, cambiá la fecha.</p>`:''}${pn.size?`<p><b class="num">${pn.size}</b> personas nuevas salen de este mismo archivo. A cada una se le propone un horario según lo que viene fichando.</p>`:''}
 ${sin.length?`<p class="bad">${sin.length===1?'El ID '+esc(sin[0])+' no está':'Los IDs '+esc(sin.slice(0,12).join(', '))+(sin.length>12?' y '+(sin.length-12)+' más':'')+' no están'} en la lista de personas. Se guardan igual y quedan para revisar.</p>`:''}${raro?'<p class="bad">Hay fechas en el futuro o de hace mucho. Puede que el fichero haya perdido la hora por un corte de luz. Revisalo antes de seguir.</p>':''}${L.mdy?'<p>Las fechas de este archivo vienen como mes/día.</p>':''}${L.malas?`<p class="nota">${L.malas} renglones sin fecha u hora se saltearon.</p>`:''}<p id="prog" class="nota" hidden></p>`,
       P.nuevas||pn.size||b-a>70?'<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="confirmar">Completar entradas y salidas</button>':'<button type="button" class="pri" data-a="cerrar">Entendido</button>');verCuenta();
-  }catch(e){avance();if(e&&e.code)falla(e);else toast(e.message||'No se pudo leer el archivo.')}}
+  }catch(e){avance();if(e&&e.code)falla(e);else toast(sinRed(e)||e.message||'No se pudo leer el archivo.')}}
 function contar(){const P=pend,cam=P.cam=new Map(),ids=new Set();P.nuevas=0;P.rep=0;
   for(const m of P.L.marcas){if(m.d<P.des)continue;ids.add(m.id);const k=iso(m.d);let c=cam.get(k);if(!c)cam.set(k,c={});c[m.id]??=new Set(D.crudo.dias.get(k)?.[m.id]||[]);const t=m2t(m.m);if(c[m.id].has(t))P.rep++;else{c[m.id].add(t);P.nuevas++}}P.ids=ids.size;P.ds=[...cam.keys()].sort()}
 function verCuenta(){const P=pend,z=P.ds;if(!$('k_n'))return;$('k_n').textContent=mil(P.nuevas);$('k_p').textContent=P.ids;$('k_d').textContent=z.length;
