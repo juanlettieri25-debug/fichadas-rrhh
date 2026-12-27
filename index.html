@@ -44,7 +44,7 @@ a{color:var(--link);text-underline-offset:3px}
 #nav>a,#mas summary{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:99px;color:var(--ink);text-decoration:none;font:500 19px Jost,sans-serif;cursor:pointer;list-style:none;white-space:nowrap}
 #mas summary::-webkit-details-marker{display:none}#mas summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-1px);margin-inline-start:12px}
 #nav>a:hover,#mas summary:hover{background:var(--card)}#nav>a[aria-current],#mas.en summary{background:var(--card);box-shadow:inset 0 0 0 2px var(--nar)}
-#mas{position:relative}.menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:12;width:320px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #0003;padding:8px}
+#mas{position:relative}.menu{display:none}.top:has(#mas[open])+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px;max-width:1240px;margin:0 auto;padding:12px 28px 14px;border-bottom:1px solid var(--line);zoom:var(--z,1)}#mas[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}#mas[open] summary{background:var(--card)}
 .menu a{display:block;padding:11px 14px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.3}.menu a:hover,.menu a[aria-current]{background:var(--card)}.menu strong{font:500 18px Jost,sans-serif}.menu small{display:block;font-size:15px;color:var(--mute)}
 .menu b{background:var(--nar);color:#231f1c;border-radius:99px;padding:1px 9px;font-size:14px;margin-inline-start:6px}
 .salir{border:0;background:none;color:var(--mute);font-weight:500}
@@ -57,7 +57,7 @@ main{padding-block:18px 72px;min-height:55vh}
 .osc{display:none}:root[data-theme=dark] .osc{display:inline}:root[data-theme=dark] .cla{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .osc{display:inline}:root:not([data-theme=light]) .cla{display:none}}
 @media(max-width:860px){.top .w{flex-wrap:wrap;gap:6px 12px}.marca img{height:66px}.salir{order:1}#nav{order:2;width:100%}#nav>a,#mas summary{padding:0 14px;font-size:18px}#mas{margin-inline-start:auto}}
-@media(max-width:420px){#nav{gap:0}#nav>a,#mas summary{padding:0 11px;font-size:17px}.menu{width:min(320px,calc(100vw - 32px))}}
+@media(max-width:420px){#nav{gap:0}#nav>a,#mas summary{padding:0 11px;font-size:17px}.menu{padding-inline:16px!important}}
 </style>
 <style>
 #puerta{position:fixed;inset:0;z-index:15;overflow:auto;background:var(--nar);display:grid;place-items:center;padding:24px 16px}
@@ -73,11 +73,11 @@ main{padding-block:18px 72px;min-height:55vh}
 <section id="puerta"><div class="pta"><div class="cab"><img class="cla" data-logo="claro" alt="Fichadas RRHH, Dropshipping Entregar"><img class="osc" data-logo="oscuro" alt="Fichadas RRHH, Dropshipping Entregar"></div><div id="pf"><form><p>Abriendo…</p></form></div></div></section>
 <header class="top"><div class="w">
   <a class="marca" href="#inicio" aria-label="Fichadas RRHH, Dropshipping Entregar"><img class="cla" data-logo="claro" alt=""><img class="osc" data-logo="oscuro" alt=""></a>
-  <nav id="nav" aria-label="Secciones"><a href="#inicio">Fichadas</a><a href="#personas">Personas</a><details id="mas"><summary>Más opciones</summary><div class="menu">
-    <a href="#insumos"><strong>Insumos</strong><small>Yerba, café y azúcar por sector</small></a><a href="#tablero"><strong>Tablero</strong><small>Resumen para gerencia</small></a><a href="#revisar"><strong>Para revisar</strong><b id="nRev" hidden></b><small>Marcas que faltan, ausencias y extras</small></a><a href="#dia"><strong>Día a día</strong><small>Horarios, sábados y cortes de luz</small></a><a href="#resumen"><strong>Horas extra</strong><small>Al 50%, al 100% y viáticos</small></a><a href="#reglas"><strong>Reglas</strong><small>Feriados y sectores</small></a><a href="#usuarios" class="solosis"><strong>Usuarios e historial</strong><small>Crear usuarios y ver quién hizo qué</small></a><a href="#usuarios" class="solorh"><strong>Mi contraseña</strong><small>Cambiarla cuando quieras</small></a></div></details></nav>
+  <nav id="nav" aria-label="Secciones"><a href="#inicio">Fichadas</a><a href="#personas">Personas</a><details id="mas"><summary>Más opciones</summary></details></nav>
   <button class="salir" data-a="salir">Salir</button>
   <input type="file" id="archivo" accept=".dat,.txt,.csv,.xls,.xlsx,.log" hidden><input type="file" id="archivoL" accept=".csv,.txt,.xls,.xlsx" hidden><input type="file" id="archivoX" accept=".xlsx,.xlsm" hidden><input type="file" id="archivoP" accept=".csv,.txt,.xls,.xlsx" hidden>
 </div></header>
+<nav class="menu" id="menu" aria-label="Más opciones"><a href="#insumos"><strong>Insumos</strong><small>Yerba, café y azúcar por sector</small></a><a href="#tablero"><strong>Tablero</strong><small>Resumen para gerencia</small></a><a href="#revisar"><strong>Para revisar</strong><b id="nRev" hidden></b><small>Marcas que faltan, ausencias y extras</small></a><a href="#dia"><strong>Día a día</strong><small>Horarios, sábados y cortes de luz</small></a><a href="#resumen"><strong>Horas extra</strong><small>Al 50%, al 100% y viáticos</small></a><a href="#reglas"><strong>Reglas</strong><small>Feriados y sectores</small></a><a href="#usuarios" class="solosis"><strong>Usuarios e historial</strong><small>Crear usuarios y ver quién hizo qué</small></a><a href="#usuarios" class="solorh"><strong>Mi contraseña</strong><small>Cambiarla cuando quieras</small></a></nav>
 <div class="sub"><div class="w"><div class="per"><button id="perA" aria-label="Período anterior">‹</button><span id="perT" class="num">Período</span><button id="perS" aria-label="Período siguiente">›</button></div><button id="btnCargar">Cargar bajada del fichero</button></div></div>
 <div class="aviso" id="aviso" hidden><div class="w"><span id="avisoT"></span><button id="btnEj" hidden>Probar con un archivo de ejemplo</button></div></div>
 
@@ -283,6 +283,6 @@ main .nf label{display:block;font-weight:600}main .nf input,main .nf select{disp
 
 <script src="app3.js?v=766fdfce"></script>
 
-<script src="app4.js?v=b4dded14"></script>
+<script src="app4.js?v=ad52dfd3"></script>
 </body>
 </html>
