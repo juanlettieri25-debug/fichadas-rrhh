@@ -44,8 +44,8 @@ a{color:var(--link);text-underline-offset:3px}
 #nav>a,#mas summary{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:99px;color:var(--ink);text-decoration:none;font:500 19px Jost,sans-serif;cursor:pointer;list-style:none;white-space:nowrap}
 #mas summary::-webkit-details-marker{display:none}#mas summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-1px);margin-inline-start:12px}
 #nav>a:hover,#mas summary:hover{background:var(--card)}#nav>a[aria-current],#mas.en summary{background:var(--card);box-shadow:inset 0 0 0 2px var(--nar)}
-#mas{position:relative}.menu{display:none}.top:has(#mas[open])+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px;max-width:1240px;margin:0 auto;padding:12px 28px 14px;border-bottom:1px solid var(--line);zoom:var(--z,1)}#mas[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}#mas[open] summary{background:var(--card)}
-.menu a{display:block;padding:11px 14px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.3}.menu a:hover,.menu a[aria-current]{background:var(--card)}.menu strong{font:500 18px Jost,sans-serif}.menu small{display:block;font-size:15px;color:var(--mute)}
+#mas{position:relative}.menu{display:none;background:var(--card);border-bottom:1px solid var(--line)}.top:has(#mas[open])+.menu{display:block}.menu .w{display:flex;flex-wrap:wrap;gap:2px 4px;padding-block:5px;zoom:var(--z,1)}#mas[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:var(--ink);text-decoration:none;font:500 17px Jost,sans-serif;white-space:nowrap}.menu a:hover{background:var(--bg)}.menu a[aria-current]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--nar)}
 .menu b{background:var(--nar);color:#231f1c;border-radius:99px;padding:1px 9px;font-size:14px;margin-inline-start:6px}
 .salir{border:0;background:none;color:var(--mute);font-weight:500}
 .sub .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:18px}
@@ -57,7 +57,7 @@ main{padding-block:18px 72px;min-height:55vh}
 .osc{display:none}:root[data-theme=dark] .osc{display:inline}:root[data-theme=dark] .cla{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .osc{display:inline}:root:not([data-theme=light]) .cla{display:none}}
 @media(max-width:860px){.top .w{flex-wrap:wrap;gap:6px 12px}.marca img{height:66px}.salir{order:1}#nav{order:2;width:100%}#nav>a,#mas summary{padding:0 14px;font-size:18px}#mas{margin-inline-start:auto}}
-@media(max-width:420px){#nav{gap:0}#nav>a,#mas summary{padding:0 11px;font-size:17px}.menu{padding-inline:16px!important}}
+@media(max-width:420px){#nav{gap:0}#nav>a,#mas summary{padding:0 11px;font-size:17px}.menu .w{display:grid!important;grid-template-columns:1fr 1fr}.menu a{padding:0 12px;font-size:16px}}
 </style>
 <style>
 #puerta{position:fixed;inset:0;z-index:15;overflow:auto;background:var(--nar);display:grid;place-items:center;padding:24px 16px}
@@ -77,8 +77,8 @@ main{padding-block:18px 72px;min-height:55vh}
   <button class="salir" data-a="salir">Salir</button>
   <input type="file" id="archivo" accept=".dat,.txt,.csv,.xls,.xlsx,.log" hidden><input type="file" id="archivoL" accept=".csv,.txt,.xls,.xlsx" hidden><input type="file" id="archivoX" accept=".xlsx,.xlsm" hidden><input type="file" id="archivoP" accept=".csv,.txt,.xls,.xlsx" hidden>
 </div></header>
-<nav class="menu" id="menu" aria-label="Más opciones"><a href="#insumos"><strong>Insumos</strong><small>Yerba, café y azúcar por sector</small></a><a href="#tablero"><strong>Tablero</strong><small>Resumen para gerencia</small></a><a href="#revisar"><strong>Para revisar</strong><b id="nRev" hidden></b><small>Marcas que faltan, ausencias y extras</small></a><a href="#dia"><strong>Día a día</strong><small>Horarios, sábados y cortes de luz</small></a><a href="#resumen"><strong>Horas extra</strong><small>Al 50%, al 100% y viáticos</small></a><a href="#reglas"><strong>Reglas</strong><small>Feriados y sectores</small></a><a href="#usuarios" class="solosis"><strong>Usuarios e historial</strong><small>Crear usuarios y ver quién hizo qué</small></a><a href="#usuarios" class="solorh"><strong>Mi contraseña</strong><small>Cambiarla cuando quieras</small></a></nav>
-<div class="sub"><div class="w"><div class="per"><button id="perA" aria-label="Período anterior">‹</button><span id="perT" class="num">Período</span><button id="perS" aria-label="Período siguiente">›</button></div><button id="btnCargar">Cargar bajada del fichero</button></div></div>
+<nav class="menu" id="menu" aria-label="Más opciones"><div class="w"><a href="#matriz">Matriz</a><a href="#revisar">Para revisar<b id="nRev"></b></a><a href="#dia">Día a día</a><a href="#resumen">Horas extra</a><a href="#insumos">Insumos</a><a href="#tablero">Tablero</a><a href="#reglas">Reglas</a><a href="#usuarios" class="solosis">Usuarios e historial</a><a href="#usuarios" class="solorh">Mi contraseña</a></div></nav>
+<div class="sub"><div class="w"><div class="per"><button id="perA" aria-label="Período anterior">‹</button><span id="perT" class="num">Período</span><button id="perS" aria-label="Período siguiente">›</button></div><button id="btnCargar">Importar fichadas</button></div></div>
 <div class="aviso" id="aviso" hidden><div class="w"><span id="avisoT"></span><button id="btnEj" hidden>Probar con un archivo de ejemplo</button></div></div>
 
 <style>
@@ -267,9 +267,9 @@ body.suelta::after{content:"Soltá la bajada acá";position:fixed;inset:12px;bor
 
 <style>
 .lk{background:none;border:0;padding:8px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
-html:not([data-rol=rrhh]) .solorh{display:none!important}#sinred{padding:12px 20px;text-align:center;background:#231f1c;color:#fff}body[data-v=usuarios] .sub,html[data-rol=rrhh] .solosis{display:none!important}
+html:not([data-rol=rrhh]) .solorh{display:none!important}#sinred{padding:12px 20px;text-align:center;background:#231f1c;color:#fff}body[data-v=usuarios] .sub,body[data-v=matriz] .sub,html[data-rol=rrhh] .solosis{display:none!important}
 main section+section{margin-top:44px}.nn{flex:1 1 220px}.nn b,.nn small{display:block}.nn small,.nh time{color:var(--mute);font-size:15px}.nf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0;max-width:900px}
-main .nf label{display:block;font-weight:600}main .nf input,main .nf select{display:block;width:100%;margin-top:6px}main .pri{margin-top:6px}.dir{overflow-wrap:anywhere;user-select:all}.nd{background:var(--card);border-radius:16px;padding:18px 20px;margin:16px 0;max-width:640px}.nd pre{font:600 17px/1.6 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;background:var(--fondo,#fff);padding:12px 14px;border-radius:10px}
+main .nf label{display:block;font-weight:600}main .nf input,main .nf select{display:block;width:100%;margin-top:6px}main .pri{margin-top:6px}main .barra .pri{margin-top:0}.dir{overflow-wrap:anywhere;user-select:all}.nd{background:var(--card);border-radius:16px;padding:18px 20px;margin:16px 0;max-width:640px}.nd pre{font:600 17px/1.6 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;background:var(--fondo,#fff);padding:12px 14px;border-radius:10px}
 #nh_l h4{font-size:17px;margin:24px 0 6px}.nh{display:grid;grid-template-columns:62px minmax(90px,150px) 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}@media(max-width:620px){.nh{grid-template-columns:58px 1fr}.nh span{grid-column:2}}[hidden]{display:none!important}
 .nu{list-style:none;margin:0;padding:0}.nu li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 </style>
@@ -278,11 +278,11 @@ main .nf label{display:block;font-weight:600}main .nf input,main .nf select{disp
 <script src="logo.js?v=2d414ac0"></script>
 <script src="app1.js?v=0572a554"></script>
 <script src="qrcode.js?v=18ae399f"></script>
-<script src="nube.js?v=3855623e"></script>
-<script src="app2.js?v=887071c4"></script>
+<script src="nube.js?v=515f054d"></script>
+<script src="app2.js?v=fcc3f00d"></script>
 
 <script src="app3.js?v=766fdfce"></script>
 
-<script src="app4.js?v=ad52dfd3"></script>
+<script src="app4.js?v=ccf374e2"></script>
 </body>
 </html>

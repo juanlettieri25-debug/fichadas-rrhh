@@ -59,7 +59,7 @@ const lindo=s=>(s=String(s).trim(),s===s.toUpperCase()?s.toLowerCase().replace(/
 function leerPersonas(rs){
   const H=encabezado(rs,/nombre|name|apellido|empleado/);if(!H)return null;
   const col=re=>H.h.findIndex(x=>re.test(x)),cS=col(/sector|area|depart/),cE=col(/entrada|ingreso|desde/),cX=col(/salida|egreso|hasta/),cC=col(/^conv/),cN=col(/^t\.?n\.?$|noche/);if(H.h.some(x=>/fecha|dia trab/.test(x)))return null;
-  return rs.slice(H.i+1).map(r=>({id:normId(r[H.id]),nombre:lindo(String(r[H.nom]??'').trim()),conv:cC>=0?String(r[cC]??'').trim():'',tn:cN>=0&&!!String(r[cN]??'').trim(),sector:cS>=0?String(r[cS]??'').trim():'',in:cE>=0&&t2m(r[cE])!=null?m2t(t2m(r[cE])):'',out:cX>=0&&t2m(r[cX])!=null?m2t(t2m(r[cX])):''})).filter(p=>p.id&&p.nombre);
+  return rs.slice(H.i+1).map(r=>({id:normId(r[H.id]),nombre:lindo(String(r[H.nom]??'').trim()),conv:cC>=0?String(r[cC]??'').trim():undefined,tn:cN>=0?!!String(r[cN]??'').trim():undefined,sector:cS>=0?String(r[cS]??'').trim():'',in:cE>=0&&t2m(r[cE])!=null?m2t(t2m(r[cE])):'',out:cX>=0&&t2m(r[cX])!=null?m2t(t2m(r[cX])):''})).filter(p=>p.id&&p.nombre);
 }
 
 // Si cambió de turno, hist guarda los horarios anteriores con su último día

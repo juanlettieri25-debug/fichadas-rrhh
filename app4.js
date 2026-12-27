@@ -14,9 +14,9 @@ mudanza:{t:'Mudanza u otra del convenio',j:1,d:0,c:1},sangre:{t:'Donación de sa
 singoce:{t:'Licencia sin goce de sueldo',j:1,d:1,c:0},suspension:{t:'Suspensión',j:1,d:1,c:0},nocumple:{t:'Citación no cumplida',j:1,d:0,c:0},otro:{t:'Otro motivo',j:1,d:0,c:0}};
 const FUERA=['franco','suspension','nocumple']; // no cuentan como jornada programada
 const LIC=Object.fromEntries(Object.entries(MOT).map(([k,m])=>[k,m.t]));
-const VISTAS=['inicio','insumos','tablero','dia','revisar','resumen','personas','reglas','usuarios'];
+const VISTAS=['inicio','insumos','tablero','dia','revisar','resumen','personas','reglas','usuarios','matriz'];
 const S={per:null,dia:null,quien:null,q:'',sector:'',filtro:'',tipo:'',tdia:null,ext:false,lim:80,rg:'t',d1:null,d2:null,modo:'p',abre:'',inc:false};
-const D={personas:new Map(),dias:new Map(),aj:new Map(),cfg:{...REGLAS},nom:{},alias:{},carga:null,ok:{},base:new Map(),indi:new Map(),citas:new Map(),ex:new Map(),grupos:new Set(),dudas:{},hayDudas:false,an:{},ajDoc:new Map(),crudo:{dias:new Map(),ex:new Map(),citas:new Map(),aj:new Map()},ins:null,ent:new Map()};
+const D={personas:new Map(),dias:new Map(),aj:new Map(),cfg:{...REGLAS},nom:{},mc:{},mt:{},mu:{},uu:{},md:{},hayNom:false,tr:id=>id,alias:{},carga:null,ok:{},base:new Map(),indi:new Map(),citas:new Map(),ex:new Map(),grupos:new Set(),dudas:{},hayDudas:false,an:{},ajDoc:new Map(),crudo:{dias:new Map(),ex:new Map(),citas:new Map(),aj:new Map()},ins:null,ent:new Map()};
 let db=null,user=null,yo=null,bajar=null,ix=null,escribe=true,gente={},form=null,memo=new Map();
 
 /* Guardado */
@@ -35,9 +35,9 @@ let tt;function toast(t){const T=$('toast');T.popover='manual';T.style.cssText='
 
 /* Cálculo */
 // Las marcas se guardan con el número que trajo el fichero. Acá se traducen al número actual de cada persona.
-function traducir(){const an=D.an={};for(const p of D.personas.values())for(const x of p.ant||[])(an[x.id]??=[]).push({to:p.id,h:x.hasta});
-  const q=(id,f)=>{const l=an[id];if(!l)return id;const z=l.filter(x=>x.h>=f).sort((a,b)=>a.h<b.h?-1:1)[0];return z?z.to:id},hay=Object.keys(an).length;
-  const por=(m,junta)=>!hay?m:new Map([...m].map(([f,o])=>{const n={};for(const id in o){const k=q(id,f);n[k]=k in n?junta(n[k],o[id],k===id):o[id]}return[f,n]}));
+function traducir(){const an=D.an={};for(const p of D.personas.values())for(const x of p.ant||[])(an[x.id]??=[]).push({to:p.id,h:x.hasta});for(const o in D.uu)(an[o]??=[]).push({to:D.uu[o].to,h:D.uu[o].h,u:1});
+  const q=(id,f)=>{const v=(an[id]||[]).filter(x=>!x.u&&x.h>=f).sort((a,b)=>a.h<b.h?-1:1)[0],k=v?v.to:id,w=D.uu[k];return w&&w.h>=f?w.to:k},hay=Object.keys(an).length;
+  D.tr=q;const por=(m,junta)=>!hay?m:new Map([...m].map(([f,o])=>{const n={};for(const id in o){const k=q(id,f);n[k]=k in n?junta(n[k],o[id],k===id):o[id]}return[f,n]}));
   D.dias=por(D.crudo.dias,(a,b)=>[...new Set([...a,...b])].sort());D.ex=por(D.crudo.ex,(a,b)=>(a.at||'')>(b.at||'')?a:b);D.citas=por(D.crudo.citas,(a,b,act)=>act?b:a);
   D.aj=new Map();D.ajDoc=new Map();for(const[k,x]of D.crudo.aj){const c=x.id&&x.fecha?q(x.id,x.fecha)+'_'+x.fecha:k,y=D.aj.get(c);D.ajDoc.set(c,[...(D.ajDoc.get(c)||[]),k]);if(!y||(y.at||'')<=(x.at||''))D.aj.set(c,x)}}
 function recalcular(){traducir();memo=new Map();ix=Motor.indexar(D.dias,D.personas,D.cfg);
@@ -92,14 +92,14 @@ const vista=()=>{const h=location.hash.slice(1);return VISTAS.includes(h)?h:'ini
 let armada='';
 function pintar(){
   if(!D.ok.personas||!D.ok.padron||!D.ok.dias||!ix)return;
-  const v=vista();document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  const v=vista();document.querySelectorAll('#nav a,#menu a').forEach(a=>{const on=a.hash==='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.body.dataset.v=v;$('heroe').hidden=v!=='inicio';$('mas').classList.toggle('en',!['inicio','personas'].includes(v));$('perT').textContent=fc(S.per.a)+' al '+fc(S.per.b);
   const cs=casos();$('nRev').hidden=!cs.length;$('nRev').textContent=mil(cs.length);
   const demo=D.demo=[...D.personas.values()].some(p=>p.demo);
   $('aviso').hidden=!(demo||!escribe);$('btnEj').hidden=!demo||!escribe;
   $('avisoT').textContent=[demo?'Estás viendo datos de ejemplo. Cuando cargues tu bajada, se reemplazan por los tuyos.':'',escribe?'':'Estás en modo solo lectura: ves los cambios en el momento, sin modificar nada.'].filter(Boolean).join(' ');
-  if(!D.personas.size&&!D.dias.size&&!['reglas','personas','inicio','insumos','usuarios'].includes(v)){armada='';main.innerHTML='<div class="vacio"><h2>Todavía no hay fichadas</h2><p>Bajá el archivo del fichero como siempre y cargalo acá, o arrastralo a la pantalla. Se aceptan .dat, .txt, .csv y Excel.</p><button class="pri" data-a="cargar">Cargar archivo del fichero</button> <a href="#personas">Cargar primero la lista de personas</a></div>';return}
-  ({inicio:vInicio,insumos:vInsumos,tablero:()=>vTablero(cs),dia:vDia,revisar:()=>vRevisar(cs),resumen:vResumen,personas:vPersonas,reglas:vReglas,usuarios:()=>{if(armada!=='usuarios'){armada='usuarios';Nube.vista(main)}}})[v]();
+  if(!D.personas.size&&!D.dias.size&&!['reglas','personas','inicio','insumos','usuarios','matriz'].includes(v)){armada='';main.innerHTML='<div class="vacio"><h2>Todavía no hay fichadas</h2><p>Bajá el archivo del fichero como siempre e importalo acá, o arrastralo a la pantalla. Se aceptan .dat, .txt, .csv y Excel.</p><button class="pri" data-a="cargar">Importar fichadas</button> <a href="#matriz">Importar primero la matriz</a></div>';return}
+  ({matriz:vMatriz,inicio:vInicio,insumos:vInsumos,tablero:()=>vTablero(cs),dia:vDia,revisar:()=>vRevisar(cs),resumen:vResumen,personas:vPersonas,reglas:vReglas,usuarios:()=>{if(armada!=='usuarios'){armada='usuarios';Nube.vista(main)}}})[v]();
 }
 // Arma el marco de la vista una sola vez para no perder el foco del buscador
 function marco(k,html){if(armada!==k){main.innerHTML=html;armada=k;return true}return false}
@@ -133,10 +133,10 @@ function porMes(o){const g=new Map();for(const x of o.l){const k=iso(x.n).slice(
 function vInicio(){
   if(S.sector&&!activos().some(p=>p.sector===S.sector))S.sector='';
   const L=fichas(),[a,b]=rango(),H=$('heroe'),c=S.carg,dis=escribe?'':' disabled',tm=L.reduce((s,o)=>s+o.m,0),ff=L.reduce((s,o)=>s+o.f,0),hay=D.dias.size>0;
-  const izq=c?`<h1>${esc(c.t)}</h1><p>${esc(c.x||'')}</p><div class="avz"><i style="width:${Math.round((c.p||0)*100)}%"></i></div>`:!hay?`<h1>Cargá la bajada del fichero</h1><p>Elegí el archivo que bajaste, o arrastralo hasta la bolsa. La entrada, la salida y las horas de cada persona se completan solas.</p><div class="bts"><button class="bg" data-a="cargar"${dis}>Elegir el archivo</button></div>`
-   :`<h1>${enTexto(a,b)}</h1>${S.sector?`<p>${esc(S.sector)}</p>`:''}<p class="gua">${(g=>`${g===1?'1 día guardado':mil(g)+' días guardados'}${D.carga?.desde?'. Última bajada: '+enTexto(dn(D.carga.desde),dn(D.carga.hasta)).replace(/^D/,'d'):''}`)(guardados().length)}</p><div class="cif"><span><b>${mil(L.length)}</b>${L.length===1?'persona':'personas'}</span><span><b>${mil(Math.floor(tm/60))} h ${pad(tm%60)}</b>trabajadas en total</span></div><div class="bts"><button class="bg" data-a="cargar"${dis}>Cargar otra bajada</button><button class="bg osq" data-a="desc"${L.length?'':' disabled'}>Descargar</button></div>`;
+  const izq=c?`<h1>${esc(c.t)}</h1><p>${esc(c.x||'')}</p><div class="avz"><i style="width:${Math.round((c.p||0)*100)}%"></i></div>`:!hay?`<h1>Importá las fichadas</h1><p>Elegí el archivo que bajaste, o arrastralo hasta la bolsa. La entrada, la salida y las horas de cada persona se completan solas.</p><div class="bts"><button class="bg" data-a="cargar"${dis}>Importar fichadas</button></div>`
+   :`<h1>${enTexto(a,b)}</h1>${S.sector?`<p>${esc(S.sector)}</p>`:''}<p class="gua">${(g=>`${g===1?'1 día guardado':mil(g)+' días guardados'}${D.carga?.desde?'. Última bajada: '+enTexto(dn(D.carga.desde),dn(D.carga.hasta)).replace(/^D/,'d'):''}`)(guardados().length)}</p><div class="cif"><span><b>${mil(L.length)}</b>${L.length===1?'persona':'personas'}</span><span><b>${mil(Math.floor(tm/60))} h ${pad(tm%60)}</b>trabajadas en total</span></div><div class="bts"><button class="bg" data-a="cargar"${dis}>Importar fichadas</button><button class="bg osq" data-a="desc"${L.length?'':' disabled'}>Descargar</button></div>`;
   const k=(c?'c':'')+izq+JSON.stringify(G);if(H.dataset.k!==k){H.dataset.k=k;H.innerHTML=`<div class="her${c?' gira':''}"><div class="w num"><div aria-live="polite">${izq}</div><div class="lado"><button class="bolsa" data-a="cargar" aria-label="Cargar la bajada del fichero"${dis}${!c&&G.dib==='nada'?' hidden':''}>${c?BOLSA:(DIB[G.dib]||DIB.bolsa)[1]||BOLSA}</button>${c?'':recuadro()}</div></div></div>`}
-  if(!hay){armada='';main.innerHTML='<ol class="pas"><li><b>Bajá las fichadas</b>Como siempre, desde el fichero. Sirve el Excel o el archivo de texto.</li><li><b>Cargalas acá</b>Se toma la primera hora como entrada y la última como salida.</li><li><b>Descargá el total</b>En PDF o en Excel, de todos o de una sola persona.</li></ol>';return}
+  if(!hay){armada='';main.innerHTML='<ol class="pas"><li><b>Bajá las fichadas</b>Como siempre, desde el fichero. Sirve el Excel o el archivo de texto.</li><li><b>Importalas acá</b>Cada ID toma su nombre de la <a href="#matriz">Matriz</a>. Se toma la primera hora como entrada y la última como salida.</li><li><b>Descargá el total</b>En PDF o en Excel, de todos o de una sola persona.</li></ol>';return}
   const per=Motor.periodo(ix.max>0?ix.max:hoy(),D.cfg.corte),pa=Motor.periodo(per.a-1,D.cfg.corte);
   marco('inicio',`<div class="ctl"><input class="q" id="q" type="search" placeholder="Buscar por nombre o ID" aria-label="Buscar por nombre o ID" value="${esc(S.q)}"><select id="rg" aria-label="Qué fechas ver"></select><select id="sector" aria-label="Sector"></select><input type="date" id="d1" aria-label="Desde"><input type="date" id="d2" aria-label="Hasta"><div class="dosb"><button data-modo="p">Por persona</button><button data-modo="d">Día por día</button></div></div><div id="ffa"></div><div id="cuerpo"></div>`);
   $('sector').innerHTML=opSect();$('sector').hidden=!activos().some(p=>p.sector);
@@ -284,7 +284,7 @@ function porHora(n){ // personas adentro a la mitad de cada hora, contra las que
 
 function vTablero(cs){armada='tablero';
   const ps=activos(),{a,b}=S.per,T=suma(ps,a,b);
-  if(!T.c){main.innerHTML=`<div class="vacio"><h2>No hay fichadas en este período</h2><p>Del ${fc(a)} al ${fc(b)} todavía no se cargó nada. Elegí otro período con las flechas de arriba o cargá el archivo del fichero.</p><button class="pri" data-a="cargar">Cargar archivo del fichero</button></div>`;return}
+  if(!T.c){main.innerHTML=`<div class="vacio"><h2>No hay fichadas en este período</h2><p>Del ${fc(a)} al ${fc(b)} todavía no se cargó nada. Elegí otro período con las flechas de arriba o cargá el archivo del fichero.</p><button class="pri" data-a="cargar">Importar fichadas</button></div>`;return}
   let sel=S.tdia;if(sel==null||sel<a||sel>b){sel=b;while(sel>a){const o=cuenta(ps,sel);if(o.v+o.x)break;sel--}}
   const nom=p=>p.sector||'Sin sector',sec=[...new Set(ps.map(nom))].sort((x,y)=>x.localeCompare(y,'es')).map(n=>({n,ps:ps.filter(p=>nom(p)===n)}));
   const tt=ps.map(p=>[p,totales(p)]),sm=(l,k)=>l.reduce((x,[,t])=>x+t[k],0);
@@ -359,7 +359,7 @@ function vResumen(){
 }
 const txDias=p=>{const d=p.dias||'0111110';return d==='0111110'?'Lunes a viernes':d==='0111111'?'Lunes a sábado':d==='1111111'?'Todos los días':[1,2,3,4,5,6,0].filter(i=>d[i]==='1').map(i=>DS[i]).join(', ')};
 function vPersonas(){
-  marco('personas',`<div class="barra"><h2>Personas</h2>${buscador()}<button data-a="impP">Importar lista</button><button data-a="secs">Asignar sector</button><button data-a="ids">Cambiar IDs</button><button class="pri" data-a="nueva">Agregar persona</button></div><p id="ps"></p><div class="scroll"><table id="pt" class="num"></table></div><div id="pm"></div><p class="nota">Podés importar tu planilla actual con la hoja Matriz, o cualquier Excel con ID y Nombre. Si trae Sector, Entrada, Salida, CONV o TN, también se toman.</p>`);
+  marco('personas',`<div class="barra"><h2>Personas</h2>${buscador()}<button data-a="secs">Asignar sector</button><button data-a="ids">Cambiar IDs</button><button class="pri" data-a="nueva">Agregar persona</button></div><p id="ps"></p><div class="scroll"><table id="pt" class="num"></table></div><div id="pm"></div><p class="nota">Acá aparece quien ya fichó. La lista completa de IDs y nombres está en <a href="#matriz">Matriz</a>.</p>`);
   const q=Motor.sin(S.q),l=[...D.personas.values()].filter(p=>(!S.sector||p.sector===S.sector)&&(!q||Motor.sin(p.nombre).includes(q)||p.id.startsWith(q))).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
   {const T=[...D.personas.values()];$('pt').className='num'+(T.some(p=>p.sector)?'':' o3')+(T.some(p=>p.sin)||Object.values(D.cfg.citacion).some(Boolean)?'':' o6')+(T.some(p=>p.conv)?'':' o7')}
   $('pt').innerHTML=`<thead><tr><th class="name">Persona</th><th class="s">ID (legajo)</th><th class="s">Sector</th><th class="s">Horario</th><th class="s">Días</th><th class="s">Sábado</th><th class="s">Conv.</th></tr></thead><tbody>${l.slice(0,S.lim).map(p=>`<tr><td class="name"><button data-per="${esc(p.id)}">${esc(p.nombre)}</button>${p.activo===false?' <span class="mute">(baja)</span>':''}</td><td class="s">${esc(p.id)}</td><td class="s">${esc(p.sector)}</td><td class="s">${p.in&&p.out?esc(p.in)+' a '+esc(p.out)+(p.sug?' <span class="mute">sugerido</span>':''):'<span class="bad">Falta</span>'}</td><td class="s">${txDias(p)}</td><td class="s">${(p.dias||'')[6]==='1'&&p.sin&&p.sout?esc(p.sin)+' a '+esc(p.sout):D.cfg.citacion[p.sector]?'Citación':'–'}</td><td class="s">${esc(p.conv||'')}</td></tr>`).join('')||'<tr><td class="name" colspan="7">No hay personas cargadas.</td></tr>'}</tbody>`;main.querySelectorAll('[data-a=impP],[data-a=secs],[data-a=ids],.pri').forEach(b=>b.disabled=!escribe);$('pm').innerHTML=mas(l.length);const sg=[...D.personas.values()].filter(p=>p.sug).length;$('ps').innerHTML=sg?`${sg===1?'1 horario se calculó solo':sg+' horarios se calcularon solos'}, según lo que cada uno viene fichando. <button data-a="confSug"${escribe?'':' disabled'}>Están bien</button>`:''}
@@ -440,7 +440,7 @@ function cambiosId(L){const fe={},pr={},clv=s=>tok(s).sort().join(' ');for(const
   for(const[f,o]of D.dias){const d=dn(f);for(const id in o)if(!(pr[id]<=d))pr[id]=d}
   const P=[...D.personas.values()],o=[];
   for(const a in L.nombres){const n=L.nombres[a],due=D.personas.get(a);if(!fe[a]||due&&igualN(due.nombre,n)||(D.an[a]||[]).some(x=>igualN(D.personas.get(x.to)?.nombre||'',n)))continue;
-    let c=P.filter(p=>clv(p.nombre)===clv(n)),ex=c.length===1;if(!c.length)c=P.filter(p=>igualN(p.nombre,n)&&tok(p.nombre).length>1&&tok(n).length>1);if(c.length!==1)continue;
+    let c=P.filter(p=>clv(p.nombre)===clv(n)),ex=c.length===1;if(!c.length)c=P.filter(p=>igualN(p.nombre,n)&&tok(p.nombre).length>1&&tok(n).length>1);if(c.length!==1)continue;if(D.nom[a]&&D.nom[c[0].id]||D.md[tok(n).sort().join('_')])continue; // la matriz tiene los dos: se resuelve ahí
     const p=c[0],viejo=fe[a][1]<pr[p.id],otro=!viejo&&fe[p.id]&&fe[p.id][1]>fe[a][0]&&Object.keys(L.varios[p.id]||{}).some(x=>igualN(x,p.nombre));
     o.push({p,a,d:fe[a][0],h:fe[a][1],viejo,seg:ex&&!otro,mot:otro?'Usó los dos números en los mismos días':ex?'':'En la bajada figura como '+Motor.lindo(n)})}
   for(const x of o)if(o.filter(y=>y.p===x.p).length>1){x.seg=false;x.mot=x.mot||'Aparece con más de un número nuevo'}
@@ -458,6 +458,7 @@ async function cambiarIds(l){
   for(const[id,p]of F)if((p.ant||[]).some(y=>toma.has(y.id)&&y.hasta>=iso(toma.get(y.id))))F.set(id,{...p,ant:p.ant.map(y=>toma.has(y.id)&&y.hasta>=iso(toma.get(y.id))?{...y,hasta:iso(toma.get(y.id)-1)}:y)});
   const g={},ind=[];for(const k of D.grupos)g[k]={};for(const[id,p]of F)if(D.indi.has(id)&&!sale.has(id)&&!toma.has(id))ind.push(p);else(g[grupo(id)]??={})[id]=p;
   for(const k in g)await guardar('set','padron/'+k,{p:g[k]});for(const p of ind)if(p!==D.personas.get(p.id))await guardar('set','personas/'+p.id,p);for(const id of sale)if(D.indi.has(id))await guardar('del','personas/'+id);
+  {const o={n:{},u:{}};for(const x of mov){pasar(o,x.p.id,x.a);if(D.nom[x.p.id]&&!x.a.endsWith('-ant'))o.n[x.a]=x.p.nombre}for(const[a,d]of toma){const w=D.uu[a];if(w&&w.h===SIN){const m=mov.find(x=>x.p.id===w.to);o.u[a]=m&&m.a===a?'':(m?m.a:w.to)+'|'+iso(d-1)}}await guardarMat(o)}
   {const d={};for(const x of mov){const u=D.dudas[x.p.id];if(u){d[x.a]=u;if(!toma.has(x.p.id)&&!d[x.p.id])d[x.p.id]={o:[],r:u.r||[]};else if(toma.has(x.p.id)&&!d[x.p.id])d[x.p.id]={o:[],r:[]}}}if(Object.keys(d).length)await guardar('upd','config/dudas',{d})}
   for(let k=0;k<50&&!(mov.every(x=>D.personas.get(x.a)?.nombre===x.p.nombre)&&[...sale].every(id=>toma.has(id)||!D.personas.has(id)));k++)await new Promise(o=>setTimeout(o,120));recalcular();return mov}
 const cerrarViejo=async l=>{const c=l.filter(x=>(D.an[x.id]||[]).some(y=>y.h>=iso(x.d)));if(!c.length)return;const o=[];for(const p of D.personas.values()){let t=false;const ant=(p.ant||[]).map(y=>{const x=c.find(z=>z.id===y.id);if(x&&y.hasta>=iso(x.d)){t=true;return{...y,hasta:iso(x.d-1)}}return y});if(t)o.push({...p,ant})}if(o.length)await guardarPersonas(o)};
@@ -476,9 +477,12 @@ async function cargar(f,ej,visto){
     const H=await rowsDe(f),esRes=rs=>rs.slice(0,15).some(x=>{const t=x.map(Motor.sin);return t.includes('entrada')&&t.includes('salida')&&t.some(y=>/^horas|dia trab/.test(y))});
     let hs=H.map(rs=>({rs,L:Motor.leer(rs)})).filter(x=>x.L.marcas.length);const cr=hs.filter(x=>!esRes(x.rs));if(cr.length)hs=cr;
     const L={marcas:hs.flatMap(x=>x.L.marcas),nombres:Object.assign({},...hs.map(x=>x.L.nombres)),varios:Object.assign({},...hs.map(x=>x.L.varios)),malas:hs.reduce((a,x)=>a+x.L.malas,0),mdy:hs.some(x=>x.L.mdy)},pn=new Map();
+    {const u={};for(const id in L.nombres){const x=reasignado(id,L.nombres[id]);if(x!==null&&!L.varios?.[id]){u[id]=x;D.nom[id]=L.nombres[id]}}if(Object.keys(u).length){await guardarMat({u,n:Object.fromEntries(Object.keys(u).map(k=>[k,L.nombres[k]]))});await esperaMat(()=>Object.keys(u).every(k=>!D.mu[k]))}}
+    const fic=new Set();for(const m of L.marcas){const z=D.mu[m.id]||m.id;fic.add(z);if(!L.nombres[z]&&!D.personas.has(z)&&D.nom[z])L.nombres[z]=D.nom[z]}
     for(const rs of H)for(const p of Motor.leerPersonas(rs)||[])if(!D.personas.has(p.id))pn.set(p.id,p);
     for(const id in L.nombres)if(!D.personas.has(id)&&!pn.has(id)&&!(D.an[id]||[]).some(x=>igualN(D.personas.get(x.to)?.nombre||'',L.nombres[id])))pn.set(id,{id,nombre:Motor.lindo(L.nombres[id])});
     if(!L.marcas.length){avance();if(pn.size)return importarP(f);abrir('No encontré fichadas',esc(f.name),'<p>El archivo no tiene renglones con ID, fecha y hora. Fijate que sea la bajada de marcaciones y no la lista de usuarios.</p>','<button type="button" class="pri" data-a="cerrar">Entendido</button>');return}
+    {const o={n:{},c:{},t:{}};for(const[id,p]of pn){if(!fic.has(id)){if(!D.mu[id]&&D.nom[id]!==p.nombre)o.n[id]=p.nombre;if(p.conv&&p.conv!==D.mc[id])o.c[id]=p.conv;if(p.tn&&!D.mt[id])o.t[id]='N';pn.delete(id)}else{p.conv||=D.mc[id]||'';p.tn||=!!D.mt[id]}}await guardarMat(o)}
     let a=Infinity,b=-Infinity;for(const m of L.marcas){if(m.d<a)a=m.d;if(m.d>b)b=m.d}
     const lim=Math.min(b,hoy()+1),des=a;
     pend={L,pn,archivo:f.name,a,b,des};contar();
@@ -505,14 +509,14 @@ async function confirmar(b){b.disabled=true;cerrar();try{await guardarCarga()}ca
 async function guardarCarga(){
   const P=pend;P.antes=D.personas.size>0;const x=`${mil(P.nuevas)} fichadas de ${pl(P.ids,'persona','personas')}`,T0='Completando entradas y salidas…';avance(T0,x,.1);
   // Horario propuesto para quien no lo tiene, con lo que ya había más lo que trae el archivo
-  const T=new Map(D.dias);for(const[k,c]of P.cam)T.set(k,{...(T.get(k)||{}),...Object.fromEntries(Object.entries(c).map(([id,s])=>[id,[...s]]))});
-  const l=[];for(const p of [...P.pn.values(),...[...D.personas.values()].filter(p=>!p.in||!p.out)]){const q={sector:'',sin:'',sout:'',activo:true,dias:'0111110',...p};if(!q.in||!q.out){const s=Motor.sugerir(q.id,T,q.tn);if(s.in&&s.out)Object.assign(q,s,{sug:true})}if(P.pn.has(q.id)||q.sug)l.push(q)}
-  await cerrarViejo([...P.pn.keys()].map(id=>({id,d:Math.min(...P.L.marcas.filter(m=>m.id===id).map(m=>m.d))})).filter(z=>isFinite(z.d)));
+  const T=new Map(D.dias);for(const[k,c]of P.cam){const o={...(T.get(k)||{})};for(const id in c){const z=D.tr(id,k);o[z]=[...new Set([...(o[z]||[]),...c[id]])].sort()}T.set(k,o)}
+  const l=[];for(const p of [...P.pn.values(),...[...D.personas.values()].filter(p=>!p.in||!p.out)]){const q={sector:'',sin:'',sout:'',activo:true,dias:'0111110',...p};if(!q.in||!q.out){const s=sugT(q.id,T,q.tn);if(s.in&&s.out)Object.assign(q,s,{sug:true})}if(P.pn.has(q.id)||q.sug)l.push(q)}
+  await cerrarViejo([...P.pn.keys()].map(id=>({id,d:(u=>Math.min(...P.L.marcas.filter(m=>m.id===id&&(!u||m.d>dn(u))).map(m=>m.d)))(ultD(id))})).filter(z=>isFinite(z.d)));
   if(l.length)await guardarPersonas(l,(i,t)=>avance(T0,x,.1+.2*i/t));let i=0;
   for(const[k,c]of P.cam){const m={};let dif=false;const ya=D.crudo.dias.get(k);for(const id in c){const v=[...c[id]].sort();if(v.length!==(ya?.[id]||[]).length){m[id]=v;dif=true}}
     if(dif)await guardar(ya?'upd':'set','dias/'+k,{m});avance(T0,x,.3+.65*(++i)/P.cam.size)}
   await guardarDudas(dudasDe(P.L,P.antes));
-  const nn=Object.entries(P.L.nombres).filter(([k])=>!D.personas.has(k)&&!P.pn.has(k));if(nn.length)await guardar('set','config/nombres',{n:{...D.nom,...Object.fromEntries(nn)}});
+  const nn=Object.entries(P.L.nombres).filter(([k])=>!D.personas.has(k)&&!P.pn.has(k));await guardarMat({n:Object.fromEntries(nn.filter(([k,v])=>D.nom[k]!==v&&!D.mu[k]))});
   await guardar('set','config/carga',{archivo:P.archivo,nuevas:P.nuevas,desde:P.ds[0],hasta:P.ds[P.ds.length-1],at:new Date().toISOString(),by:yo||''});
   const u=Math.max(dn(P.ds[P.ds.length-1]),ix&&ix.max>0?ix.max:-Infinity);S.dia=u;S.per=Motor.periodo(u,D.cfg.corte);S.quien=null;S.filtro='';S.tdia=null;S.rg='t';S.q='';S.abre='';S.inc=false;armada='';
   await new Promise(k=>setTimeout(k,250));recalcular();avance();pintar();{const g=guardados();toast('Listo, se sumó a lo que ya estaba. Tenés '+pl(g.length,'día guardado','días guardados')+', '+enTexto(dn(g[0]),dn(g[g.length-1])).replace(/^D/,'d')+'.')}}
@@ -522,10 +526,70 @@ async function soloMios(){ // cambia los datos de ejemplo por la primera bajada 
   await guardar('set','config/reglas',{...D.cfg,jefes:{},citacion:{}});
   for(let k=0;k<40&&(D.dias.size||D.personas.size);k++)await new Promise(o=>setTimeout(o,150));
   const P=pend;for(const id in P.L.nombres)if(!P.pn.has(id))P.pn.set(id,{id,nombre:Motor.lindo(P.L.nombres[id])});contar();await guardarCarga()}
+/* Matriz: la lista de IDs y nombres. Al importar las fichadas, el sistema busca cada ID acá */
+const SINF='9999-12-31'; // u: otro ID de la misma persona, 'principal' o 'principal|último día' si después se lo dieron a otro
+function leerMatriz(x){const l=o=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v));D.nom=l(x&&x.n);D.mc=l(x&&x.c);D.mt=l(x&&x.t);D.uu={};D.mu={};for(const[k,v]of Object.entries(l(x&&x.u))){const[to,h=SINF]=v.split('|');D.uu[k]={to,h};if(h===SINF)D.mu[k]=to}D.md=l(x&&x.d);D.hayNom=!!x}
+const guardarMat=o=>{for(const k in o)if(!Object.keys(o[k]).length)delete o[k];return Object.keys(o).length?guardar(D.hayNom?'upd':'set','config/nombres',o):null};
+const nomDe=id=>D.personas.get(id)?.nombre||(D.nom[id]?Motor.lindo(D.nom[id]):'');
+// Un ID viejo deja de listarse, salvo que en la matriz ya sea de otra persona
+const viejo=id=>D.mu[id]||!D.personas.has(id)&&(D.an[id]||[]).some(x=>igualN(D.personas.get(x.to)?.nombre||'',D.nom[id]||''));
+const enMatriz=()=>{const o={};for(const a in D.mu)(o[D.mu[a]]??=[]).push(a);return[...new Set([...D.personas.keys(),...Object.keys(D.nom)])].filter(id=>!viejo(id)).map(id=>({id,nombre:nomDe(id),otros:o[id]||[],conv:D.personas.get(id)?.conv||D.mc[id]||'',tn:!!D.mt[id]}))};
+const clvN=s=>tok(s).sort().join(' ');
+const mismos=l=>{const g={};for(const x of l)if(x.nombre)(g[clvN(x.nombre)]??=[]).push(x);return Object.entries(g).filter(([k,v])=>v.length>1&&!D.md[k.replace(/ /g,'_')])};
+const pasar=(o,x,id)=>{for(const a in D.uu)if(D.uu[a].to===x&&a!==id)o.u[a]=id+(D.uu[a].h===SINF?'':'|'+D.uu[a].h)}; // lo que apuntaba a x ahora apunta a id
+const ultD=id=>{let u='';for(const[f,x]of D.crudo.dias)if(x[id]?.length&&f>u)u=f;return u};
+// El reloj le dio a otra persona un número que era el segundo de alguien: lo ya cargado queda con quien lo tenía
+const reasignado=(id,n)=>D.mu[id]&&!igualN(nomDe(D.mu[id]),n)?(u=>u?D.mu[id]+'|'+u:'')(ultD(id)):null;
+const libre=()=>{const nu=l=>l.filter(x=>/^\d{1,9}$/.test(x)).map(Number),u=new Set(nu([...Object.keys(D.uu),...Object.keys(D.an),...[...D.crudo.dias.values()].flatMap(Object.keys)]));let n=Math.max(0,...nu([...Object.keys(D.nom),...D.personas.keys(),...Object.keys(D.mu)]))+1;while(u.has(n))n++;return String(n)};
+// Horario propuesto según lo que viene fichando. TN cuenta solo si la jornada de verdad cruza la medianoche
+function sugT(id,T,tn){const s=Motor.sugerir(id,T,false),lar=s.in&&s.out?(Motor.t2m(s.out)-Motor.t2m(s.in)+1440)%1440:9999;return!tn||lar<=720?s:Motor.sugerir(id,T,true)}
+// Quien ya fichó y recién ahora tiene nombre pasa a la lista de personas
+async function sumarFichados(nombres){const con=new Set();for(const x of D.dias.values())for(const id in x)if(x[id].length)con.add(id);const l=[];
+  for(const p of nombres)if(con.has(p.id)&&!D.personas.has(p.id)){const q={sector:'',in:'',out:'',sin:'',sout:'',dias:'0111110',activo:true,id:p.id,nombre:p.nombre,conv:p.conv||''},s=sugT(p.id,D.dias,p.tn);if(s.in&&s.out)Object.assign(q,s,{sug:true});l.push(q)}
+  if(l.length)await guardarPersonas(l);return l.length}
+function vMatriz(){
+  marco('matriz','<div class="barra"><h2>Matriz</h2><input class="q" id="q" type="search" placeholder="Buscar nombre o ID" aria-label="Buscar nombre o ID"><button data-a="impP">Importar matriz</button><button class="pri" data-a="matN">Agregar</button></div><p id="mt"></p><div id="md"></div><div class="scroll"><table id="mx" class="num"></table></div><div id="mm"></div>');
+  if(document.activeElement!==$('q'))$('q').value=S.q;const dis=escribe?'':' disabled';main.querySelectorAll('.barra button').forEach(b=>b.disabled=!escribe);
+  const T=enMatriz(),q=Motor.sin(S.q),l=T.filter(p=>!q||Motor.sin(p.nombre).includes(q)||p.id.startsWith(q)||p.otros.some(x=>x.startsWith(q))).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')||a.id.localeCompare(b.id)),ul={};
+  for(const f of[...D.dias.keys()].sort()){const x=D.dias.get(f);for(const id in x)if(x[id].length)ul[id]=f}
+  $('mt').innerHTML=T.length?`<b>${mil(T.length)}</b> personas. Al importar las fichadas, cada ID toma el nombre de esta lista. Próximo ID libre: <b>${libre()}</b>.`:'Importá la planilla con las columnas NOMBRE e ID. Después, al importar las fichadas, cada ID toma su nombre de esta lista.';
+  $('md').innerHTML=mismos(T).map(([k,v])=>`<div class="falt duda"><span><b>${esc(v[0].nombre)} figura con ${v.length===2?'dos':v.length} IDs.</b> Si es una sola persona, elegí con cuál queda y sus horas se suman juntas.</span><div class="bts">${v.map(x=>`<button data-a="matU" data-k="${esc(k)}" data-id="${esc(x.id)}"${dis}><b>Queda ${esc(x.id)}</b></button>`).join('')}<button class="lk" data-a="matD" data-k="${esc(k)}"${dis}>Son personas distintas</button></div></div>`).join('');
+  const ot=T.some(p=>p.otros.length);$('mx').hidden=!T.length;
+  $('mx').innerHTML=`<thead><tr><th class="name">Apellido y nombre</th><th class="s">ID (legajo)</th>${ot?'<th class="s">También ficha con</th>':''}<th class="s">CONV</th><th class="s">TN</th><th class="s">Última fichada</th></tr></thead><tbody>${l.slice(0,S.lim).map(p=>`<tr><td class="name"><button data-mat="${esc(p.id)}">${esc(p.nombre||'Sin nombre')}</button></td><td class="s">${esc(p.id)}</td>${ot?`<td class="s">${esc(p.otros.join(', '))}</td>`:''}<td class="s">${esc(p.conv)}</td><td class="s">${p.tn?'N':''}</td><td class="s">${ul[p.id]?fc(dn(ul[p.id])):''}</td></tr>`).join('')||`<tr><td class="name">No hay nadie con ese nombre o ID.</td></tr>`}</tbody>`;
+  $('mm').innerHTML=mas(l.length)}
+function dMat(id){const p=id?enMatriz().find(x=>x.id===id):null,fi=p&&D.personas.has(p.id);form={k:'mat',id:p?p.id:''};
+  abrir(p?'Editar en la matriz':'Agregar a la matriz','',`<div class="par idn"><label>ID (legajo)<input id="m_id" inputmode="numeric" value="${esc(p?p.id:libre())}"${p?' readonly':''}></label><label>Apellido y nombre<input id="m_nom" maxlength="100" value="${esc(p?p.nombre:'')}"></label></div>
+<label>También ficha con otro ID (opcional)<input id="m_ot" inputmode="numeric" value="${esc(p?p.otros.join(', '):'')}" placeholder="Si tiene dos números, poné el otro acá"></label>
+<div class="par"><label>CONV<input id="m_conv" maxlength="20" value="${esc(p?p.conv:'')}"></label><label class="ck" for="m_tn" style="align-self:end"><input type="checkbox" id="m_tn"${p&&p.tn?' checked':''}>TN, turno noche</label></div>
+${fi?`<p class="nota">Ya tiene fichadas. <button type="button" class="ed" data-a="ids" data-q="${esc(p.nombre)}" style="padding:0;min-height:0">Cambiar el ID</button></p>`:''}<p class="bad" id="c_err" hidden></p>`,
+  `${p&&!fi?'<button type="button" class="iz" data-a="matX">Quitar de la matriz</button>':''}<button type="button" data-a="cerrar">Cancelar</button><button type="button" class="pri" data-a="matOk"${escribe?'':' disabled'}>Guardar</button>`)}
+async function matOk(b){
+  const id=Motor.normId($('m_id').value),nombre=$('m_nom').value.replace(/\s+/g,' ').trim(),conv=$('m_conv').value.trim(),tn=$('m_tn').checked,ot=[...new Set($('m_ot').value.split(/[\s,;]+/).map(Motor.normId).filter(Boolean))],e=form.id?enMatriz().find(x=>x.id===form.id):null;
+  if(!/^(?=.*\d)[A-Za-z0-9-]{1,40}$/.test(id))return err('Revisá el ID: tiene que tener números.');if(!nombre)return err('Falta el nombre.');
+  if(!e&&(nomDe(id)||D.mu[id]))return err('El ID '+id+' ya es de '+nomDe(D.mu[id]||id)+'.');if(ot.includes(id))return err('El otro ID tiene que ser distinto.');
+  for(const x of ot){if(!/^(?=.*\d)[A-Za-z0-9-]{1,40}$/.test(x))return err('Revisá el otro ID.');const d=D.mu[x]&&D.mu[x]!==id?nomDe(D.mu[x]):!D.mu[x]&&nomDe(x),k=(D.an[x]||[]).find(y=>y.h===SINF&&y.to!==id&&!igualN(nomDe(y.to),nombre));if(d&&!igualN(d,nombre)||k)return err('El ID '+x+' es de '+(d||nomDe(k.to))+'.')}
+  b.disabled=true;const o={n:{[id]:nombre},c:{},t:{},u:{}};if(conv!==(D.mc[id]||''))o.c[id]=conv;if(tn!==!!D.mt[id])o.t[id]=tn?'N':'';for(const x of e?e.otros:[])if(!ot.includes(x))o.u[x]='';for(const x of ot)if(D.mu[x]!==id){pasar(o,x,id);o.u[x]=id}
+  try{await guardarMat(o);const p=D.personas.get(id);if(p&&(p.nombre!==nombre||(p.conv||'')!==conv))await guardarPersonas([{...p,nombre,conv}]);const un=await unir(id,ot);await esperaMat(()=>ot.every(x=>D.mu[x]===id)&&(!un||D.personas.has(id)));await sumarFichados([{id,nombre,conv,tn}]);cerrar();toast('Guardado.')}catch(x){b.disabled=false;falla(x)}}
+const esperaMat=async f=>{for(let k=0;k<40&&!f();k++)await new Promise(o=>setTimeout(o,120));recalcular()};
+// Si el otro número ya estaba como persona aparte, sus datos pasan al que queda
+async function unir(id,ot){const v=ot.map(x=>D.personas.get(x)).filter(Boolean),l=v.map(p=>({...p,activo:false}));if(!v.length)return 0;const p=D.personas.get(id),w=v.find(x=>x.in&&x.out&&!x.sug)||v[0];
+  if(!p)l.push({...w,id,ant:[]});else{const q={...p};if(!q.sector)q.sector=v.find(x=>x.sector)?.sector||'';if((!p.in||!p.out||p.sug)&&w.in&&w.out&&!w.sug)for(const k of['in','out','sin','sout','dias','sug','hist'])q[k]=w[k];if(JSON.stringify(q)!==JSON.stringify(p))l.push(JSON.parse(JSON.stringify(q)))}
+  await guardarPersonas(l);return l.length}
+async function matUnir(b,k,id){const g=mismos(enMatriz()).find(([x])=>x===k);if(!g)return;b.disabled=true;const ot=g[1].map(x=>x.id).filter(x=>x!==id),me=g[1].find(x=>x.id===id),o={n:{},u:{}};if(!D.nom[id])o.n[id]=me.nombre;for(const x of ot){pasar(o,x,id);o.u[x]=id}
+  await guardarMat(o);const un=await unir(id,ot);await esperaMat(()=>ot.every(x=>D.mu[x]===id)&&(!un||D.personas.has(id)));await sumarFichados([me]);pintar();toast(me.nombre+' queda con el ID '+id+'.')}
 async function importarP(f){
-  if(!f)return;try{const l=(await rowsDe(f)).flatMap(rs=>Motor.leerPersonas(rs)||[]);if(!l.length)return toast('No encontré las columnas ID y Nombre en ese archivo.');
-    const o=[],du={};for(const p of l){const e=D.personas.get(p.id);if(e&&!e.demo&&!igualN(e.nombre,p.nombre)){du[p.id]=[{n:e.nombre,t:'en las fichadas'},{n:p.nombre,t:'en la lista importada'}];p.nombre=e.nombre}const q={sector:'',in:'',out:'',sin:'',sout:'',dias:'0111110',activo:true,...(e||{}),...Object.fromEntries(Object.entries(p).filter(([k,v])=>v||!e))};if(!q.in||!q.out){const s0=Motor.sugerir(q.id,D.dias,false),lar=s0.in&&s0.out?(Motor.t2m(s0.out)-Motor.t2m(s0.in)+1440)%1440:9999,s=!q.tn||lar<=720?s0:Motor.sugerir(q.id,D.dias,true);if(s.in&&s.out)Object.assign(q,s,{sug:true})}o.push(q)}
-    await guardarPersonas(o,(x,t)=>toast(`Guardando ${x} de ${t}`));await guardarDudas(du);toast(o.length+' personas importadas.')}catch(e){falla(e)}}
+  if(!f)return;if(!D.ok.personas||!D.ok.config)return toast('Todavía se están cargando los datos. Probá en unos segundos.');
+  try{const l=(await rowsDe(f)).flatMap(rs=>Motor.leerPersonas(rs)||[]);if(!l.length)return toast('No encontré las columnas NOMBRE e ID en ese archivo.');
+    const o={n:{},c:{},t:{},u:{}},per=[],du={},vis={},cam=[];let nue=0;
+    for(const p of l){if(!/^(?=.*\d)[A-Za-z0-9-]{1,40}$/.test(p.id))continue;const e=D.personas.get(p.id);p.nombre=p.nombre.replace(/\s+/g,' ').slice(0,100);
+      if(vis[p.id]&&!igualN(vis[p.id],p.nombre)){du[p.id]=[{n:vis[p.id],t:'en la matriz'},{n:p.nombre,t:'en la matriz, repetido'}];continue}
+      if(!vis[p.id]&&!e&&!D.nom[p.id]&&!D.mu[p.id])nue++;vis[p.id]=p.nombre;
+      if(D.nom[p.id]!==p.nombre)o.n[p.id]=p.nombre;if(p.conv!==undefined&&p.conv.slice(0,20)!==(D.mc[p.id]||''))o.c[p.id]=p.conv.slice(0,20);if(p.tn!==undefined&&p.tn!==!!D.mt[p.id])o.t[p.id]=p.tn?'N':'';
+      const re=reasignado(p.id,p.nombre),otra=e&&!e.demo&&!igualN(e.nombre,p.nombre);if(re!==null){o.u[p.id]=re;cam.push(p.id)}
+      if(otra)du[p.id]=[{n:e.nombre,t:'en las fichadas'},{n:p.nombre,t:'en la matriz'}];
+      if(!otra&&(e||p.in&&p.out||p.sector)){const q={sector:'',in:'',out:'',sin:'',sout:'',dias:'0111110',activo:true,...(e||{}),id:p.id,nombre:e&&!e.demo?e.nombre:p.nombre};if(p.sector&&!q.sector)q.sector=p.sector;if(p.in&&p.out&&(!q.in||!q.out||q.sug)){q.in=p.in;q.out=p.out;q.sug=false}if(p.conv)q.conv=p.conv;if(!e||JSON.stringify(q)!==JSON.stringify(e))per.push(q)}}
+    toast('Guardando la matriz…');await guardarMat(o);if(per.length)await guardarPersonas(per);await guardarDudas(du);await esperaMat(()=>Object.keys(vis).every(id=>D.nom[id])&&per.every(p=>D.personas.has(p.id))&&cam.every(id=>!D.mu[id]));
+    await sumarFichados(l.filter(p=>vis[p.id]===p.nombre&&!D.mu[p.id]));toast(`Matriz al día: ${pl(Object.keys(vis).length,'ID leído','IDs leídos')}, ${pl(nue,'nuevo','nuevos')}.${cam.length?' Cambió de dueño: '+cam.slice(0,5).join(', ')+'. Lo ya cargado queda con quien lo tenía.':''}`)}catch(e){e&&e.code?falla(e):toast(e.message||'No se pudo leer el archivo.')}}
 const EJEMPLO=()=>{ // bajada tipo attlog.dat del 24/12, con un ID nuevo y una salida que falta
   const T={1004:['04:56:12','13:03:40'],1007:['05:03:51','14:47:09'],1009:['05:21:33','13:01:18'],1012:['04:58:02'],1015:['03:01:27','13:32:55'],1018:['05:00:10','13:00:48','13:01:30'],1021:['08:55:44','18:04:12'],1023:['09:02:19','18:00:37'],1026:['08:58:30','18:35:21'],1030:['13:01:05','21:06:44'],1033:['05:02:26','13:18:02'],1036:['12:55:10','21:02:19'],1044:['13:52:40','22:03:11'],1041:['05:58:49','21:55:37'],1077:['05:04:16','13:02:08']};
   const l=[];for(const id in T)for(const h of T[id])l.push([h,'     '+id+'\t2026-12-24 '+h+'\t1\t0\t1\t0']);l.sort((a,b)=>a[0]<b[0]?-1:1);
@@ -623,7 +687,7 @@ async function excelEjemplo(){ // planilla vacía con una hoja por persona y fó
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.dia)return elegir(+d.dia);
-  if(d.ed)return dCorregir(d.ed,+d.n);if(d.ver){S.quien=d.ver;armada='';location.hash='dia';return}if(d.per)return dPersona(d.per);
+  if(d.ed)return dCorregir(d.ed,+d.n);if(d.ver){S.quien=d.ver;armada='';location.hash='dia';return}if(d.per)return dPersona(d.per);if(d.mat)return dMat(d.mat);
   if(d.dar)return dDar(d.dar);if(d.ent){const m=S.mes||mesHoy(),x=(D.ent.get(m)||{})[d.ent];form={k:'ent',m,id:d.ent};return abrir(esc(x.i)+' para '+esc(x.s),fl(dn(x.f))+(x.q?', lo retiró '+esc(x.q):''),'<p>Si se marcó por error, podés quitarlo y el sector recupera esa consumición.</p>','<button type="button" class="iz" data-a="entX">Quitar esta entrega</button><button type="button" class="pri" data-a="cerrar">Está bien</button>')}
   if(d.comp)return dCompletar(d.comp,+d.n);if(d.abre!=null){S.abre=S.abre===d.abre?'':d.abre;pintar();main.querySelector(`[data-abre="${CSS.escape(d.abre)}"]`)?.focus({preventScroll:true});return}
   if(d.modo){S.modo=d.modo;S.lim=80;return pintar()}
@@ -658,7 +722,7 @@ document.addEventListener('click',async e=>{
       case'copiarCita':{const{o}=leerCita(),t='Citados para el '+fl(form.n).toLowerCase()+':\n'+Object.entries(o).map(([k,x])=>'- '+D.personas.get(k).nombre+', de '+x.in+' a '+x.out).join('\n');try{await navigator.clipboard.writeText(t);toast('Lista copiada, lista para pegar.')}catch{toast('No se pudo copiar.')}break}
       case'hacerCorte':{const l=[...dlg.querySelectorAll('#z_l input:checked')],t=`Corte de luz de ${$('z_a').value} a ${$('z_b').value}`,n=form.n;if(!l.length)return;b.disabled=true;let i=0;try{for(const x of l){b.textContent=`Guardando ${++i} de ${l.length}`;await guardarAj(x.dataset.id,n,{tipo:'horas',in:x.dataset.in,out:x.dataset.out,nota:t})}cerrar();toast(pl(l.length,'persona completada','personas completadas')+' con su horario.')}catch(x){b.disabled=false;b.textContent='Completar';throw x}break}
       case'salir':try{sessionStorage.removeItem('fich')}catch{}location.reload();break;
-      case'resetU':b.disabled=true;await guardar('del','usuarios/'+d.id);usuarios();toast('Listo. En el próximo ingreso arma usuario y contraseña de nuevo.');break;case'impP':$('archivoP').click();break;case'impX':D.demo?dEjemploX():$('archivoX').click();break;case'elegirX':$('archivoX').click();break;case'ejX':b.disabled=true;b.textContent='Armando…';await machear(await excelEjemplo());break;case'bajarX':await bajarX(b);break;case'cerrar':cerrar();break;
+      case'resetU':b.disabled=true;await guardar('del','usuarios/'+d.id);usuarios();toast('Listo. En el próximo ingreso arma usuario y contraseña de nuevo.');break;case'impP':$('archivoP').click();break;case'matN':dMat();break;case'matOk':await matOk(b);break;case'matX':b.disabled=true;await guardarMat({n:{[form.id]:''},c:{[form.id]:''},t:{[form.id]:''},u:Object.fromEntries((enMatriz().find(x=>x.id===form.id)?.otros||[]).map(x=>[x,'']))});cerrar();toast('Quitado de la matriz.');break;case'matU':await matUnir(b,d.k,d.id);break;case'matD':b.disabled=true;await guardarMat({d:{[d.k.replace(/ /g,'_')]:1}});toast('Quedan como dos personas distintas.');break;case'impX':D.demo?dEjemploX():$('archivoX').click();break;case'elegirX':$('archivoX').click();break;case'ejX':b.disabled=true;b.textContent='Armando…';await machear(await excelEjemplo());break;case'bajarX':await bajarX(b);break;case'cerrar':cerrar();break;
       case'ant':case'sig':S.dia+=d.a==='ant'?-1:1;S.per=Motor.periodo(S.dia,D.cfg.corte);pintar();break;
       case'volver':S.quien=null;pintar();break;case'nueva':dPersona(d.id);break;case'excel':excel(b);break;case'confirmar':confirmar(b);break;
       case'poner':b.disabled=true;await guardarAj(d.id,+d.n,{tipo:'horas',in:d.in,out:d.out,nota:d.msg||'Completado con su horario',...(d.temp!=null?{temp:d.temp==='1'}:{}),...(d.tin?{tin:d.tin,tout:d.tout}:{}),...(d.desc!=null?{desc:d.desc==='1'}:{})});if(d.temp==='1'){D.aj.set(d.id+'_'+iso(+d.n),{id:d.id,tipo:'horas',in:d.in,out:d.out,temp:true});recalcular();const p=D.personas.get(d.id),r=dia(d.id,+d.n);if(r.au==='pend')await autorizar([{p,ds:[r]}])}toast(d.msg||'Completado con su horario.');break;
@@ -700,8 +764,8 @@ const mover=s=>{if(!S.per)return;S.per=Motor.periodo(s<0?S.per.a-1:S.per.b+1,D.c
 $('perA').onclick=()=>mover(-1);$('perS').onclick=()=>mover(1);
 let dg=0;addEventListener('dragenter',e=>{if(e.dataTransfer?.types.includes('Files')){dg++;document.body.classList.add('suelta')}});addEventListener('dragleave',()=>{if(--dg<=0){dg=0;document.body.classList.remove('suelta')}});
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();dg=0;document.body.classList.remove('suelta');cargar(e.dataTransfer.files[0])});
-document.addEventListener('click',e=>{const m=$('mas');if(m.open&&!e.target.closest('#mas summary'))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('mas').open=false});
-addEventListener('hashchange',()=>{$('mas').open=false;armada='';S.lim=80;if(vista()!=='dia')S.quien=null;pintar();scrollTo(0,0)});
+const barra=()=>$('mas').open=innerWidth>620&&!['inicio','personas'].includes(vista());barra();document.addEventListener('keydown',e=>{if(e.key==='Escape')$('mas').open=false});
+addEventListener('hashchange',()=>{barra();armada='';S.lim=80;if(vista()!=='dia')S.quien=null;pintar();scrollTo(0,0)});
 
 /* Tarjeta: flechas del teclado, enlace al día y cartel con el detalle */
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('.dc'),k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!b||!k)return;const s=b.parentNode.querySelector(`.dc[data-dia="${+b.dataset.dia+k}"]`);if(!s)return;e.preventDefault();b.tabIndex=-1;s.tabIndex=0;s.focus();if(!S.quien)elegir(+s.dataset.dia)});
@@ -754,7 +818,7 @@ function conectar(){
   const mal=()=>toast('Se perdió la conexión con los datos. Recargá la página.'),lento=setTimeout(()=>{if(!D.ok.dias)main.innerHTML='<div class="vacio"><h2>No se llega a los datos todavía</h2><p>Se sigue intentando. Revisá la conexión.</p></div>'},10000);
   const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs);if(!s.metadata.fromCache||s.docs.length)D.ok[c]=true;if(D.ok.dias)clearTimeout(lento);cambio()},mal);
   const junta=()=>D.personas=new Map([...D.base,...D.indi]);
-  sub('config',ds=>{for(const d of ds){const x=d.data();if(d.id==='reglas')D.cfg={...REGLAS,...x,feriados:{...(x.feriados||{})},citacion:{...(x.citacion||{})},jefes:{...(x.jefes||{})}};if(d.id==='nombres')D.nom=x.n||{};if(d.id==='alias')D.alias=x.a||{};if(d.id==='dudas'){D.dudas=x.d||{};D.hayDudas=true}if(d.id==='insumos')D.ins={...INS,...x};if(d.id==='carga')D.carga=x}if(!ds.some(d=>d.id==='carga'))D.carga=null;if(!ds.some(d=>d.id==='dudas')){D.dudas={};D.hayDudas=false}if(!ds.some(d=>d.id==='nombres'))D.nom={};if(!ds.some(d=>d.id==='alias'))D.alias={}});
+  sub('config',ds=>{for(const d of ds){const x=d.data();if(d.id==='reglas')D.cfg={...REGLAS,...x,feriados:{...(x.feriados||{})},citacion:{...(x.citacion||{})},jefes:{...(x.jefes||{})}};if(d.id==='nombres')leerMatriz(x);if(d.id==='alias')D.alias=x.a||{};if(d.id==='dudas'){D.dudas=x.d||{};D.hayDudas=true}if(d.id==='insumos')D.ins={...INS,...x};if(d.id==='carga')D.carga=x}if(!ds.some(d=>d.id==='carga'))D.carga=null;if(!ds.some(d=>d.id==='dudas')){D.dudas={};D.hayDudas=false}if(!ds.some(d=>d.id==='nombres'))leerMatriz(null);if(!ds.some(d=>d.id==='alias'))D.alias={}});
   sub('padron',ds=>{D.grupos=new Set(ds.map(d=>d.id));D.base=new Map(ds.flatMap(d=>Object.entries(d.data().p||{}).map(([k,p])=>[k,{...p,id:k}])));junta()});
   sub('personas',ds=>{D.indi=new Map(ds.map(d=>[d.id,{...d.data(),id:d.id}]));junta()});
   sub('dias',ds=>{D.crudo.dias=new Map(ds.map(d=>[d.id,d.data().m||{}]))});
